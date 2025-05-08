@@ -1,5 +1,6 @@
 import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/custom_assets/assets.gen.dart';
+import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 
@@ -94,9 +95,34 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
               ),
       
-      
+                 SliverToBoxAdapter(
+                   child: Column(
+                     children: [
+                       Row(
+                         children: [
+                           CustomText(text: "Search history",fontWeight: FontWeight.w500,fontSize: 16,),
+                           CustomText(text: "Clear all",fontSize: 12,fontWeight: FontWeight.w400,)
+                         ],
+                       ),
+                       Wrap(
+                         children: List.generate(6, (index){
+                           return Container(
+                             padding: EdgeInsets.all(10),
+                               decoration: BoxDecoration(
+                                 borderRadius: BorderRadius.circular(4),
+                                 border: Border.all(color: AppColors.greenColor,width: 1),
+                                 color: Color(0xffF0FDF4),
+                               ),
+                               child: Text("Los Angeles Lakers vs Golden State Warriors"));
+                         }),
+                       )
+
+                     ],
+                   ),
+                 ),
       
               /// Paged List
+
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 sliver: PagedSliverList<int, Widget>(

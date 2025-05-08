@@ -69,7 +69,7 @@ class ForgotPassScreen extends StatelessWidget {
                   return CustomButton(
                     isLoading: _authController.forgetLoading.value,
                     title: "continue", onTap: () {
-                    AppRouter.route.goNamed(RoutePath.verifyOtpScreen);
+                    AppRouter.route.goNamed(RoutePath.verifyOtpScreen,);
                   },
                   );
                 }),

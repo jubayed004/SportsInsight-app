@@ -108,7 +108,11 @@ class VerifyOtpScreen extends StatelessWidget {
           CustomButton(
                     onTap: () {
 
-                        AppRouter.route.goNamed(RoutePath.signInScreen);
+                       if(isSignUp){
+                         AppRouter.route.goNamed(RoutePath.subscriptionStatusScreen);
+                       }else{
+                         AppRouter.route.goNamed(RoutePath.setNewPassword);
+                       }
 
 
 

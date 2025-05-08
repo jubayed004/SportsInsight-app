@@ -23,7 +23,6 @@ class ProfileScreen extends StatelessWidget {
 final controller = GetControllers.instance.getNavigationControllerMain();
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
 
