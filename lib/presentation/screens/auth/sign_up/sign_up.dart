@@ -66,8 +66,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   fieldBorderRadius: 10,
                   fillColor: Colors.white,
                   hintText: "John",
-                  keyboardType: TextInputType.emailAddress,
-                  textEditingController: _authController.firstNameSignUp,
+                  keyboardType: TextInputType.text,
+                  textEditingController: _authController.nameSignUp,
 
                 ),
                 Gap(14),
@@ -97,6 +97,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 CustomAlignText(text: "Contact number",fontWeight: FontWeight.w500,),
                 Gap(8.0),
                 CustomTextField(
+                  textEditingController: _authController.phoneNumberSignUp,
                   fieldBorderColor: AppColors.secondTextColor,
                   fieldBorderRadius: 10,
                   fillColor: Colors.white,
@@ -143,7 +144,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     if (value == null || value.isEmpty) {
                       return 'Please_confirm_your_password';
                     }
-                    if (value != _authController.password.text) {
+                    if (value != _authController.passwordSignUp.text) {
                       return 'Passwords_do_not_match';
                     }
                     return null;
@@ -194,10 +195,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     title: " Continue   ",
                    showIcon : false,
                     onTap: () {
-                      AppRouter.route.goNamed(RoutePath.verifyOtpScreen,);
-                      /* if (_formKey.currentState!.validate()) {
-                        _authController.login();
-                      }*/
+                       if (_formKey.currentState!.validate()) {
+                        _authController.signUp();
+                      }
                     },
                   );
                 }),

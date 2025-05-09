@@ -1,19 +1,19 @@
 class ApiUrl {
   ApiUrl._();
-  static String base = "http://10.0.60.137:5055";
+  static String base = "http://10.0.60.26:8003";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 
   ///Auth
-  static register() => '$base/user/register-user';
-  static activate() => '$base/user/verify-code';
-  static resendActive() => '$base/user/resend-verify-code';
-
+  static register() => '$base/auth/register';
+  static activateOtp() => '$base/auth/activate-account';
+  static resendActiveOtp() => '$base/auth/activation-code-resend';
+  static forget() => '$base/auth/forgot-password';
+  static forgotOtp() => '$base/auth/forget-pass-otp-verify';
   static login() => '$base/auth/login';
+
   static profile() => '$base/user/get-my-profile';
 
-  static forget() => '$base/auth/forget-password';
-  static otp() => '$base/auth/verify-reset-otp';
   static resendOtp() => '$base/auth/resend-reset-code';
   static reset() => '$base/auth/reset-password';
   static changePassword() => '$base/auth/change-password';

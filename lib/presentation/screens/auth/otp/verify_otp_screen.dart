@@ -1,11 +1,9 @@
 import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
 import 'package:betwise_app/presentation/components/custom_pin_code/custom_pin_code.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/widget/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/widget/text_field/otp_text_field.dart';
+import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -22,6 +20,9 @@ class VerifyOtpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    print(isSignUp);
+/*
     final height = MediaQuery
         .of(context)
         .size
@@ -33,13 +34,21 @@ class VerifyOtpScreen extends StatelessWidget {
     final isDarkMode = Theme
         .of(context)
         .brightness == Brightness.dark;
+*/
 
     print(isSignUp);
     print(email);
 
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
-
+     appBar: AppBar(
+       backgroundColor: Colors.white,
+       leading: CustomBackButton(
+         onTap: () {
+           AppRouter.route.pop();
+         },
+       ),
+     ),
       body: Center(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
@@ -64,8 +73,8 @@ class VerifyOtpScreen extends StatelessWidget {
                 ///==================== PIN Put input Field =======================
                 Align(
                   alignment: Alignment.center,
-                  child: CustomPinCode(controller: TextEditingController(),
-                  //  controller: isSignUp? _authController.accountVerifyOtp: _authController.verifyOtp,
+                  child: CustomPinCode(
+                    controller: isSignUp? _authController.accountVerifyOtp: _authController.verifyOtp,
                   ),
                 ),
                 Row(
@@ -89,7 +98,6 @@ class VerifyOtpScreen extends StatelessWidget {
                           child: isSignUp ? Text(
                             _authController.resendActiveLoading.value
                                 ? "loading"
-
                                 : "resend_otp",
                             style: const TextStyle(
                                 decoration: TextDecoration.underline),
@@ -106,18 +114,20 @@ class VerifyOtpScreen extends StatelessWidget {
                 Gap(24),
 
           CustomButton(
+            isLoading: isSignUp
+                ? _authController.activeLoading.value
+                : _authController.otpLoading.value,
+            title: "Confirm",
                     onTap: () {
-
+                      print("verifyOtpScreen");
                        if(isSignUp){
-                         AppRouter.route.goNamed(RoutePath.subscriptionStatusScreen);
+                         _authController.activeAccount(email: email);
                        }else{
-                         AppRouter.route.goNamed(RoutePath.setNewPassword);
+                         _authController.otpVerify(email: email);
                        }
 
-
-
                     },
-                    title: "Confirm",
+
                  /*   isLoading: isSignUp
                         ? _authController.activeLoading.value
                         : _authController.otpLoading.value,

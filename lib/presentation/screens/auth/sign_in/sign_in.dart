@@ -186,7 +186,6 @@ class SignInScreen extends StatelessWidget {
                              AppRouter.route.goNamed(RoutePath.signUpScreen);
                             },
                         ),
-
                       ],
                     ),
                   ),
@@ -196,12 +195,10 @@ class SignInScreen extends StatelessWidget {
                   return CustomButton(
                     isLoading: _authController.loginLoading.value,
                     title: " Log In",
-
                     onTap: () {
-                   AppRouter.route.goNamed(RoutePath.navigationPage);
-                     /* if (_formKey.currentState!.validate()) {
+                      if (_formKey.currentState!.validate()) {
                         _authController.login();
-                      }*/
+                      }
                     },
                   );
                 }),

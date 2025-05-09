@@ -106,7 +106,7 @@ class SubscriptionPlanView extends StatelessWidget {
                      height: 36,
                      width: 100,
                      onTap: () {
-                       AppRouter.route.goNamed(RoutePath.signInScreen);  // Navigate
+                       AppRouter.route.goNamed(RoutePath.navigationPage, );  // Navigate
                      },
                      title: "Confirm",
                      fontSize: 14,
