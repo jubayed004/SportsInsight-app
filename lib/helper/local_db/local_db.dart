@@ -8,6 +8,28 @@ import '../../service/api_service.dart';
 
 class DBHelper {
 
+  /// ====================== Subscribe  ==================
+  Future<void> saveMembership({required bool isAlreadySubscribe}) async {
+    try{
+      SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+      sharedPreferences.setBool('isAlreadySubscribe', isAlreadySubscribe);
+    }catch(e){
+      log.i('|📍📍📍|----------------- [[ DB HELPER ]] Subscribe Error -----------------|📍📍📍|');
+    }
+  }
+
+  /// ====================== Subscribe ==================
+  Future<bool> getMembership() async {
+    try{
+      SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+      return sharedPreferences.getBool('isAlreadySubscribe') ?? false;
+    }catch(e){
+      log.i('|📍📍📍|----------------- [[ DB HELPER ]] Subscribe Error -----------------|📍📍📍|');
+      return false;
+    }
+  }
+
+
   /// ====================== Get Token ====================
   Future<String> getToken() async {
     try{

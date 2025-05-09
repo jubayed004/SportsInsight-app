@@ -18,6 +18,11 @@ class _NavigationPageState extends State<NavigationPage> {
   final _controller = GetControllers.instance.getNavigationControllerMain();
 
   @override
+  void initState() {
+    super.initState();
+    _controller.selectedNavIndex.value = widget.index;
+  }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Column(

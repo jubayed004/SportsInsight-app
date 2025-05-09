@@ -28,7 +28,7 @@ class AuthController extends GetxController {
   final TextEditingController password = TextEditingController();
 
   Future<void> login() async {
-/*    try {
+    try {
       loginMethod(true);
       final body = {
         "email": email.text.trim(),
@@ -38,6 +38,7 @@ class AuthController extends GetxController {
       var response = await apiClient.post(body: body, url: ApiUrl.login(), isBasic: true);
 
       if (response.statusCode == 200) {
+
         final loginModel = LoginModel.fromJson(response.body);
 
         Map<String, dynamic> decodedToken = JwtDecoder.decode(loginModel.data?.accessToken??'');
@@ -49,7 +50,7 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value){
           loginMethod(false);
-          AppRouter.route.goNamed(RoutePath.navScreen);
+          AppRouter.route.goNamed(RoutePath.navigationPage);
           email.clear();
           password.clear();
         }).onError((error,stack){
@@ -62,7 +63,7 @@ class AuthController extends GetxController {
       }
     } catch (err) {
       loginMethod(false);
-    }*/
+    }
   }
 
   /// ============================= Forget Password =====================================
@@ -71,7 +72,7 @@ class AuthController extends GetxController {
   final TextEditingController forgetEmail = TextEditingController();
 
   void forget() async {
-/*    try {
+    try {
       forgetMethod(true);
       var response = await apiClient.post(body: {"email": forgetEmail.text}, url: ApiUrl.forget(), isBasic: true);
 
@@ -90,7 +91,7 @@ class AuthController extends GetxController {
       }
     } catch (err) {
       forgetMethod(false);
-    }*/
+    }
   }
 
   /// ============================= Verify OTP =====================================
@@ -99,14 +100,14 @@ class AuthController extends GetxController {
   final TextEditingController verifyOtp = TextEditingController();
 
   void otpVerify({required String email}) async {
-/*    try {
+    try {
       otpMethod(true);
       final body = {
         "email": email,
-        "resetCode": int.parse(verifyOtp.text.trim()),
+
       };
 
-      var response = await apiClient.post(body: body, url: ApiUrl.otp(), isBasic: true);
+      var response = await apiClient.post(body: body, url: ApiUrl.activateOtp(), isBasic: true);
 
       if (response.statusCode == 200) {
         otpMethod(false);
@@ -119,7 +120,7 @@ class AuthController extends GetxController {
       }
     } catch (err) {
       otpMethod(false);
-    }*/
+    }
 
   }
 
@@ -129,9 +130,9 @@ class AuthController extends GetxController {
   resendOTPLoadingMethod(bool status) => resendOTPLoading.value = status;
 
   Future<void> resendOTP({required String email}) async {
- /*   try {
+    try {
       resendOTPLoadingMethod(true);
-      var response = await apiClient.post(body: {"email": email}, url: ApiUrl.resendOtp(), isBasic: true);
+      var response = await apiClient.post(body: {"email": email}, url: ApiUrl.resendActiveOtp(), isBasic: true);
       if (response.statusCode == 200) {
         resendOTPLoadingMethod(false);
         toastMessage(message: response.body?['message']?.toString());
@@ -141,7 +142,7 @@ class AuthController extends GetxController {
       }
     } catch (err) {
       resendOTPLoadingMethod(false);
-    }*/
+    }
   }
 
   /// ============================= Reset Password =====================================
@@ -151,7 +152,7 @@ class AuthController extends GetxController {
   final TextEditingController resetConfirmPassword = TextEditingController();
 
   void reset({required String email}) async {
-/*    try {
+    try {
       resetMethod(true);
       final body = {
         "email": email,
@@ -173,7 +174,7 @@ class AuthController extends GetxController {
       }
     } catch (err) {
       resetMethod(false);
-    }*/
+    }
   }
 
   /// ============================= Sign Up ===========================================
@@ -181,23 +182,23 @@ class AuthController extends GetxController {
   signUpLoadingMethod(bool status) => signUpLoading.value = status;
 
   ///Sign Up
-  final TextEditingController firstNameSignUp = TextEditingController();
-  final TextEditingController lastNameSignUp = TextEditingController();
+  final TextEditingController nameSignUp = TextEditingController();
   final TextEditingController emailSignUp = TextEditingController(text: "michelle.rivera@example.com");
   final TextEditingController passwordSignUp = TextEditingController();
   final TextEditingController confirmPasswordSignUp = TextEditingController();
+  final TextEditingController phoneNumberSignUp = TextEditingController();
 
   Future<void> signUp()  async {
-/*    try{
+    try{
       signUpLoadingMethod(true);
       final body = {
+        "name": nameSignUp.text,
+        "email": emailSignUp.text,
         "password": passwordSignUp.text,
         "confirmPassword": confirmPasswordSignUp.text,
-        "userData": {
-          "firstName": firstNameSignUp.text,
-          "lastName": lastNameSignUp.text,
-          "email": emailSignUp.text.trim(),
-        }
+        "phoneNumber":phoneNumberSignUp.text,
+        "role": "USER"
+
       };
 
       var response = await apiClient.post(body: body, url: ApiUrl.register(),isBasic: true);
@@ -210,18 +211,18 @@ class AuthController extends GetxController {
           "isSignUp": true,
         };
         AppRouter.route.pushNamed(RoutePath.verifyOtpScreen, extra: body);
-        firstNameSignUp.clear();
-        lastNameSignUp.clear();
+        nameSignUp.clear();
         emailSignUp.clear();
         passwordSignUp.clear();
         confirmPasswordSignUp.clear();
+        phoneNumberSignUp.clear();
       } else {
         signUpLoadingMethod(false);
         toastMessage(message: response.body?['message'].toString());
       }
     }catch (err){
       signUpLoadingMethod(false);
-    }*/
+    }
   }
 
   /// ============================= Active Account Otp =====================================
@@ -232,30 +233,29 @@ class AuthController extends GetxController {
   final TextEditingController accountVerifyOtp = TextEditingController();
 
   Future<void> activeAccount({required String email}) async {
-/*    try {
+    try {
       activeMethod(true);
 
       final body = {
         "email": email,
-        "verifyCode": int.parse(accountVerifyOtp.text.trim())
+        "activationCode": accountVerifyOtp.text.trim()
       };
-
       print("verifyOtpScreen1");
-      var response = await apiClient.post(body: body, url: ApiUrl.activate(), isBasic: true);
+      var response = await apiClient.post(body: body, url: ApiUrl.activateOtp(), isBasic: true);
       print("verifyOtpScreen2");
-      if (response.statusCode == 200) {
+      if (response.statusCode == 201) {
         final accessToken = response.body?['data']?['accessToken'];
 
         Map<String, dynamic> decodedToken = JwtDecoder.decode(accessToken??'');
 
         dbHelper.saveUserdata(
           token: accessToken??'',
-          id: decodedToken['id']??"",
+          id: decodedToken['userId']??"",
           email: decodedToken['email']??"",
           role:  decodedToken['role']??"",
         ).then((value){
           activeMethod(false);
-         AppRouter.route.goNamed(RoutePath.navScreen);
+         AppRouter.route.goNamed(RoutePath.navigationPage,);
           accountVerifyOtp.clear();
         }).onError((error,stack){
           activeMethod(false);
@@ -267,16 +267,16 @@ class AuthController extends GetxController {
       }
     } catch (err) {
       activeMethod(false);
-    }*/
+    }
   }
 
   /// ============================= Resend OTP Account Active =====================================
   RxBool resendActiveLoading = false.obs;
   resendActiveLoadingMethod(bool status) => resendActiveLoading.value = status;
   Future<void> resendActiveOTP({required String email}) async {
-/*    try {
+    try {
       resendActiveLoadingMethod(true);
-      var response = await apiClient.post(body: {"email": email}, url: ApiUrl.resendActive(), isBasic: true);
+      var response = await apiClient.post(body: {"email": email}, url: ApiUrl.resendActiveOtp(), isBasic: true);
       if (response.statusCode == 200) {
         resendActiveLoadingMethod(false);
         toastMessage(message: response.body?['message']?.toString());
@@ -286,7 +286,7 @@ class AuthController extends GetxController {
       }
     } catch (err) {
       resendActiveLoadingMethod(false);
-    }*/
+    }
   }
 
 }
