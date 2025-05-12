@@ -12,16 +12,19 @@ class ApiUrl {
   static forgotOtp() => '$base/auth/forget-pass-otp-verify';
   static login() => '$base/auth/login';
 
-  static profile() => '$base/user/get-my-profile';
+  static profile() => '$base/user/profile';
 
   static resendOtp() => '$base/auth/resend-reset-code';
   static reset() => '$base/auth/reset-password';
   static changePassword() => '$base/auth/change-password';
   static deleteUser() => '$base/user/delete-account';
+
+  ///=====================================
   static getTerms() => '$base/manage/get-terms-conditions';
+
   static privacyPolicy() => '$base/manage/get-privacy-policy';
 
-  ///Subscription
+  ///Subscription============
   //static subscription() => '$base/subcription/purchase-subscription';
 
  // static connectStripe() => '$base/stripe/connect-stripe';
@@ -33,7 +36,7 @@ class ApiUrl {
 
 
 
-  ///Update Profile
+  ///Update Profile=============
   static updateProfile() => '$base/normal-user/update-profile';
 
 

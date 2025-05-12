@@ -1,37 +1,29 @@
-/*
+
+
 class OtherModel {
+  final int? statusCode;
   final bool? success;
   final String? message;
-  final Data? data;
+  final dynamic data;
 
   OtherModel({
+    this.statusCode,
     this.success,
     this.message,
     this.data,
   });
 
   factory OtherModel.fromJson(Map<String, dynamic> json) => OtherModel(
+    statusCode: json["statusCode"],
     success: json["success"],
     message: json["message"],
-    data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    data: json["data"],
   );
+
+  Map<String, dynamic> toJson() => {
+    "statusCode": statusCode,
+    "success": success,
+    "message": message,
+    "data": data,
+  };
 }
-
-class Data {
-  final String? description;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
-
-  Data({
-    this.description,
-    this.createdAt,
-    this.updatedAt,
-  });
-
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
-    description: json["description"],
-    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
-  );
-}
-*/

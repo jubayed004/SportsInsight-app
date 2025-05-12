@@ -1,10 +1,5 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
-import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/local_db/local_db.dart';
-import 'package:betwise_app/helper/toast_message/toast_message.dart';
 import 'package:betwise_app/presentation/screens/profile/model/profile_model.dart';
 import 'package:betwise_app/service/api_service.dart';
 import 'package:betwise_app/service/api_url.dart';
@@ -24,7 +19,7 @@ class ProfileController extends GetxController {
   final Rx<ProfileModel> profile = ProfileModel().obs;
   final RxBool isAdmin = false.obs;
 
-/*  Future<void> getProfile() async{
+  Future<void> getProfile() async{
     loadingMethod(Status.completed);
     try{
       loadingMethod(Status.loading);
@@ -48,7 +43,7 @@ class ProfileController extends GetxController {
       loadingMethod(Status.error);
     }
 
-  }*/
+  }
 
   /// ============================= PUT Profile Update =====================================
 

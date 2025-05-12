@@ -31,15 +31,15 @@ class _SearchDrawerState extends State<SearchDrawer> {
   final List<String> analystType   = ["All Analysts", "Gold Analyst", "Silver Analyst", "Bronze Analyst"];
   final List<String> oddsRange  = ["1.50 - 1.90", "2.00 - 2.50", "2.50+", "All Range"];
 
-  @override
-  void dispose() {
-    controller.searchController.clear();
-    controller.search.value = "";
-    controller.categoryId.value = "";
-    controller.countryID.value = "";
-    controller.cityId.value = "";
-    super.dispose();
-  }
+  // @override
+  // void dispose() {
+  //   //controller.searchController.clear();
+  //   controller.search.value = "";
+  //   controller.categoryId.value = "";
+  //   controller.countryID.value = "";
+  //   controller.cityId.value = "";
+  //   super.dispose();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -251,7 +251,6 @@ class _SearchDrawerState extends State<SearchDrawer> {
                   padding: EdgeInsets.symmetric(horizontal: 16),
                 ),
               ),
-
               Gap(12),
               CustomAlignText(text: "Odds Range"),
               Gap(8.0),

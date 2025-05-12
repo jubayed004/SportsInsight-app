@@ -27,6 +27,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final controller = GetControllers.instance.getOtherController();
   final _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,7 +42,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           },
         )
 
-
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -52,17 +52,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               text: "Send Notification On Mail",
               onTap: (){},
             ),
-            ProfileBoxCard(
+           controller.isSubscription ? ProfileBoxCard(
               icons: Assets.icons.mysubscip.svg(),
               text: "My Subscription",
               onTap: () => AppRouter.route.pushNamed(RoutePath.subscriptionStatusScreen),
-            ),
+            ):SizedBox(),
             ProfileBoxCard(
               icons: Assets.icons.changepass.svg(),
               text: "Change Password",
             onTap: () {
-    AppRouter.route.pushNamed(RoutePath.changePasswordScreen);
-    },
+                   AppRouter.route.pushNamed(RoutePath.changePasswordScreen);
+                 },
             ),
             ProfileBoxCard(
               iconColor: Colors.red,
