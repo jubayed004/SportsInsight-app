@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ProfileController extends GetxController {
+
   final ImagePicker _imagePicker = ImagePicker();
   final ApiClient apiClient = serviceLocator();
   final DBHelper dbHelper = serviceLocator();

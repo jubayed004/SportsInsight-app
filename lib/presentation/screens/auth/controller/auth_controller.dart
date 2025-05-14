@@ -107,7 +107,7 @@ class AuthController extends GetxController {
 
       };
 
-      var response = await apiClient.post(body: body, url: ApiUrl.activateOtp(), isBasic: true);
+      var response = await apiClient.post(body: body, url: ApiUrl.forgotOtp(), isBasic: true);
 
       if (response.statusCode == 200) {
         otpMethod(false);
@@ -132,7 +132,7 @@ class AuthController extends GetxController {
   Future<void> resendOTP({required String email}) async {
     try {
       resendOTPLoadingMethod(true);
-      var response = await apiClient.post(body: {"email": email}, url: ApiUrl.resendActiveOtp(), isBasic: true);
+      var response = await apiClient.post(body: {"email": forgetEmail.text}, url: ApiUrl.forget(), isBasic: true);
       if (response.statusCode == 200) {
         resendOTPLoadingMethod(false);
         toastMessage(message: response.body?['message']?.toString());

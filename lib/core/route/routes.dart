@@ -9,7 +9,7 @@ import 'package:betwise_app/presentation/screens/nav/navigation_page.dart';
 import 'package:betwise_app/presentation/screens/notify/notify_screen.dart';
 import 'package:betwise_app/presentation/screens/onboarding/onboarding_screen.dart';
 import 'package:betwise_app/presentation/screens/other/change_password_screen.dart';
-import 'package:betwise_app/presentation/screens/other/help_faq_screen.dart';
+import 'package:betwise_app/presentation/screens/faq/help_faq_screen.dart';
 import 'package:betwise_app/presentation/screens/other/privacy_policy.dart';
 import 'package:betwise_app/presentation/screens/other/settings_screen.dart';
 import 'package:betwise_app/presentation/screens/other/terms_of_condition.dart';

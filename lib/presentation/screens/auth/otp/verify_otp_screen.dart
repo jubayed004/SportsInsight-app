@@ -71,10 +71,15 @@ class VerifyOtpScreen extends StatelessWidget {
                 const Gap(24),
 
                 ///==================== PIN Put input Field =======================
-                Align(
+                isSignUp?Align(
                   alignment: Alignment.center,
                   child: CustomPinCode(
-                    controller: isSignUp? _authController.accountVerifyOtp: _authController.verifyOtp,
+                    controller:  _authController.accountVerifyOtp,
+                  ),
+                ): Align(
+                  alignment: Alignment.center,
+                  child: CustomPinCode(
+                    controller: _authController.verifyOtp,
                   ),
                 ),
                 Row(
