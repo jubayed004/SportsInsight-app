@@ -69,7 +69,16 @@ final controller = GetControllers.instance.getNavigationControllerMain();
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
+
                             SizedBox(
+                              height: 100.h,
+                              width: 100.w,
+                              child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(5),
+                                  child: CustomNetworkImage(imageUrl: profileController.profile.value.data?.profileImage??"",)
+                              ),
+                            ),
+                      /*      SizedBox(
                               height: 100.h,
                               width: 100.w,
                               child: ClipRRect(
@@ -78,7 +87,7 @@ final controller = GetControllers.instance.getNavigationControllerMain();
                                   imageUrl: "assets/icons/Profileicon.svg",
                                 ),
                               ),
-                            ),
+                            ),*/
                              Gap(10),
                             Column(
 

@@ -4,23 +4,25 @@ class ApiUrl {
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 
-  ///Auth
+  ///Create Account
   static register() => '$base/auth/register';
   static activateOtp() => '$base/auth/activate-account';
   static resendActiveOtp() => '$base/auth/activation-code-resend';
+
+  /// Forget Password Flow
   static forget() => '$base/auth/forgot-password';
   static forgotOtp() => '$base/auth/forget-pass-otp-verify';
-  static login() => '$base/auth/login';
-
-  static profile() => '$base/user/profile';
-
-  static resendOtp() => '$base/auth/resend-reset-code';
   static reset() => '$base/auth/reset-password';
+
+  /// Login Flow
+  static login() => '$base/auth/login';
+  static profile() => '$base/user/profile';
   static changePassword() => '$base/auth/change-password';
   static deleteUser() => '$base/user/delete-account';
 
   ///=====================================
   static getTerms() => '$base/manage/get-terms-conditions';
+  static getFaq() => '$base/manage/get-faq';
 
   static privacyPolicy() => '$base/manage/get-privacy-policy';
 

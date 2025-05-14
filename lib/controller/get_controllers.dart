@@ -2,6 +2,7 @@
 
 
 import 'package:betwise_app/presentation/screens/auth/controller/auth_controller.dart';
+import 'package:betwise_app/presentation/screens/faq/controller/faq_controller.dart';
 import 'package:betwise_app/presentation/screens/home/controller/home_controller.dart';
 import 'package:betwise_app/presentation/screens/nav/controller/navigation_controller.dart';
 import 'package:betwise_app/presentation/screens/notify/controller/notify_controller.dart';
@@ -51,6 +52,13 @@ class GetControllers {
       Get.put(OtherController());
     }
     return Get.find<OtherController>();
+  }
+
+  FaqController getFaqController() {
+    if (!Get.isRegistered<FaqController>()) {
+      Get.put(FaqController());
+    }
+    return Get.find<FaqController>();
   }
 
 
