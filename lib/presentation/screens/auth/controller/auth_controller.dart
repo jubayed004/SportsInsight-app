@@ -110,6 +110,7 @@ class AuthController extends GetxController {
       var response = await apiClient.post(body: body, url: ApiUrl.forgotOtp(), isBasic: true);
 
       if (response.statusCode == 200) {
+
         otpMethod(false);
         AppRouter.route.pushNamed(RoutePath.setNewPassword, extra: email);
         verifyOtp.clear();
