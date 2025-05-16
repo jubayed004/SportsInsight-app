@@ -6,6 +6,7 @@ import 'package:betwise_app/presentation/screens/auth/password/set_new_password.
 import 'package:betwise_app/presentation/screens/auth/sign_in/sign_in.dart';
 import 'package:betwise_app/presentation/screens/auth/sign_up/sign_up.dart';
 import 'package:betwise_app/presentation/screens/nav/navigation_page.dart';
+import 'package:betwise_app/presentation/screens/notify/check_notify.dart';
 import 'package:betwise_app/presentation/screens/notify/notify_screen.dart';
 import 'package:betwise_app/presentation/screens/onboarding/onboarding_screen.dart';
 import 'package:betwise_app/presentation/screens/other/change_password_screen.dart';
@@ -119,6 +120,17 @@ class AppRouter {
               state: state,
             ),
       ),
+
+
+      // GoRoute(
+      //   name: RoutePath.checkNotify,
+      //   path: RoutePath.checkNotify.addBasePath,
+      //   pageBuilder:
+      //       (context, state) => _buildPageWithAnimation(
+      //         child:  CheckNotify(),
+      //         state: state,
+      //       ),
+      // ),
 
       ///======================= Other Route =======================
       GoRoute(
