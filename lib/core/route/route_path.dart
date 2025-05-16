@@ -34,5 +34,6 @@ class RoutePath{
 
 
   static const String imageViewScreen = 'imageViewScreen';
+  static const String checkNotify = 'CheckNotify';
 
 }

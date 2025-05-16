@@ -60,7 +60,7 @@ class ApiUrl {
   static getAllSearch({required int pageKey,required String search, required String placeId, required String city, required String country}) => '$base/place/get-all-place?searchTerm=$search&city=$city&country=$country&placeType=$placeId&status=Approved&page=$pageKey&limit=10';
   static getSinglePlace({required String id}) => '$base/place/get-single-place/$id';
   static addPlace() => '$base/place/add-place';
-  static getNotification({required int pageKey}) => '$base/notification/get-notifications?page=$pageKey&limit=20';
+  static getNotification({required int pageKey}) => '$base/notification/get-all-notifications?page=$pageKey&limit=20';
   static deleteNotification({required String id}) => '$base/notification/delete-notification/$id';
   static getDashboard({required String status, required int page}) => '$base/place/get-all-place?status=$status&page=$page&limit=10&sortBy=updatedAt';
 
