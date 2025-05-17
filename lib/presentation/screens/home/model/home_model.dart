@@ -1,167 +1,186 @@
 /*
 
+
 class HomeModel {
-  final bool? success;
-  final String? message;
-  final Data? data;
+  int statusCode;
+  bool success;
+  String message;
+  Data data;
 
   HomeModel({
-    this.success,
-    this.message,
-    this.data,
+    required this.statusCode,
+    required this.success,
+    required this.message,
+    required this.data,
   });
 
   factory HomeModel.fromJson(Map<String, dynamic> json) => HomeModel(
+    statusCode: json["statusCode"],
     success: json["success"],
     message: json["message"],
-    data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    data: Data.fromJson(json["data"]),
   );
 
   Map<String, dynamic> toJson() => {
+    "statusCode": statusCode,
     "success": success,
     "message": message,
-    "data": data?.toJson(),
+    "data": data.toJson(),
   };
 }
 
 class Data {
-  final Meta? meta;
-  final List<PlaceItem>? result;
+  Meta meta;
+  List<Post> posts;
 
   Data({
-    this.meta,
-    this.result,
+    required this.meta,
+    required this.posts,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    meta: json["meta"] == null ? null : Meta.fromJson(json["meta"]),
-    result: json["result"] == null ? [] : List<PlaceItem>.from(json["result"]!.map((x) => PlaceItem.fromJson(x))),
+    meta: Meta.fromJson(json["meta"]),
+    posts: List<Post>.from(json["posts"].map((x) => Post.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
-    "meta": meta?.toJson(),
-    "result": result == null ? [] : List<dynamic>.from(result!.map((x) => x.toJson())),
+    "meta": meta.toJson(),
+    "posts": List<dynamic>.from(posts.map((x) => x.toJson())),
   };
 }
 
 class Meta {
-  final int? total;
-  final int? page;
-  final int? limit;
-  final int? totalPages;
+  int page;
+  int limit;
+  int total;
+  int totalPage;
 
   Meta({
-    this.total,
-    this.page,
-    this.limit,
-    this.totalPages,
+    required this.page,
+    required this.limit,
+    required this.total,
+    required this.totalPage,
   });
 
   factory Meta.fromJson(Map<String, dynamic> json) => Meta(
-    total: json["total"],
     page: json["page"],
     limit: json["limit"],
-    totalPages: json["totalPages"],
+    total: json["total"],
+    totalPage: json["totalPage"],
   );
 
   Map<String, dynamic> toJson() => {
-    "total": total,
     "page": page,
     "limit": limit,
-    "totalPages": totalPages,
+    "total": total,
+    "totalPage": totalPage,
   };
 }
 
-class PlaceItem {
-  final String? id;
-  final String? name;
-  final String? address;
-  final Location? location;
-  final PlaceType? placeType;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
+class Post {
+  String id;
+  String postTitle;
+  String sportType;
+  String predictionType;
+  String predictionDescription;
+  int winRate;
+  String targetUser;
+  String oddsRange;
+  String postImage;
+  PostedBy postedBy;
+  DateTime createdAt;
+  DateTime updatedAt;
 
-  PlaceItem({
-    this.id,
-    this.name,
-    this.address,
-    this.location,
-    this.placeType,
-    this.createdAt,
-    this.updatedAt,
+  Post({
+    required this.id,
+    required this.postTitle,
+    required this.sportType,
+    required this.predictionType,
+    required this.predictionDescription,
+    required this.winRate,
+    required this.targetUser,
+    required this.oddsRange,
+    required this.postImage,
+    required this.postedBy,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
-  factory PlaceItem.fromJson(Map<String, dynamic> json) => PlaceItem(
+  factory Post.fromJson(Map<String, dynamic> json) => Post(
     id: json["_id"],
-    name: json["name"],
-    address: json["address"],
-    location: json["location"] == null ? null : Location.fromJson(json["location"]),
-    placeType: json["placeType"] == null ? null : PlaceType.fromJson(json["placeType"]),
-    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+    postTitle: json["postTitle"],
+    sportType: json["sportType"],
+    predictionType: json["predictionType"],
+    predictionDescription: json["predictionDescription"],
+    winRate: json["winRate"],
+    targetUser: json["targetUser"],
+    oddsRange: json["oddsRange"],
+    postImage: json["post_image"],
+    postedBy: PostedBy.fromJson(json["postedBy"]),
+    createdAt: DateTime.parse(json["createdAt"]),
+    updatedAt: DateTime.parse(json["updatedAt"]),
   );
 
   Map<String, dynamic> toJson() => {
     "_id": id,
-    "name": name,
-    "address": address,
-    "location": location?.toJson(),
-    "placeType": placeType?.toJson(),
+    "postTitle": postTitle,
+    "sportType": sportType,
+    "predictionType": predictionType,
+    "predictionDescription": predictionDescription,
+    "winRate": winRate,
+    "targetUser": targetUser,
+    "oddsRange": oddsRange,
+    "post_image": postImage,
+    "postedBy": postedBy.toJson(),
+    "createdAt": createdAt.toIso8601String(),
+    "updatedAt": updatedAt.toIso8601String(),
   };
 }
 
-class Location {
-  final String? type;
-  final List<double>? coordinates;
+class PostedBy {
+  String id;
+  String authId;
+  String name;
+  String email;
+  String profileImage;
+  String phoneNumber;
+  DateTime createdAt;
+  DateTime updatedAt;
+  int v;
 
-  Location({
-    this.type,
-    this.coordinates,
+  PostedBy({
+    required this.id,
+    required this.authId,
+    required this.name,
+    required this.email,
+    required this.profileImage,
+    required this.phoneNumber,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.v,
   });
 
-  factory Location.fromJson(Map<String, dynamic> json) => Location(
-    type: json["type"],
-    coordinates: json["coordinates"] == null ? [] : List<double>.from(json["coordinates"]!.map((x) => x?.toDouble())),
-  );
-
-  Map<String, dynamic> toJson() => {
-    "type": type,
-    "coordinates": coordinates == null ? [] : List<dynamic>.from(coordinates!.map((x) => x)),
-  };
-}
-
-class PlaceType {
-  final String? id;
-  final String? name;
-  final String? categoryImage;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
-  final int? v;
-
-  PlaceType({
-    this.id,
-    this.name,
-    this.categoryImage,
-    this.createdAt,
-    this.updatedAt,
-    this.v,
-  });
-
-  factory PlaceType.fromJson(Map<String, dynamic> json) => PlaceType(
+  factory PostedBy.fromJson(Map<String, dynamic> json) => PostedBy(
     id: json["_id"],
+    authId: json["authId"],
     name: json["name"],
-    categoryImage: json["category_image"],
-    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+    email: json["email"],
+    profileImage: json["profile_image"],
+    phoneNumber: json["phoneNumber"],
+    createdAt: DateTime.parse(json["createdAt"]),
+    updatedAt: DateTime.parse(json["updatedAt"]),
     v: json["__v"],
   );
 
   Map<String, dynamic> toJson() => {
     "_id": id,
+    "authId": authId,
     "name": name,
-    "category_image": categoryImage,
-    "createdAt": createdAt?.toIso8601String(),
-    "updatedAt": updatedAt?.toIso8601String(),
+    "email": email,
+    "profile_image": profileImage,
+    "phoneNumber": phoneNumber,
+    "createdAt": createdAt.toIso8601String(),
+    "updatedAt": updatedAt.toIso8601String(),
     "__v": v,
   };
 }

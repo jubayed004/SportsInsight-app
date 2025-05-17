@@ -157,22 +157,22 @@ class HomeController extends GetxController{
   ];
 
   Future<void> getProject(int pageKey) async {
-/*    if (isLoadingMove.value) return;
-    isLoadingMove.value = true;*/
+    if (isLoadingMove.value) return;
+    isLoadingMove.value = true;
 
     pagingController.appendLastPage(bitwiseCard);
 
+/*
 
-
-    /*try {
+    try {
        final response = await apiClient.get(url: ApiUrl.getAllPlace(pageKey: pageKey,));
 
       if (response.statusCode == 200) {
         final userServiceAll = HomeModel.fromJson(response.body);
-        final newItems = userServiceAll.data?.result ?? [];
+        final newItems = userServiceAll.data?.posts ?? [];
 
         if (newItems.isEmpty) {
-          isLoadingMove.value = false;
+          isLoadingMove.value = false;a
         } else {
           isLoadingMove.value = false;
           pagingController.appendPage(newItems, pageKey + 1);
