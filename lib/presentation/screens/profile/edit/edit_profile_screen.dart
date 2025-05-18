@@ -93,7 +93,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               CustomTextField(
                 fillColor: Colors.white,
                 hintText: "Ely Mohammed",
-                keyboardType: TextInputType.emailAddress,
+                keyboardType: TextInputType.name,
                 textEditingController: controller.firstName,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -153,9 +153,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
             isLoading: controller.isUpdateLoading.value,
             onTap: () {
-              /*  if (_formKey.currentState!.validate()) {
+                if (_formKey.currentState!.validate()) {
                       controller.updateProfile();
-                    }*/
+                    }
 
               showCustomAnimatedDialog(
                 animationSrc: "assets/images/warning.png",
