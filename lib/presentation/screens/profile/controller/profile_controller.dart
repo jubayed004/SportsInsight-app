@@ -1,5 +1,9 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
+import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/local_db/local_db.dart';
+import 'package:betwise_app/helper/toast_message/toast_message.dart';
 import 'package:betwise_app/presentation/screens/profile/model/profile_model.dart';
 import 'package:betwise_app/service/api_service.dart';
 import 'package:betwise_app/service/api_url.dart';
@@ -52,14 +56,8 @@ class ProfileController extends GetxController {
   RxBool isUpdateLoading = false.obs;
   TextEditingController firstName = TextEditingController();
   TextEditingController lastname = TextEditingController();
-  Future<void> pickImage() async {
-    XFile? image = await _imagePicker.pickImage(source: ImageSource.gallery, imageQuality: 80);
-    if (image != null) {
-      selectedImage.value = image;
-    }
-  }
 
-/*  Future<void> pickImage() async {
+  Future<void> pickImage() async {
     XFile? image = await _imagePicker.pickImage(source: ImageSource.gallery, imageQuality: 80);
     if (image != null) {
       selectedImage.value = image;
@@ -113,5 +111,5 @@ class ProfileController extends GetxController {
       getProfile(),
     ]);
     super.onReady();
-  }*/
+  }
 }
