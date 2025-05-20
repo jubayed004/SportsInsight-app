@@ -1,4 +1,5 @@
 import 'package:betwise_app/core/custom_assets/assets.gen.dart';
+import 'package:betwise_app/presentation/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -7,9 +8,9 @@ import 'package:gap/gap.dart';
 class CustomPostWidget extends StatelessWidget {
   final String timeAgo;
   final String matchTitle;
-  final List<String> predictions;
+  final String predictions;
   final String analystLabel;
-  final Widget? image;
+  final String? image;
 
 
   CustomPostWidget({
@@ -27,7 +28,7 @@ class CustomPostWidget extends StatelessWidget {
       children: [
         _CustomHeader(timeAgo: timeAgo),
         Gap(16),
-        image ?? SizedBox(),
+        CustomNetworkImage(imageUrl: image?? "", height: 200, width: 338),
         Gap(16),
         _PredictionSection(predictions: predictions, analystLabel: analystLabel, matchTitle: matchTitle),
       ],
@@ -57,7 +58,7 @@ class _CustomHeader extends StatelessWidget {
 }
 
 class _PredictionSection extends StatelessWidget {
-  final List<String> predictions;
+  final String predictions;
   final String analystLabel;
   final String matchTitle;
 
@@ -106,7 +107,7 @@ class _MatchRow extends StatelessWidget {
 }
 
 class _PredictionDetails extends StatelessWidget {
-  final List<String> predictions;
+  final String predictions;
 
   _PredictionDetails({required this.predictions});
 
@@ -117,10 +118,7 @@ class _PredictionDetails extends StatelessWidget {
       children: [
         Assets.icons.prediction.svg(),
         Gap(6),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: predictions.map((prediction) => CustomText(text: prediction)).toList(),
-        ),
+        CustomText(text: predictions)
       ],
     );
   }

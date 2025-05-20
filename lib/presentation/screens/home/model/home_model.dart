@@ -1,65 +1,72 @@
-/*
+// To parse this JSON data, do
+//
+//     final homeModel = homeModelFromJson(jsonString);
 
+import 'dart:convert';
+
+HomeModel homeModelFromJson(String str) => HomeModel.fromJson(json.decode(str));
+
+String homeModelToJson(HomeModel data) => json.encode(data.toJson());
 
 class HomeModel {
-  int statusCode;
-  bool success;
-  String message;
-  Data data;
+  final int? statusCode;
+  final bool? success;
+  final String? message;
+  final Data? data;
 
   HomeModel({
-    required this.statusCode,
-    required this.success,
-    required this.message,
-    required this.data,
+    this.statusCode,
+    this.success,
+    this.message,
+    this.data,
   });
 
   factory HomeModel.fromJson(Map<String, dynamic> json) => HomeModel(
     statusCode: json["statusCode"],
     success: json["success"],
     message: json["message"],
-    data: Data.fromJson(json["data"]),
+    data: json["data"] == null ? null : Data.fromJson(json["data"]),
   );
 
   Map<String, dynamic> toJson() => {
     "statusCode": statusCode,
     "success": success,
     "message": message,
-    "data": data.toJson(),
+    "data": data?.toJson(),
   };
 }
 
 class Data {
-  Meta meta;
-  List<Post> posts;
+  final Meta? meta;
+  final List<HomePost>? posts;
 
   Data({
-    required this.meta,
-    required this.posts,
+    this.meta,
+    this.posts,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    meta: Meta.fromJson(json["meta"]),
-    posts: List<Post>.from(json["posts"].map((x) => Post.fromJson(x))),
+    meta: json["meta"] == null ? null : Meta.fromJson(json["meta"]),
+    posts: json["posts"] == null ? [] : List<HomePost>.from(json["posts"]!.map((x) => HomePost.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
-    "meta": meta.toJson(),
-    "posts": List<dynamic>.from(posts.map((x) => x.toJson())),
+    "meta": meta?.toJson(),
+    "posts": posts == null ? [] : List<dynamic>.from(posts!.map((x) => x.toJson())),
   };
 }
 
 class Meta {
-  int page;
-  int limit;
-  int total;
-  int totalPage;
+  final int? page;
+  final int? limit;
+  final int? total;
+  final int? totalPage;
 
   Meta({
-    required this.page,
-    required this.limit,
-    required this.total,
-    required this.totalPage,
+    this.page,
+    this.limit,
+    this.total,
+    this.totalPage,
   });
 
   factory Meta.fromJson(Map<String, dynamic> json) => Meta(
@@ -77,36 +84,36 @@ class Meta {
   };
 }
 
-class Post {
-  String id;
-  String postTitle;
-  String sportType;
-  String predictionType;
-  String predictionDescription;
-  int winRate;
-  String targetUser;
-  String oddsRange;
-  String postImage;
-  PostedBy postedBy;
-  DateTime createdAt;
-  DateTime updatedAt;
+class HomePost {
+  final String? id;
+  final String? postTitle;
+  final String? sportType;
+  final String? predictionType;
+  final String? predictionDescription;
+  final int? winRate;
+  final String? targetUser;
+  final String? oddsRange;
+  final String? postImage;
+  final PostedBy? postedBy;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
 
-  Post({
-    required this.id,
-    required this.postTitle,
-    required this.sportType,
-    required this.predictionType,
-    required this.predictionDescription,
-    required this.winRate,
-    required this.targetUser,
-    required this.oddsRange,
-    required this.postImage,
-    required this.postedBy,
-    required this.createdAt,
-    required this.updatedAt,
+  HomePost({
+    this.id,
+    this.postTitle,
+    this.sportType,
+    this.predictionType,
+    this.predictionDescription,
+    this.winRate,
+    this.targetUser,
+    this.oddsRange,
+    this.postImage,
+    this.postedBy,
+    this.createdAt,
+    this.updatedAt,
   });
 
-  factory Post.fromJson(Map<String, dynamic> json) => Post(
+  factory HomePost.fromJson(Map<String, dynamic> json) => HomePost(
     id: json["_id"],
     postTitle: json["postTitle"],
     sportType: json["sportType"],
@@ -116,9 +123,9 @@ class Post {
     targetUser: json["targetUser"],
     oddsRange: json["oddsRange"],
     postImage: json["post_image"],
-    postedBy: PostedBy.fromJson(json["postedBy"]),
-    createdAt: DateTime.parse(json["createdAt"]),
-    updatedAt: DateTime.parse(json["updatedAt"]),
+    postedBy: json["postedBy"] == null ? null : PostedBy.fromJson(json["postedBy"]),
+    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -131,33 +138,33 @@ class Post {
     "targetUser": targetUser,
     "oddsRange": oddsRange,
     "post_image": postImage,
-    "postedBy": postedBy.toJson(),
-    "createdAt": createdAt.toIso8601String(),
-    "updatedAt": updatedAt.toIso8601String(),
+    "postedBy": postedBy?.toJson(),
+    "createdAt": createdAt?.toIso8601String(),
+    "updatedAt": updatedAt?.toIso8601String(),
   };
 }
 
 class PostedBy {
-  String id;
-  String authId;
-  String name;
-  String email;
-  String profileImage;
-  String phoneNumber;
-  DateTime createdAt;
-  DateTime updatedAt;
-  int v;
+  final String? id;
+  final String? authId;
+  final String? name;
+  final String? email;
+  final String? profileImage;
+  final String? phoneNumber;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final int? v;
 
   PostedBy({
-    required this.id,
-    required this.authId,
-    required this.name,
-    required this.email,
-    required this.profileImage,
-    required this.phoneNumber,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.v,
+    this.id,
+    this.authId,
+    this.name,
+    this.email,
+    this.profileImage,
+    this.phoneNumber,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
   });
 
   factory PostedBy.fromJson(Map<String, dynamic> json) => PostedBy(
@@ -167,8 +174,8 @@ class PostedBy {
     email: json["email"],
     profileImage: json["profile_image"],
     phoneNumber: json["phoneNumber"],
-    createdAt: DateTime.parse(json["createdAt"]),
-    updatedAt: DateTime.parse(json["updatedAt"]),
+    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
     v: json["__v"],
   );
 
@@ -179,9 +186,8 @@ class PostedBy {
     "email": email,
     "profile_image": profileImage,
     "phoneNumber": phoneNumber,
-    "createdAt": createdAt.toIso8601String(),
-    "updatedAt": updatedAt.toIso8601String(),
+    "createdAt": createdAt?.toIso8601String(),
+    "updatedAt": updatedAt?.toIso8601String(),
     "__v": v,
   };
 }
-*/

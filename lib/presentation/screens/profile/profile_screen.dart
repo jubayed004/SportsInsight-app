@@ -15,12 +15,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
   final profileController = GetControllers.instance.getProfileController();
-final controller = GetControllers.instance.getNavigationControllerMain();
+  final controller = GetControllers.instance.getNavigationControllerMain();
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
@@ -30,124 +30,126 @@ final controller = GetControllers.instance.getNavigationControllerMain();
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-    centerTitle: true,
-          title: CustomText(
-            text: "Profile",fontSize: 16,fontWeight: FontWeight.w600,
-          ),
-
+        centerTitle: true,
+        title: CustomText(
+          text: "Profile",
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       body: RefreshIndicator(
         onRefresh: () async {
-          // profileController.getProfile();
+          profileController.getProfile();
         },
         child: CustomScrollView(
           slivers: [
-
             SliverToBoxAdapter(
               child: Container(
                 padding: EdgeInsets.all(8),
-                margin: EdgeInsets.only(left: 16,right: 16,top: 24),
+                margin: EdgeInsets.only(left: 16, right: 16, top: 24),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(10), // Same as Card's border radius
+                  borderRadius: BorderRadius.circular(10),
+                  // Same as Card's border radius
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1), // Custom shadow color
+                      color: Colors.black.withOpacity(0.1),
+                      // Custom shadow color
                       blurRadius: 24,
                       offset: Offset(1, 1),
                     ),
                   ],
                 ),
-
                 child: Column(
                   children: [
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
+                          SizedBox(
+                          height: 100.h,
+                          width: 100.w,
+                          child: ClipRRect(
+                              borderRadius: BorderRadius.circular(5),
+                              child: CustomNetworkImage(imageUrl: profileController.profile.value.data?.profileImage??"",)
+                          ),
+                        ),
 
-                            SizedBox(
-                              height: 100.h,
-                              width: 100.w,
-                              child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(5),
-                                  child: CustomNetworkImage(imageUrl: profileController.profile.value.data?.profileImage??"",)
-                              ),
-                            ),
-                      /*      SizedBox(
-                              height: 100.h,
-                              width: 100.w,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(5),
-                                child: CustomNetworkImage(
-                                  imageUrl: "assets/icons/Profileicon.svg",
-                                ),
-                              ),
-                            ),*/
-                             Gap(10),
-                            Column(
-
+                        Gap(10),
+                        Expanded(
+                          child: SizedBox(
+                            height: 100.h,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                CustomText(
-                                  text: "Ely Mohammed",
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 14,
-                                ),
-                                Gap(8),
                                 Row(
-
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Assets.icons.alternateEmail.svg(),
-                                    Gap(4),
-                                    FittedBox(child: CustomText(text: "Marvin@gmail.com",overflow: TextOverflow.ellipsis,maxLines: 2,))
+                                    CustomText(
+                                      text: profileController.name.text ?? "",
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 14,
+                                    ),
+                                    Gap(8),
+                                    GestureDetector(
+                                      onTap: () {
+                                        AppRouter.route.pushNamed(RoutePath.editProfileScreen);
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(2),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(2),
+                                          color: Colors.white,
+                                          border: Border.all(
+                                              color: AppColors.greenColor, width: 1),
+                                        ),
+                                        child: GestureDetector(
+                                          onTap: () => AppRouter.route.pushNamed(
+                                            RoutePath.editProfileScreen,
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              Assets.icons.edit.svg(width: 14.w),
+                                              CustomText(
+                                                text: "Edit Profile ",
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 10,
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                                 Gap(8),
                                 Row(
-
+                                  children: [
+                                    Assets.icons.alternateEmail.svg(),
+                                    Gap(4),
+                                    FittedBox(
+                                        child: CustomText(
+                                          text: profileController.email.text ?? "",
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 2,
+                                        ))
+                                  ],
+                                ),
+                                Gap(8),
+                                Row(
                                   children: [
                                     Assets.icons.call.svg(),
                                     Gap(4),
                                     CustomText(text: "(555) 123-4567")
                                   ],
-                                )
+                                ),
+                                Gap(8),
                               ],
                             ),
-                          ],
+                          ),
                         ),
-                     GestureDetector(
-                       onTap: (){
-                         AppRouter.route.pushNamed(RoutePath.editProfileScreen);
-                       },
-                       child: Container(
-                         padding: EdgeInsets.all(2),
-                         decoration:BoxDecoration(
-                           borderRadius: BorderRadius.circular(2),
-                           color: Colors.white,
-                           border: Border.all(color: AppColors.greenColor,width: 1),
-
-                         ),
-                         child: GestureDetector(
-                           onTap: ()=> AppRouter.route.pushNamed(
-                             RoutePath.editProfileScreen,
-                           ),
-                           child: Row(
-                             children: [
-                               Assets.icons.edit.svg(width: 14.w),
-                               CustomText(text: "Edit Profile ",fontWeight: FontWeight.w500,fontSize: 10,)
-                             ],
-                           ),
-                         ),
-                       ),
-                     )
-
                       ],
                     ),
-
                   ],
                 ),
               ),
@@ -160,33 +162,31 @@ final controller = GetControllers.instance.getNavigationControllerMain();
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ProfileBoxCard(
-
                       icons: Assets.icons.setting.svg(),
                       text: "Account Setting",
                       onTap: () {
                         AppRouter.route.pushNamed(RoutePath.settingsScreen);
                       },
                     ),
-
                     ProfileBoxCard(
                       icons: Assets.icons.givefeedback.svg(),
-                      text: "Give Feedback", onTap: () {
-                      showCustomAnimatedDialogTwo(
-                        context: context,
-                        controller: controller,
-                      );
-                    },
+                      text: "Give Feedback",
+                      onTap: () {
+                        showCustomAnimatedDialogTwo(
+                          context: context,
+                          controller: controller,
+                        );
+                      },
                       //onTap: () => buildShowLanguageDialog(context),
                     ),
                     ProfileBoxCard(
                       icons: Assets.icons.notification.svg(),
                       text: "Notification",
                       onTap: () {
-                     controller.selectedNavIndex.value = 2;
+                        controller.selectedNavIndex.value = 2;
                       },
                     ),
                     CustomAlignText(
-
                       text: "more",
                       color: AppColors.blackColor,
                       fontSize: 16,
@@ -209,73 +209,75 @@ final controller = GetControllers.instance.getNavigationControllerMain();
                     ),
                     ProfileBoxCard(
                       icons: Assets.icons.helpsupport.svg(),
-                      text: "Help/Support", onTap: () {
-                      AppRouter.route.pushNamed(RoutePath.helpFaqScreen);
-                    },
-
+                      text: "Help/Support",
+                      onTap: () {
+                        AppRouter.route.pushNamed(RoutePath.helpFaqScreen);
+                      },
                     ),
                     ProfileBoxCard(
-                      icons: Assets.icons.logout.svg(),
-                      text: "Log Out",
-                      onTap:
-                          () {
-                            showCustomAnimatedDialog(
-                              animationSrc: "assets/images/warning.png",
-                              context: context,
-                              title: "Warning",
-                              subtitle: "Are you sure you want to change your subscription plan?",
-                              actionButton: [
-                                CustomButton(
-                                  width: double.infinity,
-                                  height: 36,
-                                  fillColor: Colors.white,                 // White background
-                                  borderWidth: 1,                          // Border width
-                                  borderColor: AppColors.greenColor,               // Border color (black)
-                                  onTap: () {
-                                    AppRouter.route.pop();
-                                  },
-                                  textColor: AppColors.greenColor,
-                                  title: "Cancel",
-                                  isBorder: true,
-                                  fontSize: 14,// Ensure the border is visible
-                                ),
-                                CustomButton(
-                                  width: double.infinity,
-                                  height: 36,
-                                  onTap: ()async{
-
-                                    AppRouter.route.pop();
-                                    await Future.delayed(Duration(milliseconds: 100));
-                                    showCustomAnimatedDialog(
-                                      context: context,
-                                      title: "Success",
-                                      subtitle: "You have been logged out successfully.",
-                                      animationSrc: "assets/animation/success.json",  // Path to your Lottie animation
-                                      isDismissible: true,
-                                      actionButton: [
-                                        CustomButton(
-                                          height: 36,
-                                          width: 100,
-                                          onTap: () {
-                                            AppRouter.route.goNamed(RoutePath.signInScreen);  // Navigate
-                                          },
-                                          title: "Confirm",
-                                          fontSize: 14,
-                                        ),
-                                      ],
-                                    );
-
-
-                                  },
-                                  title: " Confirm",
-                                  fontSize: 14,
-
-                                ),
-                              ],
-                            );
-                          }
-
-                    ),
+                        icons: Assets.icons.logout.svg(),
+                        text: "Log Out",
+                        onTap: () {
+                          showCustomAnimatedDialog(
+                            animationSrc: "assets/images/warning.png",
+                            context: context,
+                            title: "Warning",
+                            subtitle:
+                                "Are you sure you want to change your subscription plan?",
+                            actionButton: [
+                              CustomButton(
+                                width: double.infinity,
+                                height: 36,
+                                fillColor: Colors.white,
+                                // White background
+                                borderWidth: 1,
+                                // Border width
+                                borderColor: AppColors.greenColor,
+                                // Border color (black)
+                                onTap: () {
+                                  AppRouter.route.pop();
+                                },
+                                textColor: AppColors.greenColor,
+                                title: "Cancel",
+                                isBorder: true,
+                                fontSize: 14, // Ensure the border is visible
+                              ),
+                              CustomButton(
+                                width: double.infinity,
+                                height: 36,
+                                onTap: () async {
+                                  AppRouter.route.pop();
+                                  await Future.delayed(
+                                      Duration(milliseconds: 100));
+                                  showCustomAnimatedDialog(
+                                    context: context,
+                                    title: "Success",
+                                    subtitle:
+                                        "You have been logged out successfully.",
+                                    animationSrc:
+                                        "assets/animation/success.json",
+                                    // Path to your Lottie animation
+                                    isDismissible: true,
+                                    actionButton: [
+                                      CustomButton(
+                                        height: 36,
+                                        width: 100,
+                                        onTap: () {
+                                          AppRouter.route.goNamed(RoutePath
+                                              .signInScreen); // Navigate
+                                        },
+                                        title: "Confirm",
+                                        fontSize: 14,
+                                      ),
+                                    ],
+                                  );
+                                },
+                                title: " Confirm",
+                                fontSize: 14,
+                              ),
+                            ],
+                          );
+                        }),
                   ],
                 ),
               ),
@@ -285,7 +287,4 @@ final controller = GetControllers.instance.getNavigationControllerMain();
       ),
     );
   }
-
-
 }
-

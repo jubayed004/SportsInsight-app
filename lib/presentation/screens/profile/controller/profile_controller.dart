@@ -32,8 +32,10 @@ class ProfileController extends GetxController {
       if (response.statusCode == 200) {
         final newData = ProfileModel.fromJson(response.body);
         profile.value = newData;
-        firstName = TextEditingController(text: newData.data?.firstName?? "");
-        lastname = TextEditingController(text: newData.data?.lastName?? "");
+        name = TextEditingController(text: newData.data?.name??"");
+        email = TextEditingController(text: newData.data?.email?? "");
+        number = TextEditingController(text: newData.data?.phoneNumber?? "");
+
         loadingMethod(Status.completed);
       } else {
         if (response.statusCode == 503) {
@@ -54,8 +56,10 @@ class ProfileController extends GetxController {
 
   Rx<XFile?> selectedImage = Rx<XFile?>(null);
   RxBool isUpdateLoading = false.obs;
-  TextEditingController firstName = TextEditingController();
-  TextEditingController lastname = TextEditingController();
+
+  TextEditingController name = TextEditingController();
+  TextEditingController email = TextEditingController();
+  TextEditingController number = TextEditingController();
 
   Future<void> pickImage() async {
     XFile? image = await _imagePicker.pickImage(source: ImageSource.gallery, imageQuality: 80);
@@ -69,10 +73,9 @@ class ProfileController extends GetxController {
       isUpdateLoading.value = true;
 
       final body = {
-        "data": jsonEncode({
-          "firstName": firstName.text,
-          "lastName": lastname.text,
-        }),
+        "name": name.text,
+        "phoneNumber": email.text,
+        "address": email.text,
       };
 
       final List<MultipartBody> multipartBody = [];

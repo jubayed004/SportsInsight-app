@@ -31,7 +31,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: Obx(()=>controller.loading.value == Status.completed?ClipRRect(
               borderRadius: BorderRadius.circular(25),
               child: controller.loading.value == Status.completed?
-              CustomNetworkImage(imageUrl: controller.profile.value.data?.profileImage?? ""):
+              CustomNetworkImage(imageUrl: /*controller.profile.value.data?.profileImage??*/ ""):
               Container(
                 height: 100,
                 width: 100,
@@ -60,7 +60,9 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Obx(()=>controller.loading.value == Status.completed?
-          Text("Hello Jane Copper ${controller.profile.value.data?.firstName??""} ${controller.profile.value.data?.lastName??""}", style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)):
+          Text("Hello Jane Copper ",
+     /*   ${controller.profile.value.data?.firstName??""} ${controller.profile.value.data?.lastName??""}*/
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)):
           Shimmer.fromColors(
             baseColor: AppColors.whiteColor.withValues(alpha: 0.2),
             highlightColor: AppColors.whiteColor.withValues(alpha: 0.5),
