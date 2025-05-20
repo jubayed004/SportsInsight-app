@@ -1,4 +1,5 @@
 import 'package:betwise_app/core/custom_assets/assets.gen.dart';
+import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/dialog/show_custom_animated_dialog.dart';
 import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
@@ -221,25 +222,7 @@ class SubscriptionStatusScreen extends StatelessWidget {
                       onTap: ()async{
 
                         AppRouter.route.pop();
-                        await Future.delayed(Duration(milliseconds: 100));
-                        /*     showCustomAnimatedDialog(
-                          context: context,
-                          title: "Success",
-                          subtitle: "Your password has been changed successfully.",
-                          animationSrc: "assets/animation/success.json",  // Path to your Lottie animation
-                          isDismissible: true,
-                          actionButton: [
-                            CustomButton(
-                              height: 36,
-                              width: 100,
-                              onTap: () {
-                                AppRouter.route.goNamed(RoutePath.settingsScreen);  // Navigate
-                              },
-                              title: "Confirm",
-                              fontSize: 14,
-                            ),
-                          ],
-                        );*/
+                        AppRouter.route.pushNamed(RoutePath.changeSubscriptionScreen);
 
                       },
                       title: " Confirm",

@@ -58,14 +58,14 @@ String noInternetConnection = "no_internet_connection".tr;
 final ConnectionChecker connectionChecker = serviceLocator();
 
 class ApiClient {
-  //=========================== Get method ======================
+  ///=========================== Get method ======================///
 
   Future<Response> get(
       {required String url,
         bool isBasic = false,
         int duration = 30,
       }) async {
-    /// ======================- Check Internet ===================
+    /// ======================- Check Internet ===================///
 
     if (!await connectionChecker.isConnected) {
       log.i('|📍📍📍|----------------- [[ GET ]] method GET Internet Issue, URL $url -----------------|📍📍📍|');

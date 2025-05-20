@@ -74,8 +74,8 @@ class ProfileController extends GetxController {
 
       final body = {
         "name": name.text,
-        "phoneNumber": email.text,
-        "address": email.text,
+        "phoneNumber": number.text,
+        "email": email.text,
       };
 
       final List<MultipartBody> multipartBody = [];
