@@ -12,180 +12,39 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class HomeController extends GetxController{
- final PagingController<int, Widget> pagingController = PagingController(firstPageKey: 1);
+ final PagingController<int, HomePost> pagingController = PagingController(firstPageKey: 1);
  final TextEditingController searchController = TextEditingController();
   final ApiClient apiClient = serviceLocator();
   RxBool isLoadingMove = false.obs;
 
-  List<Widget> bitwiseCard = [
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.homeimage.image(),
-    // Example URL
-   ),
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.homeimage.image(),
-    // Example URL
-   ),
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.homeimage.image(),
-    // Example URL
-   ),
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.hometwo.image(),
-    // Example URL
-   ),
-
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.hometwo.image(),
-    // Example URL
-   ),
-
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.hometwo.image(),
-    // Example URL
-   ),
-
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.hometwo.image(),
-    // Example URL
-   ),
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.homethreeimge.image(),
-    // Example URL
-   ),
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.homethreeimge.image(),
-    // Example URL
-   ),
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.homethreeimge.image(),
-    // Example URL
-   ),
-
-   CustomPostWidget(
-    timeAgo: "Posted 2h ago",
-    matchTitle: "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-    predictions: [
-     "─ Over 220.5 Points @ 1.95",
-     "─ Lakers Win by Spread",
-    ],
-    analystLabel: "Gold Analyst",
-    image: Assets.images.homethreeimge.image(),
-    // Example URL
-   ),
-
-  ];
-
   Future<void> getProject(int pageKey) async {
     if (isLoadingMove.value) return;
     isLoadingMove.value = true;
-
-    pagingController.appendLastPage(bitwiseCard);
-
-/*
-
     try {
-       final response = await apiClient.get(url: ApiUrl.getAllPlace(pageKey: pageKey,));
-
+       final response = await apiClient.get(url: ApiUrl.getAllPost(pageKey: pageKey,));
       if (response.statusCode == 200) {
         final userServiceAll = HomeModel.fromJson(response.body);
         final newItems = userServiceAll.data?.posts ?? [];
-
         if (newItems.isEmpty) {
-          isLoadingMove.value = false;a
+          isLoadingMove.value = false;
         } else {
           isLoadingMove.value = false;
           pagingController.appendPage(newItems, pageKey + 1);
         }
       } else {
-        isLoadingMove.value = false;
-        pagingController.error = 'Error fetching data';
+        if (response.statusCode == 503) {
+          pagingController.error = 'An error occurred';
+        } else if (response.statusCode == 404) {
+          pagingController.error = 'An error occurred';
+        } else {
+          pagingController.error = 'An error occurred';
+        }
       }
     } catch (e) {
       pagingController.error = 'An error occurred';
     } finally {
       isLoadingMove.value = false;
-    }*/
+    }
   }
 
   @override

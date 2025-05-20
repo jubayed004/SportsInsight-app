@@ -94,7 +94,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 fillColor: Colors.white,
                 hintText: "Ely Mohammed",
                 keyboardType: TextInputType.name,
-                textEditingController: controller.firstName,
+                textEditingController: controller.name,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'first_name_is_required';
@@ -107,6 +107,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               CustomAlignText(text: "Email",fontWeight: FontWeight.w500,),
               Gap(8.0),
               CustomTextField(
+              textEditingController: controller.email,
                 hintText: "michelle.rivera@example.com",
                 fieldBorderColor: AppColors.secondTextColor,
                 fieldBorderRadius: 10,
@@ -132,6 +133,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               CustomAlignText(text: " Contact number",fontWeight: FontWeight.w500,),
               const Gap(8),
               CustomTextField(
+                textEditingController: controller.number,
                 fillColor: Colors.white,
                 hintText: "(603) 555-0123",
                 keyboardType: TextInputType.number,
@@ -146,8 +148,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               const Gap(12),
 
 
-              ///=============================== Sign Up text ==================================
-              const Gap(12),
+
           CustomButton(
             title: "Update",
 
@@ -156,7 +157,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 if (_formKey.currentState!.validate()) {
                       controller.updateProfile();
                     }
-
               showCustomAnimatedDialog(
                 animationSrc: "assets/images/warning.png",
                 context: context,
@@ -195,6 +195,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             height: 36,
                             width: 100,
                             onTap: () {
+
                               AppRouter.route.pop();
                               AppRouter.route.pop();
                             },

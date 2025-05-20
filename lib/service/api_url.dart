@@ -15,7 +15,9 @@ class ApiUrl {
   static reset() => '$base/auth/reset-password';
 
   /// Login Flow
+
   static login() => '$base/auth/login';
+
   static profile() => '$base/user/profile';
   static changePassword() => '$base/auth/change-password';
   static deleteUser() => '$base/user/delete-account';
@@ -39,7 +41,7 @@ class ApiUrl {
 
 
   ///Update Profile=============
-  static updateProfile() => '$base/normal-user/update-profile';
+  static updateProfile() => '$base/user/edit-profile';
 
 
 
@@ -56,8 +58,14 @@ class ApiUrl {
 
 
   ///User All==================
-  static getAllPlace({required int pageKey}) => '$base/place/get-all-place?page=$pageKey&limit=10';
-  static getAllSearch({required int pageKey,required String search, required String placeId, required String city, required String country}) => '$base/place/get-all-place?searchTerm=$search&city=$city&country=$country&placeType=$placeId&status=Approved&page=$pageKey&limit=10';
+  static getAllPost({required int pageKey}) => '$base/post/get-all-posts?page=$pageKey&limit=10';
+
+  static getAllType() => '$base/post/get-all-unique-types';
+
+  static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction}){
+    return '$base/post/get-all-posts?targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=10';
+  }
+
   static getSinglePlace({required String id}) => '$base/place/get-single-place/$id';
   static addPlace() => '$base/place/add-place';
   static getNotification({required int pageKey}) => '$base/notification/get-all-notifications?page=$pageKey&limit=20';

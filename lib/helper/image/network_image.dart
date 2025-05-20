@@ -33,12 +33,12 @@ class CustomNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String finalUrl = "http://10.0.60.137:5055/$imageUrl";
+    final String finalUrl = "http://10.0.60.26:8003/$imageUrl";
 
     if (imageUrl.isEmpty) {
       print("Empty Image URL: $imageUrl");
       return CachedNetworkImage(
-        imageUrl: "http://10.0.60.137:5055/uploads/images/category/1741837193950-photo-1470225620780-dba8ba36b745.jpg",
+        imageUrl: finalUrl,
         fit: fit,
         imageBuilder: (context, imageProvider) => Container(
           height: height,

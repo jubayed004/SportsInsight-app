@@ -1,19 +1,11 @@
 import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/presentation/components/custom_image/custom_image.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/screens/notify/model/notify_model.dart';
-import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
-
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
-import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:timeago/timeago.dart' as timeago;
-
-
 
 class NotifyScreen extends StatefulWidget {
   const NotifyScreen({super.key});
@@ -68,12 +60,19 @@ class _NotifyScreenState extends State<NotifyScreen> {
                       textAlign: TextAlign.start,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    trailing:  Assets.icons.remove.svg(
-                      height: 26,
-                      width: 26,
-                      colorFilter: const ColorFilter.mode(
-                        Color(0xFF6B7280),
-                        BlendMode.srcIn,
+                    trailing:  GestureDetector(
+                      onTap: (){
+                        if(item.id != null ){
+                          controller.deleteNotification(item.id?? "");
+                        }
+                      },
+                      child: Assets.icons.remove.svg(
+                        height: 26,
+                        width: 26,
+                        colorFilter: const ColorFilter.mode(
+                          Color(0xFF6B7280),
+                          BlendMode.srcIn,
+                        ),
                       ),
                     ),
                     leading: Container(

@@ -1,6 +1,7 @@
 
 
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
+import 'package:betwise_app/helper/toast_message/toast_message.dart';
 
 import 'package:betwise_app/presentation/screens/notify/model/notify_model.dart';
 import 'package:betwise_app/service/api_service.dart';
@@ -71,7 +72,7 @@ class NotifyController extends GetxController {
 
 
   Future<void> deleteNotification( String id) async {
-/*    try {
+    try {
       final response = await apiClient.delete(
         url: ApiUrl.deleteNotification( id: id), body: {},
       );
@@ -84,7 +85,7 @@ class NotifyController extends GetxController {
       }
     } catch (e) {
       toastMessage(message: "Something went wrong");
-    }*/
+    }
   }
 
 

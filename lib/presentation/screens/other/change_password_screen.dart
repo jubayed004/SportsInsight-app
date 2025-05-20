@@ -112,9 +112,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   title: "Update",
                   isLoading: controller.changePasswordLoading.value,
                   onTap: () {
-                   /* if(_formKey.currentState!.validate()){
-                      controller.changePassword();
-                    }*/
+
                     showCustomAnimatedDialog(
                       animationSrc: "assets/images/warning.png",
                       context: context,
@@ -153,6 +151,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                                   height: 36,
                                   width: 100,
                                   onTap: () {
+                                    if(_formKey.currentState!.validate()){
+                                      controller.changePassword();
+                                    }
                                     AppRouter.route.pop();  // Navigate
                                   },
                                   title: "Confirm",

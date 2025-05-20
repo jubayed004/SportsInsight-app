@@ -11,9 +11,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gap/gap.dart';
+import 'package:get_time_ago/get_time_ago.dart';
 import 'package:iconsax/iconsax.dart';
 
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:intl/intl.dart';
 import 'model/home_model.dart';
 import 'widget/home_app_bar.dart';
 import 'package:betwise_app/controller/get_controllers.dart';
@@ -35,7 +37,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final ScrollController _scrollController = ScrollController();
+
   final homeController = GetControllers.instance.getHomeController();
   final controller = GetControllers.instance.getProfileController();
 
@@ -46,15 +48,15 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
-        controller: _scrollController,
+
         slivers: [
           const SliverGap(34),
 
           /// SliverAppBar (Floating & Snap)
           SliverAppBar(
-            floating: false,   // 🔥 No floating behavior
-            snap: false,       // 🔥 No snapping
-            pinned: false,     // 🔥 AppBar will hide completely when scrolling up
+            floating: false,
+            snap: false,
+            pinned: false,
             backgroundColor: Colors.white,
             elevation: 0,
              toolbarHeight: 90,
@@ -101,7 +103,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Obx(() => controller.loading.value == Status.completed
                                   ? Text(
-                                "Hello Jane Copper ${controller.profile.value.data?.firstName ?? ""} ${controller.profile.value.data?.lastName ?? ""}",
+                                "Hello Jane Copper ",
+                           /* ${controller.profile.value.data?.firstName ?? ""} ${controller.profile.value.data?.lastName ?? ""}*/
                                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                               )
                                   : Shimmer.fromColors(
@@ -160,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.only(left: 16.0),
-              child: Text("Featured Section", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              child: Text("Product Categories", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             ),
           ),
 
@@ -170,11 +173,12 @@ class _HomeScreenState extends State<HomeScreen> {
               onRefresh: () async {
                 homeController.pagingController.refresh();
               },
-              child: PagedListView<int, Widget>(
+              child: PagedListView<int, HomePost>(
                 pagingController: homeController.pagingController,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                builderDelegate: PagedChildBuilderDelegate<Widget>(
+                builderDelegate: PagedChildBuilderDelegate<HomePost>(
                   itemBuilder: (context, item, index) {
+                    final time = GetTimeAgo.parse(item.updatedAt ?? DateTime.now());
                     return Container(
                       margin: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
@@ -191,7 +195,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(12),
-                        child: item,
+                        child: CustomPostWidget(
+                          timeAgo: time,
+                          matchTitle: item.postTitle??"🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
+                          predictions: item.predictionDescription ?? "",
+                          analystLabel: item.predictionType??"Gold Analyst",
+                          image: item.postImage ??"",
+                        ),
                       ),
                     );
                   },

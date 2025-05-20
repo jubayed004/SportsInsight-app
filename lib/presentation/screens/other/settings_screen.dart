@@ -47,11 +47,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Column(
           children: [
-            SettingNotificationCard(
-              icons: Assets.icons.notificationmail.svg(),
-              text: "Send Notification On Mail",
-              onTap: (){},
-            ),
            controller.isSubscription ? ProfileBoxCard(
               icons: Assets.icons.mysubscip.svg(),
               text: "My Subscription",

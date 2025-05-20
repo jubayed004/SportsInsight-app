@@ -78,13 +78,13 @@ class OtherController extends GetxController{
   final confirmPassword = TextEditingController();
 
   Future<void> changePassword() async {
- /*   try{
+    try{
       changePasswordLoadingMethod(true);
 
       final body = {
         "oldPassword": password.text,
         "newPassword": newPassword.text,
-        "confirmNewPassword": confirmPassword.text
+        "confirmPassword": confirmPassword.text
       };
 
       var response = await apiClient.post(url: ApiUrl.changePassword(),body: body);
@@ -99,7 +99,7 @@ class OtherController extends GetxController{
     }catch(e){
       toastMessage();
       changePasswordLoadingMethod(false);
-    }*/
+    }
 
   }
 
@@ -109,7 +109,6 @@ class OtherController extends GetxController{
   final deletePassword = TextEditingController();
 
   void deleteAccount() async {
-/*
     try{
       deleteMethod(true);
       final body = {
@@ -128,7 +127,6 @@ class OtherController extends GetxController{
     }catch (err){
       deleteMethod(false);
     }
-*/
 
   }
   @override
