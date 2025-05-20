@@ -45,45 +45,19 @@ class ApiUrl {
 
 
 
-  //static updateVideo({required String id}) => '$base/video/update-video/$id';
-
-  static searchPlace() => '$base/search-place';
-
-  static createRegulation() => '$base/regulation/create-regulation';
-  static updateRegulation({required String id}) => '$base/regulation/update-regulation/$id';
-
-  //static sendCollaboration() => '$base/collaboration/send-request';
-
-  //static homePageChange() => '$base/normal-user/increase-total-scroll';
-
-
   ///User All==================
   static getAllPost({required int pageKey}) => '$base/post/get-all-posts?page=$pageKey&limit=10';
-
   static getAllType() => '$base/post/get-all-unique-types';
-
   static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction}){
     return '$base/post/get-all-posts?targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=10';
   }
-
-  static getSinglePlace({required String id}) => '$base/place/get-single-place/$id';
-  static addPlace() => '$base/place/add-place';
   static getNotification({required int pageKey}) => '$base/notification/get-all-notifications?page=$pageKey&limit=20';
   static deleteNotification({required String id}) => '$base/notification/delete-notification/$id';
-  static getDashboard({required String status, required int page}) => '$base/place/get-all-place?status=$status&page=$page&limit=10&sortBy=updatedAt';
-
-  static getCountryCity() => '$base/get-country-city';
-  static updateStatus({required String id}) => '$base/place/approve-reject/$id';
-  static getSingleRegulation({required String country}) => '$base/regulation/get-single-regulation?country=$country';
 
 
 
+///=============================Subscription ==================
+  static getSubscription() => '$base/subscription-plan/get-all-subscriptionPlans';
 
 
-  static getAllInbox({required int pageKey, required String search}) => '$base/conversation/get-chat-list?page=$pageKey&limit=10&searchTerm=$search';
-  static getAllCollaboration({required int pageKey, required String params}) => '$base/collaboration/my-collaborations?status=$params&page=$pageKey&limit=10';
-
-  static acceptRejectCollaboration({required String id}) => '$base/collaboration/accept-reject-collaboration/$id';
-  static completeCollaboration({required String id}) => '$base/collaboration/mark-as-complete/$id';
-  static addRemoveBookmark({required String id}) => '$base/bookmark/add-delete-bookmark/$id';
 }

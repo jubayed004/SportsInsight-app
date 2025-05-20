@@ -14,7 +14,9 @@ import 'package:betwise_app/presentation/screens/other/privacy_policy.dart';
 import 'package:betwise_app/presentation/screens/other/settings_screen.dart';
 import 'package:betwise_app/presentation/screens/other/terms_of_condition.dart';
 import 'package:betwise_app/presentation/screens/profile/edit/edit_profile_screen.dart';
+import 'package:betwise_app/presentation/screens/search/search_screen.dart';
 import 'package:betwise_app/presentation/screens/splash/splash_screen.dart';
+import 'package:betwise_app/presentation/screens/subscription/change_subscription/change_subscription_screen.dart';
 import 'package:betwise_app/presentation/screens/subscription/subscription_screen.dart';
 import 'package:betwise_app/presentation/screens/subscription/subscription_status/subcription_status_screen.dart';
 import 'package:flutter/cupertino.dart';
@@ -110,12 +112,26 @@ class AppRouter {
               state: state,
             ),
       ),
+
+
       GoRoute(
         name: RoutePath.notifyScreen,
         path: RoutePath.notifyScreen.addBasePath,
         pageBuilder:
             (context, state) => _buildPageWithAnimation(
               child: const NotifyScreen(),
+              state: state,
+            ),
+      ),
+
+
+
+      GoRoute(
+        name: RoutePath.changeSubscriptionScreen,
+        path: RoutePath.changeSubscriptionScreen.addBasePath,
+        pageBuilder:
+            (context, state) => _buildPageWithAnimation(
+              child: const ChangeSubscriptionScreen(),
               state: state,
             ),
       ),

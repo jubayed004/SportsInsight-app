@@ -85,10 +85,12 @@ class ProfileScreen extends StatelessWidget {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    CustomText(
-                                      text: profileController.name.text ?? "",
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
+                                    Flexible(
+                                      child: CustomText(
+                                        text: profileController.name.text ?? "",
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                      ),
                                     ),
                                     Gap(8),
                                     GestureDetector(
@@ -140,7 +142,7 @@ class ProfileScreen extends StatelessWidget {
                                   children: [
                                     Assets.icons.call.svg(),
                                     Gap(4),
-                                    CustomText(text: "(555) 123-4567")
+                                    CustomText(text: profileController.number.text??"")
                                   ],
                                 ),
                                 Gap(8),

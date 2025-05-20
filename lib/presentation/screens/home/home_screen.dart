@@ -40,7 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final homeController = GetControllers.instance.getHomeController();
   final controller = GetControllers.instance.getProfileController();
-
+  final navigationController = GetControllers.instance.getNavigationControllerMain();
   @override
   Widget build(BuildContext context) {
     final double width = MediaQuery.of(context).size.width;
@@ -103,8 +103,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Obx(() => controller.loading.value == Status.completed
                                   ? Text(
-                                "Hello Jane Copper ",
-                           /* ${controller.profile.value.data?.firstName ?? ""} ${controller.profile.value.data?.lastName ?? ""}*/
+                                "Hello ${controller.profile.value.data?.name?? ""} ",
+
                                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                               )
                                   : Shimmer.fromColors(
@@ -144,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       child: CupertinoSearchTextField(
                         onTap: () {
-                          // Navigate or custom logic
+                          navigationController.selectedNavIndex.value = 2;
                         },
                         keyboardType: TextInputType.none,
                         placeholder: "Search Here",
@@ -184,10 +184,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.greenColor.withOpacity(0.4), width: 1),
+                        border: Border.all(color: AppColors.greenColor.withValues(alpha: 0.4), width: 1),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
+                            color: Colors.black.withValues(alpha: 0.1),
                             blurRadius: 8,
                             offset: const Offset(1, 2),
                           ),
@@ -197,9 +197,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.all(12),
                         child: CustomPostWidget(
                           timeAgo: time,
-                          matchTitle: item.postTitle??"🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
+                          matchTitle: item.postTitle??"",
                           predictions: item.predictionDescription ?? "",
-                          analystLabel: item.predictionType??"Gold Analyst",
+                          analystLabel: item.predictionType??"",
                           image: item.postImage ??"",
                         ),
                       ),

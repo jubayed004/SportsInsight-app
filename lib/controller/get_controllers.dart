@@ -10,6 +10,7 @@ import 'package:betwise_app/presentation/screens/onboarding/controller/onboardin
 import 'package:betwise_app/presentation/screens/other/controller/other_controller.dart';
 import 'package:betwise_app/presentation/screens/profile/controller/profile_controller.dart';
 import 'package:betwise_app/presentation/screens/search/controller/search_screen_controller.dart';
+import 'package:betwise_app/presentation/screens/subscription/controller/subscription_controller.dart';
 import 'package:get/get.dart';
 
 
@@ -89,5 +90,13 @@ class GetControllers {
       Get.put(NotifyController());
     }
     return Get.find<NotifyController>();
+  }
+
+
+  SubscriptionController getSubscriptionController() {
+    if (!Get.isRegistered<SubscriptionController>()) {
+      Get.put(SubscriptionController());
+    }
+    return Get.find<SubscriptionController>();
   }
 }

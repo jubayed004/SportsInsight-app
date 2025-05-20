@@ -25,6 +25,8 @@ class RoutePath{
   static const String helpFaqScreen = 'helpFaqScreen';
   static const String subscriptionScreen = 'subscriptionScreen';
   static const String subscriptionStatusScreen = 'subscriptionStatusScreen';
+  static const String changeSubscriptionScreen = 'changeSubscriptionScreen';
+
 
 
 

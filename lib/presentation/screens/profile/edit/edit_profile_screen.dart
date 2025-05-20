@@ -59,8 +59,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(50),
                         child: Obx(() {
-                          return controller.selectedImage.value != null? Image.file(File(controller.selectedImage.value?.path??""), fit: BoxFit.cover) :
-                          CustomNetworkImage(imageUrl: controller.profile.value.data?.profileImage?? "");
+                          return controller.selectedImage.value != null? Image.file(File(controller.selectedImage.value?.path??""), fit: BoxFit.cover) : CustomNetworkImage(imageUrl: controller.profile.value.data?.profileImage?? "");
                         }),
                       ),
                     ),
@@ -154,9 +153,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
             isLoading: controller.isUpdateLoading.value,
             onTap: () {
-                if (_formKey.currentState!.validate()) {
-                      controller.updateProfile();
-                    }
+
               showCustomAnimatedDialog(
                 animationSrc: "assets/images/warning.png",
                 context: context,
@@ -195,7 +192,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             height: 36,
                             width: 100,
                             onTap: () {
-
+                              if (_formKey.currentState!.validate()) {
+                                controller.updateProfile();
+                              }
                               AppRouter.route.pop();
                               AppRouter.route.pop();
                             },
