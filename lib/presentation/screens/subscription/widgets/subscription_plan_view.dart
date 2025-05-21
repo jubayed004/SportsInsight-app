@@ -1,3 +1,4 @@
+import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/dialog/show_custom_animated_dialog.dart';
@@ -8,16 +9,23 @@ import 'package:gap/gap.dart';
 
 import 'package:flutter/material.dart';
 
-class SubscriptionPlanView extends StatelessWidget {
+class SubscriptionPlanView extends StatefulWidget {
   final String planName;
   final double price;
-  final String text;
+
   final Color color;
   final Color containerColor;
 
 
   // Ensure the constructor accepts both parameters
-  const SubscriptionPlanView({super.key, required this.planName, required this.price, required this.text, required this.color, required this.containerColor});
+  const SubscriptionPlanView({super.key, required this.planName, required this.price, required this.color, required this.containerColor});
+
+  @override
+  State<SubscriptionPlanView> createState() => _SubscriptionPlanViewState();
+}
+
+class _SubscriptionPlanViewState extends State<SubscriptionPlanView> {
+  final subscriptionController = GetControllers.instance.getSubscriptionController();
 
   @override
   Widget build(BuildContext context) {
@@ -45,28 +53,18 @@ class SubscriptionPlanView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "$planName Plan",
+                      "${widget.planName} Plan",
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: containerColor,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        text,
-                        style: TextStyle(color: color, fontWeight: FontWeight.w300,fontSize: 12),
-                      ),
-                    ),
+
                   ],
                 ),
                 Gap(10),
                 // Plan Price
                 Text.rich(
                   TextSpan(
-                  text: "\$50",// Default style
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 30,color: AppColors.greenColor),
+                    text: subscriptionController.typeModel.value.data?.subscriptionPlans?[0].price?.toString() ?? "", // Fixed this
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 30, color: AppColors.greenColor),
                     children: <TextSpan>[
                       TextSpan(
                         text: ' / month',
@@ -113,7 +111,6 @@ class SubscriptionPlanView extends StatelessWidget {
                    ),
                  ],
                );
-/*
                  showCustomAnimatedDialog(
                  animationSrc: "assets/images/warning.png",
                  context: context,
@@ -140,7 +137,7 @@ class SubscriptionPlanView extends StatelessWidget {
                      onTap: ()async{
 
                        AppRouter.route.pop();
-                       await Future.delayed(Duration(milliseconds: 100));
+
 
 
                      },
@@ -149,7 +146,7 @@ class SubscriptionPlanView extends StatelessWidget {
 
                    ),
                  ],
-               );*/
+               );
 
 
              },

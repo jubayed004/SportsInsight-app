@@ -13,6 +13,8 @@ import 'package:betwise_app/presentation/screens/search/controller/search_screen
 import 'package:betwise_app/presentation/screens/subscription/controller/subscription_controller.dart';
 import 'package:get/get.dart';
 
+import 'global_controller.dart';
+
 
 class GetControllers {
   static final GetControllers _singleton = GetControllers._internal();
@@ -35,6 +37,14 @@ class GetControllers {
     }
     return Get.find<AuthController>();
   }
+
+  GlobalController getGlobalController() {
+    if (!Get.isRegistered<GlobalController>()) {
+      Get.put(GlobalController());
+    }
+    return Get.find<GlobalController>();
+  }
+
   OnboardingController getOnboardingController() {
     if (!Get.isRegistered<OnboardingController>()) {
       Get.put(OnboardingController());

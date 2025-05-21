@@ -1,3 +1,4 @@
+import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/custom_assets/assets.gen.dart';
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
 import 'package:betwise_app/core/route/route_path.dart';
@@ -23,10 +24,12 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   final DBHelper dbHelper = serviceLocator();
+
   @override
   void initState() {
     super.initState();
    checkLoginStatus();
+   GetControllers.instance.getGlobalController();
   }
 
   Future<void> checkLoginStatus() async {

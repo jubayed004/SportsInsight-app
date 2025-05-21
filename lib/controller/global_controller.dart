@@ -1,0 +1,82 @@
+import 'package:betwise_app/core/dependency/get_it_injection.dart';
+import 'package:betwise_app/service/api_service.dart';
+import 'package:betwise_app/service/api_url.dart';
+import 'package:get/get.dart';
+
+class GlobalController extends GetxController{
+  final ApiClient apiClient = serviceLocator();
+  final Rx<bool> isActive = false.obs;
+
+  void getSubscription() async {
+    try {
+      var response = await apiClient.get(url: ApiUrl.checkActive());
+      if (response.statusCode == 200) {
+        final checkModel = CheckActive.fromJson(response.body);
+        isActive.value = checkModel.data?.isVisible ?? false;
+
+        print(isActive.value);
+      }
+    } catch (err) {
+      isActive.value = false;
+    }
+  }
+
+  @override
+  void onReady() {
+    getSubscription();
+    super.onReady();
+  }
+}
+
+
+class CheckActive {
+  final int? statusCode;
+  final bool? success;
+  final String? message;
+  final Data? data;
+
+  CheckActive({
+    this.statusCode,
+    this.success,
+    this.message,
+    this.data,
+  });
+
+  factory CheckActive.fromJson(Map<String, dynamic> json) => CheckActive(
+    statusCode: json["statusCode"],
+    success: json["success"],
+    message: json["message"],
+    data: json["data"] == null ? null : Data.fromJson(json["data"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "statusCode": statusCode,
+    "success": success,
+    "message": message,
+    "data": data?.toJson(),
+  };
+}
+
+class Data {
+  final String? id;
+  final bool? isVisible;
+  final DateTime? updatedAt;
+
+  Data({
+    this.id,
+    this.isVisible,
+    this.updatedAt,
+  });
+
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+    id: json["_id"],
+    isVisible: json["isVisible"],
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "_id": id,
+    "isVisible": isVisible,
+    "updatedAt": updatedAt?.toIso8601String(),
+  };
+}

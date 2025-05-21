@@ -22,19 +22,19 @@ List<TabPair> tabPairs = [
     tab: const Tab(
       text: 'Bronze',
     ),
-    view: const SubscriptionPlanViewTwo(planName: 'Monthly', price: 50, text: 'Popular', color: Color(0xFF2D6AEC), containerColor: Color(0xFFDBEAFE),),
+    view: const SubscriptionPlanViewTwo(planName: 'Monthly', price: 50, color: Color(0xFF2D6AEC), containerColor: Color(0xFFDBEAFE),),
   ),
   TabPair(
     tab: const Tab(
       text: 'Silver',
     ),
-    view: const SubscriptionPlanViewTwo(planName: 'Yearly', price: 70, text: 'Save 20%', color: Colors.black, containerColor: Color(0xFFAFF9BA),),
+    view: const SubscriptionPlanViewTwo(planName: 'Yearly', price: 70, color: Colors.black, containerColor: Color(0xFFAFF9BA),),
   ),
   TabPair(
     tab: const Tab(
       text: 'Gold',
     ),
-    view: const SubscriptionPlanViewTwo(planName: 'Yearly', price: 100, text: 'Save 20%', color: Colors.black, containerColor: Color(0xFFAFF9BA),),
+    view: const SubscriptionPlanViewTwo(planName: 'Yearly', price: 100, color: Colors.black, containerColor: Color(0xFFAFF9BA),),
   )
 ];
 

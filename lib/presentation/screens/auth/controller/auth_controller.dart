@@ -1,4 +1,5 @@
 
+import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
 import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
@@ -16,6 +17,7 @@ class AuthController extends GetxController {
   final ApiClient apiClient = serviceLocator();
   final DBHelper dbHelper = serviceLocator();
 
+  final globalController = GetControllers.instance.getGlobalController();
 
   /// ============================= Login Account =====================================
   RxBool loginLoading = false.obs;
@@ -45,12 +47,20 @@ class AuthController extends GetxController {
 
         dbHelper.saveUserdata(
           token: loginModel.data?.accessToken??'',
-          id: loginModel.data?.profileId??"",
+          id: loginModel.data?.user?.id??"",
           email: decodedToken['email']??"",
           role:  decodedToken['role']??"",
         ).then((value){
           loginMethod(false);
-          AppRouter.route.goNamed(RoutePath.navigationPage);
+          if(globalController.isActive.value){
+            if(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed != true){
+              AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+            }else{
+              AppRouter.route.goNamed(RoutePath.navigationPage);
+            }
+          }else{
+            AppRouter.route.goNamed(RoutePath.navigationPage);
+          }
           email.clear();
           password.clear();
         }).onError((error,stack){
@@ -256,7 +266,11 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value){
           activeMethod(false);
-         AppRouter.route.goNamed(RoutePath.navigationPage,);
+          if(globalController.isActive.value){
+            AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+          }else{
+            AppRouter.route.goNamed(RoutePath.navigationPage);
+          }
           accountVerifyOtp.clear();
         }).onError((error,stack){
           activeMethod(false);
