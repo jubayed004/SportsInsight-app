@@ -58,6 +58,7 @@ class ApiUrl {
 
 ///=============================Subscription ==================
   static getSubscription() => '$base/subscription-plan/get-all-subscriptionPlans';
+  static checkActive() => '$base/subscription-plan/get-subscriptionSectionVisibility';
 
 
 }

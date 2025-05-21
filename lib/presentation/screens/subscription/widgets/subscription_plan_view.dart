@@ -113,7 +113,6 @@ class SubscriptionPlanView extends StatelessWidget {
                    ),
                  ],
                );
-/*
                  showCustomAnimatedDialog(
                  animationSrc: "assets/images/warning.png",
                  context: context,
@@ -140,7 +139,7 @@ class SubscriptionPlanView extends StatelessWidget {
                      onTap: ()async{
 
                        AppRouter.route.pop();
-                       await Future.delayed(Duration(milliseconds: 100));
+
 
 
                      },
@@ -149,7 +148,7 @@ class SubscriptionPlanView extends StatelessWidget {
 
                    ),
                  ],
-               );*/
+               );
 
 
              },

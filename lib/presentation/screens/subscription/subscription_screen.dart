@@ -39,8 +39,7 @@ class SubscriptionScreen extends StatefulWidget {
   _SubscriptionScreenState createState() => _SubscriptionScreenState();
 }
 
-class _SubscriptionScreenState extends State<SubscriptionScreen>
-    with SingleTickerProviderStateMixin {
+class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
