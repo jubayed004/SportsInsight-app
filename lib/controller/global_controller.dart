@@ -13,10 +13,18 @@ class GlobalController extends GetxController{
       if (response.statusCode == 200) {
         final checkModel = CheckActive.fromJson(response.body);
         isActive.value = checkModel.data?.isVisible ?? false;
+
+        print(isActive.value);
       }
     } catch (err) {
       isActive.value = false;
     }
+  }
+
+  @override
+  void onReady() {
+    getSubscription();
+    super.onReady();
   }
 }
 

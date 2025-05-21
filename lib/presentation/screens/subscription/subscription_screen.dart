@@ -1,8 +1,10 @@
+import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/presentation/screens/subscription/widgets/custom_tabbar.dart';
 import 'package:betwise_app/presentation/screens/subscription/widgets/subscription_plan_view.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class TabPair {
   final Tab tab;
@@ -16,19 +18,19 @@ List<TabPair> tabPairs = [
     tab: const Tab(
       text: 'Bronze',
     ),
-    view: const SubscriptionPlanView(planName: 'Monthly', price: 50, text: 'Popular', color: Color(0xFF2D6AEC), containerColor: Color(0xFFDBEAFE),),
+    view: const SubscriptionPlanView(planName: 'Monthly', price: 50,  color: Color(0xFF2D6AEC), containerColor: Color(0xFFDBEAFE),),
   ),
   TabPair(
     tab: const Tab(
       text: 'Silver',
     ),
-    view: const SubscriptionPlanView(planName: 'Yearly', price: 70, text: 'Save 20%', color: Colors.black, containerColor: Color(0xFFAFF9BA),),
+    view: const SubscriptionPlanView(planName: 'Yearly', price: 70,  color: Colors.black, containerColor: Color(0xFFAFF9BA),),
   ),
   TabPair(
     tab: const Tab(
       text: 'Gold',
     ),
-    view: const SubscriptionPlanView(planName: 'Yearly', price: 100, text: 'Save 20%', color: Colors.black, containerColor: Color(0xFFAFF9BA),),
+    view: const SubscriptionPlanView(planName: 'Yearly', price: 100,  color: Colors.black, containerColor: Color(0xFFAFF9BA),),
   )
 ];
 
@@ -41,6 +43,8 @@ class SubscriptionScreen extends StatefulWidget {
 
 class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
+
+final subscriptionController = GetControllers.instance.getSubscriptionController();
 
   @override
   void initState() {
