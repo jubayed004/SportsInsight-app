@@ -8,6 +8,7 @@ import 'package:betwise_app/presentation/components/custom_image/custom_image.da
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/components/custom_text_field/custom_text_field.dart';
 import 'package:betwise_app/presentation/screens/nav/controller/navigation_controller.dart';
+import 'package:betwise_app/presentation/screens/profile/controller/profile_controller.dart';
 import 'package:betwise_app/presentation/widget/show_custom_animated_dialog/inner_widgets/primary_container.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -17,9 +18,10 @@ void showCustomAnimatedDialogTwo({
   required BuildContext context,
   bool isDismissible = true,
   required NavigationControllerMain controller,
+  required ProfileController profileController,
 }) {
   final barrierLabel = MaterialLocalizations.of(context).modalBarrierDismissLabel;
-
+  final formKey = GlobalKey<FormState>();
   showGeneralDialog(
     context: context,
     barrierDismissible: isDismissible,
@@ -44,74 +46,85 @@ void showCustomAnimatedDialogTwo({
             ),
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Expanded(child: CustomText(text: "Give Feedback",fontSize: 16,fontWeight: FontWeight.w500,textAlign: TextAlign.center,)),
-                      GestureDetector(
-                        onTap: (){
-                          AppRouter.route.pop();
-                        },
-                        child: CircleAvatar(
-                          radius: 12,
-                          backgroundColor: AppColors.greenColor,
-                          child: Icon(Icons.close,color: Colors.white,),
-                        ),
-                      )
-                    ],
-                  ),
-                  Gap(16),
-                  Divider(
-                    height: 1,
-                    color: Color(0xffEAECF0),
-                  ),
-                  Gap(24),
-                  CustomText(text: "Reason for Feedback",fontWeight: FontWeight.w500,fontSize: 16,),
-                  Gap(16),
-                  CustomTextField(
-                    hintText: "Select One ",
-                    fieldBorderColor: AppColors.secondTextColor,
-                    fillColor: Colors.white,
-                  ),
-                  Gap(24),
-                  CustomText(text: "Description",fontWeight: FontWeight.w500,fontSize: 16,),
-                  Gap(16),
-                  PrimaryContainer(
-                    radius: 10,
-                    child: TextField(
-                      onChanged: (value) {},
-                      maxLines: 8,
-                      style: const TextStyle(fontSize: 16, color: Colors.black),
-                      controller: TextEditingController(),
-                      decoration: const InputDecoration(
-                          contentPadding:
-                          EdgeInsets.only(left: 10, right: 10, bottom: 10, top: 10),
-                          border: InputBorder.none,
-                          filled: false,
-                          focusedBorder: InputBorder.none,
-                          errorBorder: InputBorder.none,
-                          disabledBorder: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          hintText: 'Briefly describe the issue...',
-                          hintStyle: TextStyle(fontSize: 14, color: AppColors.blackColor)),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(child: CustomText(text: "Give Feedback",fontSize: 16,fontWeight: FontWeight.w500,textAlign: TextAlign.center,)),
+                        GestureDetector(
+                          onTap: (){
+                            AppRouter.route.pop();
+                          },
+                          child: CircleAvatar(
+                            radius: 12,
+                            backgroundColor: AppColors.greenColor,
+                            child: Icon(Icons.close,color: Colors.white,),
+                          ),
+                        )
+                      ],
                     ),
-                  ),
-                  Gap(16),
-                  CustomButton(onTap: (){
-                    AppRouter.route.pop();
-                    showSuccessDialog(
-                      controller: controller,
-                      context: context,
-                      barrierLabel: barrierLabel,
-                    );
-                  },title: "Submit Report",)
+                    Gap(16),
+                    Divider(
+                      height: 1,
+                      color: Color(0xffEAECF0),
+                    ),
+                    Gap(24),
+                    CustomText(text: "Reason for Feedback",fontWeight: FontWeight.w500,fontSize: 16,),
+                    Gap(16),
+                    CustomTextField(
+                      validator: (v){
 
-                ],
+                      },
+                      textEditingController: profileController.subject,
+                      hintText: "Select One ",
+                      fieldBorderColor: AppColors.secondTextColor,
+                      fillColor: Colors.white,
+                    ),
+                    Gap(24),
+                    CustomText(text: "Description",fontWeight: FontWeight.w500,fontSize: 16,),
+                    Gap(16),
+                    PrimaryContainer(
+                      radius: 10,
+                      child: TextField(
+                        onChanged: (value) {},
+                        maxLines: 8,
+                        controller: profileController.subject,
+                        style: const TextStyle(fontSize: 16, color: Colors.black),
+                        decoration: const InputDecoration(
+                            contentPadding:
+                            EdgeInsets.only(left: 10, right: 10, bottom: 10, top: 10),
+                            border: InputBorder.none,
+                            filled: false,
+                            focusedBorder: InputBorder.none,
+                            errorBorder: InputBorder.none,
+                            disabledBorder: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            hintText: 'Briefly describe the issue...',
+                            hintStyle: TextStyle(fontSize: 14, color: AppColors.blackColor),
+
+                        ),
+
+                      ),
+                    ),
+                    Gap(16),
+                    CustomButton(onTap: (){
+                      AppRouter.route.pop();
+                      showSuccessDialog(
+                        controller: controller,
+                        profile: profileController,
+                        context: context,
+                        barrierLabel: barrierLabel,
+                      );
+                    },title: "Submit Report",)
+
+                  ],
+                ),
               ),
             ),
           ),
@@ -127,6 +140,7 @@ void showCustomAnimatedDialogTwo({
   );
 }
 
+/*
 void showSecondDialog({required BuildContext context, required NavigationControllerMain controller, required String barrierLabel}){
   showCustomAnimatedDialog(
     animationSrc: "assets/images/warning.png",
@@ -158,6 +172,7 @@ void showSecondDialog({required BuildContext context, required NavigationControl
             showSuccessDialog(
               context: context,
               controller: controller,
+              profile: ,
               barrierLabel: barrierLabel,
             );
           });
@@ -170,8 +185,9 @@ void showSecondDialog({required BuildContext context, required NavigationControl
     ],
   );
 }
+*/
 
-void showSuccessDialog({required BuildContext context, required NavigationControllerMain controller, required String barrierLabel}){
+void showSuccessDialog({required BuildContext context, required NavigationControllerMain controller, required ProfileController profile, required String barrierLabel}){
   showGeneralDialog(
     context: context,
     barrierDismissible: true,
@@ -233,6 +249,7 @@ void showSuccessDialog({required BuildContext context, required NavigationContro
                         onTap: () {
                           AppRouter.route.pop();
                           AppRouter.route.pop();
+                          profile.giveFeedback();
                           controller.selectedNavIndex.value =3;
                         },
                         title: "Confirm",

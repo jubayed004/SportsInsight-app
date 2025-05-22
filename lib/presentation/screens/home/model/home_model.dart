@@ -1,12 +1,3 @@
-// To parse this JSON data, do
-//
-//     final homeModel = homeModelFromJson(jsonString);
-
-import 'dart:convert';
-
-HomeModel homeModelFromJson(String str) => HomeModel.fromJson(json.decode(str));
-
-String homeModelToJson(HomeModel data) => json.encode(data.toJson());
 
 class HomeModel {
   final int? statusCode;
@@ -94,7 +85,7 @@ class HomePost {
   final String? targetUser;
   final String? oddsRange;
   final String? postImage;
-  final PostedBy? postedBy;
+  final String? postedBy;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -123,7 +114,7 @@ class HomePost {
     targetUser: json["targetUser"],
     oddsRange: json["oddsRange"],
     postImage: json["post_image"],
-    postedBy: json["postedBy"] == null ? null : PostedBy.fromJson(json["postedBy"]),
+    postedBy: json["postedBy"],
     createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
     updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
   );
@@ -138,56 +129,8 @@ class HomePost {
     "targetUser": targetUser,
     "oddsRange": oddsRange,
     "post_image": postImage,
-    "postedBy": postedBy?.toJson(),
+    "postedBy": postedBy,
     "createdAt": createdAt?.toIso8601String(),
     "updatedAt": updatedAt?.toIso8601String(),
-  };
-}
-
-class PostedBy {
-  final String? id;
-  final String? authId;
-  final String? name;
-  final String? email;
-  final String? profileImage;
-  final String? phoneNumber;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
-  final int? v;
-
-  PostedBy({
-    this.id,
-    this.authId,
-    this.name,
-    this.email,
-    this.profileImage,
-    this.phoneNumber,
-    this.createdAt,
-    this.updatedAt,
-    this.v,
-  });
-
-  factory PostedBy.fromJson(Map<String, dynamic> json) => PostedBy(
-    id: json["_id"],
-    authId: json["authId"],
-    name: json["name"],
-    email: json["email"],
-    profileImage: json["profile_image"],
-    phoneNumber: json["phoneNumber"],
-    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
-    v: json["__v"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "_id": id,
-    "authId": authId,
-    "name": name,
-    "email": email,
-    "profile_image": profileImage,
-    "phoneNumber": phoneNumber,
-    "createdAt": createdAt?.toIso8601String(),
-    "updatedAt": updatedAt?.toIso8601String(),
-    "__v": v,
   };
 }

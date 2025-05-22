@@ -1,48 +1,27 @@
 import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
+import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
+import 'package:betwise_app/presentation/screens/no_internet/no_data_card.dart';
+import 'package:betwise_app/presentation/screens/no_internet/no_internet_card.dart';
 import 'package:betwise_app/presentation/screens/subscription/change_subscription/widgets/custom_tabbar.dart';
 import 'package:betwise_app/presentation/screens/subscription/change_subscription/widgets/subscription_plan_view.dart';
 import 'package:betwise_app/presentation/screens/subscription/widgets/custom_tabbar.dart';
 import 'package:betwise_app/presentation/screens/subscription/widgets/subscription_plan_view.dart';
 import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:betwise_app/utils/app_const/app_const.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:gap/gap.dart';
-
-class TabPair {
-  final Tab tab;
-  final Widget view;
-  TabPair({required this.tab, required this.view});
-}
-
-// TabPairs to hold tabs and their respective views
-List<TabPair> tabPairs = [
-  TabPair(
-    tab: const Tab(
-      text: 'Bronze',
-    ),
-    view: const SubscriptionPlanViewTwo(planName: 'Monthly', price: 50, color: Color(0xFF2D6AEC), containerColor: Color(0xFFDBEAFE),),
-  ),
-  TabPair(
-    tab: const Tab(
-      text: 'Silver',
-    ),
-    view: const SubscriptionPlanViewTwo(planName: 'Yearly', price: 70, color: Colors.black, containerColor: Color(0xFFAFF9BA),),
-  ),
-  TabPair(
-    tab: const Tab(
-      text: 'Gold',
-    ),
-    view: const SubscriptionPlanViewTwo(planName: 'Yearly', price: 100, color: Colors.black, containerColor: Color(0xFFAFF9BA),),
-  )
-];
+import 'package:get/get.dart';
 
 class ChangeSubscriptionScreen extends StatefulWidget {
   const ChangeSubscriptionScreen({super.key});
 
   @override
-  _ChangeSubscriptionScreenState createState() => _ChangeSubscriptionScreenState();
+  _ChangeSubscriptionScreenState createState() =>
+      _ChangeSubscriptionScreenState();
 }
 
 class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
@@ -53,7 +32,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: tabPairs.length, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
   }
 
   @override
@@ -68,15 +47,17 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
       appBar: AppBar(
           backgroundColor: Colors.white,
           centerTitle: true,
-          title: CustomText(text: "Change Subscription Status ",fontSize: 16,fontWeight: FontWeight.w500,),
-          leading:CustomBackButton(
+          title: CustomText(text: "Change Subscription Status ",
+            fontSize: 16,
+            fontWeight: FontWeight.w500,),
+          leading: CustomBackButton(
             onTap: () {
               AppRouter.route.pop();
             },
           )
       ),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(  // Making the entire body scrollable
+      body: SingleChildScrollView( // Making the entire body scrollable
         child: Padding(
           padding: const EdgeInsets.only(top: 24.0, left: 14, right: 14),
           child: Column(
@@ -94,7 +75,9 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
                   Gap(10),
                   Text(
                     "Get the best features to grow your business!",
-                    style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14,color: AppColors.secondTextColor),
+                    style: TextStyle(fontWeight: FontWeight.w400,
+                        fontSize: 14,
+                        color: AppColors.secondTextColor),
                     textAlign: TextAlign.center,
                   ),
                   Gap(24),
@@ -102,14 +85,55 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
                   Gap(24),
                 ],
               ),
-              // TabBarView is now inside a scrollable area
-              SizedBox(
-                height: MediaQuery.of(context).size.height / 2, // You can adjust the size here
+
+              Obx(() {
+                switch (controller.subscription.value) {
+                  case Status.loading:
+                    return Center(
+                      child: SpinKitCircle(
+                        color: Colors.white,
+                        size: 40.0,
+                      ),
+                    );
+                  case Status.internetError:
+                    return NoInternetCard(onTap: ()=>controller.getSubscription());
+                  case Status.noDataFound:
+                    return Center(child: NoDataCard(onTap: ()=>controller.getSubscription()));
+                  case Status.error:
+                    return ErrorCard(onTap: ()=>controller.getSubscription());
+
+                  case Status.completed:
+                    final data = controller.typeModel.value.data?.subscriptionPlans;
+                    return  SizedBox(
+                  height: MediaQuery
+                    .of(context)
+                    .size
+                    .height / 2, // You can adjust the size here
                 child: TabBarView(
-                  physics: NeverScrollableScrollPhysics(),
-                  controller: _tabController,
-                  children: tabPairs.map((tabPair) => tabPair.view).toList(),
+                physics: NeverScrollableScrollPhysics(),
+                controller: _tabController,
+                children: [
+                SubscriptionPlanViewTwo(
+                  id: data?[0].id??"",
+                planName: data?[0].duration??"", price:data?[0].price??0,  color: Colors.black, containerColor: const Color(0xFFAFF9BA), features: data?[0].features ?? [],
                 ),
+                SubscriptionPlanViewTwo(
+                  id: data?[1].id??"",
+                planName: data?[1].duration??"",price: data?[1].price??0,  color: Colors.black, containerColor: Color(0xFFAFF9BA), features: data?[1].features ?? [],
+                ),
+                SubscriptionPlanViewTwo(
+                planName: data?[2].duration??"",
+                  price: data?[2].price??0,
+                  color: Colors.black,
+                  containerColor: Color(0xFFAFF9BA),
+                  id: data?[2].id??"",
+                  features: data?[2].features ?? [],
+                )
+                ],
+                ),
+                );
+                }
+              },
               ),
             ],
           ),

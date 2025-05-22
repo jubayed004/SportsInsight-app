@@ -177,6 +177,7 @@ class ProfileScreen extends StatelessWidget {
                         showCustomAnimatedDialogTwo(
                           context: context,
                           controller: controller,
+                          profileController: profileController
                         );
                       },
                       //onTap: () => buildShowLanguageDialog(context),
