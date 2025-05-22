@@ -1,3 +1,4 @@
+import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/presentation/screens/subscription/subscription_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart'; // Import your app colors
@@ -16,6 +17,7 @@ class CustomTabbar extends StatefulWidget {
 }
 
 class _CustomTabbarState extends State<CustomTabbar> {
+  final controller = GetControllers.instance.getSubscriptionController();
   @override
   void initState() {
     super.initState();
@@ -61,13 +63,13 @@ class _CustomTabbarState extends State<CustomTabbar> {
         unselectedLabelColor: Colors.black,
         tabs: [
           Tab(
-            text: 'Gold',
+            text: controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType??"",
           ),
           Tab(
-            text: 'Silver',
+            text: controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType??"",
           ),
           Tab(
-            text: 'Bronze',
+            text: controller.typeModel.value.data?.subscriptionPlans?[2].subscriptionType??"",
           )
         ],
       ),

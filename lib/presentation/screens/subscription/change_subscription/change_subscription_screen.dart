@@ -47,99 +47,110 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
       appBar: AppBar(
           backgroundColor: Colors.white,
           centerTitle: true,
-          title: CustomText(text: "Change Subscription Status ",
+          title: CustomText(
+            text: "Change Subscription Status ",
             fontSize: 16,
-            fontWeight: FontWeight.w500,),
+            fontWeight: FontWeight.w500,
+          ),
           leading: CustomBackButton(
             onTap: () {
               AppRouter.route.pop();
             },
-          )
-      ),
+          )),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView( // Making the entire body scrollable
-        child: Padding(
-          padding: const EdgeInsets.only(top: 24.0, left: 14, right: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              // Heading and description at the top
-              Column(
-                children: [
-                  Text(
-                    "Choose Your Subscription Plan",
-                    style: TextStyle(fontWeight: FontWeight.w500, fontSize: 24),
-                    textAlign: TextAlign.center,
-                  ),
-                  Gap(10),
-                  Text(
-                    "Get the best features to grow your business!",
-                    style: TextStyle(fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: AppColors.secondTextColor),
-                    textAlign: TextAlign.center,
-                  ),
-                  Gap(24),
-                  CustomTabbar(tabController: _tabController),
-                  Gap(24),
-                ],
-              ),
+      body: Obx(
+        () {
+          switch (controller.subscription.value) {
+            case Status.loading:
+              return Center(
+                child: SpinKitCircle(
+                  color: Colors.white,
+                  size: 40.0,
+                ),
+              );
+            case Status.internetError:
+              return NoInternetCard(onTap: () => controller.getSubscription());
+            case Status.noDataFound:
+              return Center(
+                  child: NoDataCard(onTap: () => controller.getSubscription()));
+            case Status.error:
+              return ErrorCard(onTap: () => controller.getSubscription());
 
-              Obx(() {
-                switch (controller.subscription.value) {
-                  case Status.loading:
-                    return Center(
-                      child: SpinKitCircle(
-                        color: Colors.white,
-                        size: 40.0,
+            case Status.completed:
+              final data = controller.typeModel.value.data?.subscriptionPlans;
+              return SingleChildScrollView(
+                // Making the entire body scrollable
+                child: Padding(
+                  padding:
+                      const EdgeInsets.only(top: 24.0, left: 14, right: 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      // Heading and description at the top
+                      Column(
+                        children: [
+                          Text(
+                            "Choose Your Subscription Plan",
+                            style: TextStyle(
+                                fontWeight: FontWeight.w500, fontSize: 24),
+                            textAlign: TextAlign.center,
+                          ),
+                          Gap(10),
+                          Text(
+                            "Get the best features to grow your business!",
+                            style: TextStyle(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 14,
+                                color: AppColors.secondTextColor),
+                            textAlign: TextAlign.center,
+                          ),
+                          Gap(24),
+                          CustomTabbar(tabController: _tabController),
+                          Gap(24),
+                        ],
                       ),
-                    );
-                  case Status.internetError:
-                    return NoInternetCard(onTap: ()=>controller.getSubscription());
-                  case Status.noDataFound:
-                    return Center(child: NoDataCard(onTap: ()=>controller.getSubscription()));
-                  case Status.error:
-                    return ErrorCard(onTap: ()=>controller.getSubscription());
-
-                  case Status.completed:
-                    final data = controller.typeModel.value.data?.subscriptionPlans;
-                    return  SizedBox(
-                  height: MediaQuery
-                    .of(context)
-                    .size
-                    .height / 2, // You can adjust the size here
-                child: TabBarView(
-                physics: NeverScrollableScrollPhysics(),
-                controller: _tabController,
-                children: [
-                SubscriptionPlanViewTwo(
-                  id: data?[0].id??"",
-                planName: data?[0].duration??"", price:data?[0].price??0,  color: Colors.black, containerColor: const Color(0xFFAFF9BA), features: data?[0].features ?? [],
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height /
+                            2, // You can adjust the size here
+                        child: TabBarView(
+                          physics: NeverScrollableScrollPhysics(),
+                          controller: _tabController,
+                          children: [
+                            SubscriptionPlanViewTwo(
+                              id: data?[0].id ?? "",
+                              planName: data?[0].duration ?? "",
+                              price: data?[0].price ?? 0,
+                              color: Colors.black,
+                              containerColor: const Color(0xFFAFF9BA),
+                              features: data?[0].features ?? [],
+                            ),
+                            SubscriptionPlanViewTwo(
+                              id: data?[1].id ?? "",
+                              planName: data?[1].duration ?? "",
+                              price: data?[1].price ?? 0,
+                              color: Colors.black,
+                              containerColor: Color(0xFFAFF9BA),
+                              features: data?[1].features ?? [],
+                            ),
+                            SubscriptionPlanViewTwo(
+                              planName: data?[2].duration ?? "",
+                              price: data?[2].price ?? 0,
+                              color: Colors.black,
+                              containerColor: Color(0xFFAFF9BA),
+                              id: data?[2].id ?? "",
+                              features: data?[2].features ?? [],
+                            )
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
                 ),
-                SubscriptionPlanViewTwo(
-                  id: data?[1].id??"",
-                planName: data?[1].duration??"",price: data?[1].price??0,  color: Colors.black, containerColor: Color(0xFFAFF9BA), features: data?[1].features ?? [],
-                ),
-                SubscriptionPlanViewTwo(
-                planName: data?[2].duration??"",
-                  price: data?[2].price??0,
-                  color: Colors.black,
-                  containerColor: Color(0xFFAFF9BA),
-                  id: data?[2].id??"",
-                  features: data?[2].features ?? [],
-                )
-                ],
-                ),
-                );
-                }
-              },
-              ),
-            ],
-          ),
-        ),
+              );
+          }
+        },
       ),
-
     );
   }
 }

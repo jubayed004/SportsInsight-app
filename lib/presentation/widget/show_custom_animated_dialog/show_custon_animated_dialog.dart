@@ -92,9 +92,11 @@ void showCustomAnimatedDialogTwo({
                     PrimaryContainer(
                       radius: 10,
                       child: TextField(
-                        onChanged: (value) {},
+                        onChanged: (value) {
+
+                        },
                         maxLines: 8,
-                        controller: profileController.subject,
+                        controller: profileController.feedback,
                         style: const TextStyle(fontSize: 16, color: Colors.black),
                         decoration: const InputDecoration(
                             contentPadding:
@@ -113,7 +115,12 @@ void showCustomAnimatedDialogTwo({
                       ),
                     ),
                     Gap(16),
-                    CustomButton(onTap: (){
+                    CustomButton(
+                      isLoading: profileController.isUpdateLoading.value,
+                      onTap: (){
+                      if(formKey.currentState!.validate()){
+                        profileController.giveFeedback();
+                      }
                       AppRouter.route.pop();
                       showSuccessDialog(
                         controller: controller,
@@ -192,7 +199,7 @@ void showSuccessDialog({required BuildContext context, required NavigationContro
     context: context,
     barrierDismissible: true,
     barrierLabel: barrierLabel,
-    barrierColor: Colors.black.withOpacity(0.5),
+    barrierColor: Colors.black.withValues(alpha: 0.5),
     transitionDuration: const Duration(milliseconds: 600),
     pageBuilder: (
         BuildContext context,
@@ -247,7 +254,7 @@ void showSuccessDialog({required BuildContext context, required NavigationContro
                         height: 36,
                         width: 100,
                         onTap: () {
-                          AppRouter.route.pop();
+
                           AppRouter.route.pop();
                           profile.giveFeedback();
                           controller.selectedNavIndex.value =3;
