@@ -1,38 +1,20 @@
 import 'package:betwise_app/controller/get_controllers.dart';
+import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
+import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
+import 'package:betwise_app/presentation/screens/no_internet/no_data_card.dart';
+import 'package:betwise_app/presentation/screens/no_internet/no_internet_card.dart';
+import 'package:betwise_app/presentation/screens/subscription/change_subscription/widgets/custom_tabbar.dart';
 import 'package:betwise_app/presentation/screens/subscription/widgets/custom_tabbar.dart';
 import 'package:betwise_app/presentation/screens/subscription/widgets/subscription_plan_view.dart';
+import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:betwise_app/utils/app_const/app_const.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-class TabPair {
-  final Tab tab;
-  final Widget view;
-  TabPair({required this.tab, required this.view});
-}
 
-// TabPairs to hold tabs and their respective views
-List<TabPair> tabPairs = [
-  TabPair(
-    tab: const Tab(
-      text: 'Bronze',
-    ),
-    view: const SubscriptionPlanView(planName: 'Monthly', price: 50,  color: Color(0xFF2D6AEC), containerColor: Color(0xFFDBEAFE),),
-  ),
-  TabPair(
-    tab: const Tab(
-      text: 'Silver',
-    ),
-    view: const SubscriptionPlanView(planName: 'Yearly', price: 70,  color: Colors.black, containerColor: Color(0xFFAFF9BA),),
-  ),
-  TabPair(
-    tab: const Tab(
-      text: 'Gold',
-    ),
-    view: const SubscriptionPlanView(planName: 'Yearly', price: 100,  color: Colors.black, containerColor: Color(0xFFAFF9BA),),
-  )
-];
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});
@@ -42,14 +24,13 @@ class SubscriptionScreen extends StatefulWidget {
 }
 
 class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTickerProviderStateMixin {
+  final controller = GetControllers.instance.getSubscriptionController();
   late TabController _tabController;
-
-final subscriptionController = GetControllers.instance.getSubscriptionController();
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: tabPairs.length, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
   }
 
   @override
@@ -61,45 +42,87 @@ final subscriptionController = GetControllers.instance.getSubscriptionController
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       backgroundColor: Colors.white,
-      body: Center(
-        child: SingleChildScrollView(  // Making the entire body scrollable
-          child: Padding(
-            padding: const EdgeInsets.only(top: 56.0, left: 14, right: 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                // Heading and description at the top
-                Column(
-                  children: [
-                    Text(
-                      "Choose Your Subscription Plan",
-                      style: TextStyle(fontWeight: FontWeight.w500, fontSize: 24),
-                      textAlign: TextAlign.center,
-                    ),
-                    Gap(10),
-                    Text(
-                      "Get the best features to grow your business!",
-                      style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14,color: AppColors.secondTextColor),
-                      textAlign: TextAlign.center,
-                    ),
-                    Gap(24),
-                    Custom_Tabbar(tabController: _tabController),
-                    Gap(24),
-                  ],
-                ),
-                // TabBarView is now inside a scrollable area
-                SizedBox(
-                  height: MediaQuery.of(context).size.height / 2, // You can adjust the size here
-                  child: TabBarView(
-                    physics: NeverScrollableScrollPhysics(),
-                    controller: _tabController,
-                    children: tabPairs.map((tabPair) => tabPair.view).toList(),
+      body: SingleChildScrollView( // Making the entire body scrollable
+        child: Padding(
+          padding: const EdgeInsets.only(top: 24.0, left: 14, right: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              // Heading and description at the top
+              Column(
+                children: [
+                  Text(
+                    "Choose Your Subscription Plan",
+                    style: TextStyle(fontWeight: FontWeight.w500, fontSize: 24),
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              ],
-            ),
+                  Gap(10),
+                  Text(
+                    "Get the best features to grow your business!",
+                    style: TextStyle(fontWeight: FontWeight.w400,
+                        fontSize: 14,
+                        color: AppColors.secondTextColor),
+                    textAlign: TextAlign.center,
+                  ),
+                  Gap(24),
+                  CustomTabbar(tabController: _tabController),
+                  Gap(24),
+                ],
+              ),
+
+              Obx(() {
+                switch (controller.subscription.value) {
+                  case Status.loading:
+                    return Center(
+                      child: SpinKitCircle(
+                        color: Colors.white,
+                        size: 40.0,
+                      ),
+                    );
+                  case Status.internetError:
+                    return NoInternetCard(onTap: ()=>controller.getSubscription());
+                  case Status.noDataFound:
+                    return Center(child: NoDataCard(onTap: ()=>controller.getSubscription()));
+                  case Status.error:
+                    return ErrorCard(onTap: ()=>controller.getSubscription());
+
+                  case Status.completed:
+                    final data = controller.typeModel.value.data?.subscriptionPlans;
+                    return  SizedBox(
+                      height: MediaQuery
+                          .of(context)
+                          .size
+                          .height / 2, // You can adjust the size here
+                      child: TabBarView(
+                        physics: NeverScrollableScrollPhysics(),
+                        controller: _tabController,
+                        children: [
+                          SubscriptionPlanView(
+                            id: data?[0].id??"",
+                            planName: data?[0].duration??"", price:data?[0].price??0,  color: Colors.black, containerColor: const Color(0xFFAFF9BA), features: data?[0].features ?? [],
+                          ),
+                          SubscriptionPlanView(
+                            id: data?[1].id??"",
+                            planName: data?[1].duration??"",price: data?[1].price??0,  color: Colors.black, containerColor: Color(0xFFAFF9BA), features: data?[1].features ?? [],
+                          ),
+                          SubscriptionPlanView(
+                            planName: data?[2].duration??"",
+                            price: data?[2].price??0,
+                            color: Colors.black,
+                            containerColor: Color(0xFFAFF9BA),
+                            id: data?[2].id??"",
+                            features: data?[2].features ?? [],
+                          )
+                        ],
+                      ),
+                    );
+                }
+              },
+              ),
+            ],
           ),
         ),
       ),

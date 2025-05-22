@@ -84,7 +84,11 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
                           CustomText(text: "Your subscription is active until:",
                             fontSize: 12,
                             fontWeight: FontWeight.w500,),
-                          CustomText(text: "March 10, 2025",
+                          CustomText(text: DateFormat('MMMM dd, yyyy').format(
+                            profileController.profile.value.data
+                                ?.subscriptionEndDate ??
+                                DateTime.now(),
+                          ),
                             fontWeight: FontWeight.w600,
                             fontSize: 20,),
 

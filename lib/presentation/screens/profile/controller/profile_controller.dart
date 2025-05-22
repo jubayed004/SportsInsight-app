@@ -76,7 +76,7 @@ class ProfileController extends GetxController {
       final body = {
         "name": name.text,
         "phoneNumber": number.text,
-        "email": email.text,
+
       };
 
       final List<MultipartBody> multipartBody = [];
@@ -115,7 +115,11 @@ class ProfileController extends GetxController {
       if(response.statusCode == 200){
         isUpdateLoading.value = false;
         toastMessage(message: response.body?['message']?.toString());
+        subject.clear();
+        feedback.clear();
         AppRouter.route.pop();
+
+
 
       }else{
         toastMessage(message: response.body?['message']?.toString());

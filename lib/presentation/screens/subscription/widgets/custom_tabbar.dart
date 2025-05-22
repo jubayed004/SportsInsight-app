@@ -59,7 +59,17 @@ class _Custom_TabbarState extends State<Custom_Tabbar> {
         ),
         labelColor: Colors.black,
         unselectedLabelColor: Colors.black,
-        tabs: tabPairs.map((tabPair) => tabPair.tab).toList(),
+        tabs: [
+          Tab(
+            text: 'Gold',
+          ),
+          Tab(
+            text: 'Silver',
+          ),
+          Tab(
+            text: 'Bronze',
+          )
+        ],
       ),
     );
   }

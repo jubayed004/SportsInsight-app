@@ -25,7 +25,8 @@ class SubscriptionPlanViewTwo extends StatefulWidget {
     required this.price,
     required this.color,
     required this.containerColor, required this.features,
-    required this.id});
+    required this.id
+  });
 
   @override
   State<SubscriptionPlanViewTwo> createState() =>

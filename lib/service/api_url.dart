@@ -42,7 +42,7 @@ class ApiUrl {
 
   ///Update Profile=============
   static updateProfile() => '$base/user/edit-profile';
-  static giveFeedbacks() => '$base/user/edit-profile';
+  static giveFeedbacks() => '$base/feedback/post-feedback';
 
 
 

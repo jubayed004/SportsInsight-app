@@ -96,36 +96,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 textEditingController: controller.name,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'first_name_is_required';
+                    return 'name is required';
                   }
                   return null;
                 },
               ),
 
-              Gap(14),
-              CustomAlignText(text: "Email",fontWeight: FontWeight.w500,),
-              Gap(8.0),
-              CustomTextField(
-              textEditingController: controller.email,
-                hintText: "michelle.rivera@example.com",
-                fieldBorderColor: AppColors.secondTextColor,
-                fieldBorderRadius: 10,
-                fillColor: Colors.white,
-                keyboardType: TextInputType.emailAddress,
-                //textEditingController:controller.emailSignUp,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Email_is_required';
-                  }
-                  final emailRegex = RegExp(
-                    r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
-                  );
-                  if (!emailRegex.hasMatch(value)) {
-                    return 'Enter_a_valid_email';
-                  }
-                  return null;
-                },
-              ),
+
               Gap(14),
 
               ///=============================== PHONE text ==================================

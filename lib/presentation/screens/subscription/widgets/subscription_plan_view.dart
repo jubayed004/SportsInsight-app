@@ -15,10 +15,11 @@ class SubscriptionPlanView extends StatefulWidget {
 
   final Color color;
   final Color containerColor;
-
+  final String id;
+  final List<String> features;
 
   // Ensure the constructor accepts both parameters
-  const SubscriptionPlanView({super.key, required this.planName, required this.price, required this.color, required this.containerColor});
+  const SubscriptionPlanView({super.key, required this.planName, required this.price, required this.color, required this.containerColor, required this.id, required this.features});
 
   @override
   State<SubscriptionPlanView> createState() => _SubscriptionPlanViewState();
@@ -33,13 +34,15 @@ class _SubscriptionPlanViewState extends State<SubscriptionPlanView> {
       children: [
         Card(
           shape: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: AppColors.blackColor.withValues(alpha: 0.1),
-            )
-          ),
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: AppColors.blackColor.withValues(alpha: 0.1),
+              )),
           child: Container(
-            width: MediaQuery.of(context).size.width,
+            width: MediaQuery
+                .of(context)
+                .size
+                .width,
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
@@ -54,21 +57,29 @@ class _SubscriptionPlanViewState extends State<SubscriptionPlanView> {
                   children: [
                     Text(
                       "${widget.planName} Plan",
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w600),
                     ),
-
                   ],
                 ),
                 Gap(10),
                 // Plan Price
                 Text.rich(
                   TextSpan(
-                    text: subscriptionController.typeModel.value.data?.subscriptionPlans?[0].price?.toString() ?? "", // Fixed this
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 30, color: AppColors.greenColor),
+                    text: widget.price.toString()??
+                        "",
+                    // Fixed this
+                    style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 30,
+                        color: AppColors.greenColor),
                     children: <TextSpan>[
                       TextSpan(
                         text: ' / month',
-                        style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14, color: Colors.grey),
+                        style: TextStyle(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: Colors.grey),
                       ),
                     ],
                   ),
@@ -77,81 +88,74 @@ class _SubscriptionPlanViewState extends State<SubscriptionPlanView> {
                 // Features List
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildFeature("Priority listing"),
-                    Gap(14),
-                    _buildFeature("Customer messaging"),
-                    Gap(14),
-                    _buildFeature("Advanced analytics"),
-                    Gap(14),
-                    _buildFeature("Premium support"),
-                    Gap(14),
-                    _buildFeature("Customer messaging"),
-                  ],
+                  children: List.generate(widget.features.length, (index){
+                    print(widget.features.length);
+                    return  _buildFeature(widget.features[index]);
+                  }),
                 ),
                 Gap(20),
                 // Subscribe Now Button
-             CustomButton(onTap: (){
+                CustomButton(
+                  onTap: () {
+                    showCustomAnimatedDialog(
+                      context: context,
+                      title: "Success",
+                      subtitle:
+                      "Your subscription plan has been changed successfully.",
+                      animationSrc: "assets/animation/success.json",
+                      // Path to your Lottie animation
+                      isDismissible: true,
+                      actionButton: [
+                        CustomButton(
+                          height: 36,
+                          width: 100,
+                          onTap: () {
+                            AppRouter.route.goNamed(
+                              RoutePath.navigationPage,
+                            ); // Navigate
+                          },
+                          title: "Confirm",
+                          fontSize: 14,
+                        ),
+                      ],
+                    );
+                    showCustomAnimatedDialog(
+                      animationSrc: "assets/images/warning.png",
+                      context: context,
+                      title: "Warning",
+                      subtitle: "Are you sure you want to change your subscription plan?",
+                      actionButton: [
+                        CustomButton(
+                          width: double.infinity,
+                          height: 36,
+                          fillColor: Colors.white,                 // White background
+                          borderWidth: 1,                          // Border width
+                          borderColor: AppColors.greenColor,               // Border color (black)
+                          onTap: () {
+                            AppRouter.route.pop();
+                          },
+                          textColor: AppColors.greenColor,
+                          title: "Cancel",
+                          isBorder: true,
+                          fontSize: 14,// Ensure the border is visible
+                        ),
+                        CustomButton(
+                          width: double.infinity,
+                          height: 36,
+                          onTap: ()async{
 
-               showCustomAnimatedDialog(
-                 context: context,
-                 title: "Success",
-                 subtitle: "Your subscription plan has been changed successfully.",
-                 animationSrc: "assets/animation/success.json",  // Path to your Lottie animation
-                 isDismissible: true,
-                 actionButton: [
-                   CustomButton(
-                     height: 36,
-                     width: 100,
-                     onTap: () {
-                       AppRouter.route.goNamed(RoutePath.navigationPage, );  // Navigate
-                     },
-                     title: "Confirm",
-                     fontSize: 14,
-                   ),
-                 ],
-               );
-                 showCustomAnimatedDialog(
-                 animationSrc: "assets/images/warning.png",
-                 context: context,
-                 title: "Warning",
-                 subtitle: "Are you sure you want to change your subscription plan?",
-                 actionButton: [
-                   CustomButton(
-                     width: double.infinity,
-                     height: 36,
-                     fillColor: Colors.white,                 // White background
-                     borderWidth: 1,                          // Border width
-                     borderColor: AppColors.greenColor,               // Border color (black)
-                     onTap: () {
-                      AppRouter.route.pop();
-                     },
-                     textColor: AppColors.greenColor,
-                     title: "Cancel",
-                     isBorder: true,
-                     fontSize: 14,// Ensure the border is visible
-                   ),
-                   CustomButton(
-                     width: double.infinity,
-                     height: 36,
-                     onTap: ()async{
+                            AppRouter.route.pop();
+                            subscriptionController.paymentUrl(subscriptionId: widget.id);
+                          },
+                          title: " Confirm",
+                          fontSize: 14,
 
-                       AppRouter.route.pop();
-
-
-
-                     },
-                     title: " Confirm",
-                     fontSize: 14,
-
-                   ),
-                 ],
-               );
-
-
-             },
-             title: "Subscribe Now",
-             )
+                        ),
+                      ],
+                    );
+                  },
+                  title: "Subscription Now",
+                )
               ],
             ),
           ),
