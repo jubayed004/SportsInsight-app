@@ -42,6 +42,7 @@ class ApiUrl {
 
   ///Update Profile=============
   static updateProfile() => '$base/user/edit-profile';
+  static giveFeedbacks() => '$base/user/edit-profile';
 
 
 
@@ -58,6 +59,7 @@ class ApiUrl {
 
 ///=============================Subscription ==================
   static getSubscription() => '$base/subscription-plan/get-all-subscriptionPlans';
+  static paymentUrlGet() => '$base/payment/post-checkout';
   static checkActive() => '$base/subscription-plan/get-subscriptionSectionVisibility';
 
 

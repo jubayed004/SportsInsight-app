@@ -16,13 +16,16 @@ class SubscriptionPlanViewTwo extends StatefulWidget {
 
   final Color color;
   final Color containerColor;
+  final String id;
+  final List<String> features;
 
   // Ensure the constructor accepts both parameters
   const SubscriptionPlanViewTwo({super.key,
     required this.planName,
     required this.price,
     required this.color,
-    required this.containerColor});
+    required this.containerColor, required this.features,
+    required this.id});
 
   @override
   State<SubscriptionPlanViewTwo> createState() =>
@@ -53,90 +56,77 @@ class _SubscriptionPlanViewTwoState extends State<SubscriptionPlanViewTwo> {
               borderRadius: BorderRadius.circular(12),
               color: Colors.white,
             ),
-            child: Obx(() {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Monthly Plan Header
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "${widget.planName} Plan",
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Monthly Plan Header
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "${widget.planName} Plan",
+                      style: TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+                Gap(10),
+                // Plan Price
+                Text.rich(
+                  TextSpan(
+                    text: widget.price.toString()??
+                        "",
+                    // Fixed this
+                    style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 30,
+                        color: AppColors.greenColor),
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: ' / month',
                         style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w600),
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: Colors.grey),
                       ),
                     ],
                   ),
-                  Gap(10),
-                  // Plan Price
-                  Text.rich(
-                    TextSpan(
-                      text: subscriptionController
-                          .typeModel.value.data?.subscriptionPlans?[0].price
-                          ?.toString() ??
-                          "",
-                      // Fixed this
-                      style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 30,
-                          color: AppColors.greenColor),
-                      children: <TextSpan>[
-                        TextSpan(
-                          text: ' / month',
-                          style: TextStyle(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14,
-                              color: Colors.grey),
+                ),
+                Gap(15),
+                // Features List
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: List.generate(widget.features.length, (index){
+                    print(widget.features.length);
+                    return  _buildFeature(widget.features[index]);
+                  }),
+                ),
+                Gap(20),
+                // Subscribe Now Button
+                CustomButton(
+                  onTap: () {
+                    showCustomAnimatedDialog(
+                      context: context,
+                      title: "Success",
+                      subtitle:
+                      "Your subscription plan has been changed successfully.",
+                      animationSrc: "assets/animation/success.json",
+                      // Path to your Lottie animation
+                      isDismissible: true,
+                      actionButton: [
+                        CustomButton(
+                          height: 36,
+                          width: 100,
+                          onTap: () {
+                            AppRouter.route.goNamed(
+                              RoutePath.navigationPage,
+                            ); // Navigate
+                          },
+                          title: "Confirm",
+                          fontSize: 14,
                         ),
                       ],
-                    ),
-                  ),
-                  Gap(15),
-                  // Features List
-                  Obx(() {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildFeature(subscriptionController.typeModel.value.data?.subscriptionPlans?[2].features?[0].toString()?? ""),
-                        Gap(14),
-                        _buildFeature("Customer messaging"),
-                        Gap(14),
-                        _buildFeature("Advanced analytics"),
-                        Gap(14),
-                        _buildFeature("Premium support"),
-                        Gap(14),
-                        _buildFeature("Customer messaging"),
-                      ],
                     );
-                  }),
-                  Gap(20),
-                  // Subscribe Now Button
-                  CustomButton(
-                    onTap: () {
-                      showCustomAnimatedDialog(
-                        context: context,
-                        title: "Success",
-                        subtitle:
-                        "Your subscription plan has been changed successfully.",
-                        animationSrc: "assets/animation/success.json",
-                        // Path to your Lottie animation
-                        isDismissible: true,
-                        actionButton: [
-                          CustomButton(
-                            height: 36,
-                            width: 100,
-                            onTap: () {
-                              AppRouter.route.goNamed(
-                                RoutePath.navigationPage,
-                              ); // Navigate
-                            },
-                            title: "Confirm",
-                            fontSize: 14,
-                          ),
-                        ],
-                      );
-/*
                  showCustomAnimatedDialog(
                  animationSrc: "assets/images/warning.png",
                  context: context,
@@ -163,22 +153,19 @@ class _SubscriptionPlanViewTwoState extends State<SubscriptionPlanViewTwo> {
                      onTap: ()async{
 
                        AppRouter.route.pop();
-                       await Future.delayed(Duration(milliseconds: 100));
-
-
+                       subscriptionController.paymentUrl(subscriptionId: widget.id);
                      },
                      title: " Confirm",
                      fontSize: 14,
 
                    ),
                  ],
-               );*/
-                    },
-                    title: "Choice Now",
-                  )
-                ],
-              );
-            }),
+               );
+                  },
+                  title: "Choice Now",
+                )
+              ],
+            ),
           ),
         ),
       ],

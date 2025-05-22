@@ -103,7 +103,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   fillColor: Colors.white,
                   hintText: "(603) 555-0123",
                   keyboardType: TextInputType.phone,
-                  //textEditingController: _authController.p,
 
                 ),
                 Gap(14),

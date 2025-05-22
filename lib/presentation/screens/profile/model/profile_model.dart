@@ -1,5 +1,3 @@
-
-
 class ProfileModel {
   final int? statusCode;
   final bool? success;
@@ -37,12 +35,12 @@ class Data {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final int? v;
-  final DateTime? subscriptionEndDate;
-  final String? subscriptionPlan;
-  final DateTime? subscriptionStartDate;
   final String? address;
   final String? phoneNumber;
   final String? profileImage;
+  final DateTime? subscriptionEndDate;
+  final SubscriptionPlan? subscriptionPlan;
+  final DateTime? subscriptionStartDate;
 
   Data({
     this.id,
@@ -53,12 +51,12 @@ class Data {
     this.createdAt,
     this.updatedAt,
     this.v,
-    this.subscriptionEndDate,
-    this.subscriptionPlan,
-    this.subscriptionStartDate,
     this.address,
     this.phoneNumber,
     this.profileImage,
+    this.subscriptionEndDate,
+    this.subscriptionPlan,
+    this.subscriptionStartDate,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
@@ -70,12 +68,12 @@ class Data {
     createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
     updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
     v: json["__v"],
-    subscriptionEndDate: json["subscriptionEndDate"] == null ? null : DateTime.parse(json["subscriptionEndDate"]),
-    subscriptionPlan: json["subscriptionPlan"],
-    subscriptionStartDate: json["subscriptionStartDate"] == null ? null : DateTime.parse(json["subscriptionStartDate"]),
     address: json["address"],
     phoneNumber: json["phoneNumber"],
     profileImage: json["profile_image"],
+    subscriptionEndDate: json["subscriptionEndDate"] == null ? null : DateTime.parse(json["subscriptionEndDate"]),
+    subscriptionPlan: json["subscriptionPlan"] == null ? null : SubscriptionPlan.fromJson(json["subscriptionPlan"]),
+    subscriptionStartDate: json["subscriptionStartDate"] == null ? null : DateTime.parse(json["subscriptionStartDate"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -87,12 +85,12 @@ class Data {
     "createdAt": createdAt?.toIso8601String(),
     "updatedAt": updatedAt?.toIso8601String(),
     "__v": v,
-    "subscriptionEndDate": subscriptionEndDate?.toIso8601String(),
-    "subscriptionPlan": subscriptionPlan,
-    "subscriptionStartDate": subscriptionStartDate?.toIso8601String(),
     "address": address,
     "phoneNumber": phoneNumber,
     "profile_image": profileImage,
+    "subscriptionEndDate": subscriptionEndDate?.toIso8601String(),
+    "subscriptionPlan": subscriptionPlan?.toJson(),
+    "subscriptionStartDate": subscriptionStartDate?.toIso8601String(),
   };
 }
 
@@ -138,6 +136,50 @@ class AuthId {
     "role": role,
     "isBlocked": isBlocked,
     "isActive": isActive,
+    "createdAt": createdAt?.toIso8601String(),
+    "updatedAt": updatedAt?.toIso8601String(),
+    "__v": v,
+  };
+}
+
+class SubscriptionPlan {
+  final String? id;
+  final String? subscriptionType;
+  final List<String>? features;
+  final double? price;
+  final String? duration;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final int? v;
+
+  SubscriptionPlan({
+    this.id,
+    this.subscriptionType,
+    this.features,
+    this.price,
+    this.duration,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
+
+  factory SubscriptionPlan.fromJson(Map<String, dynamic> json) => SubscriptionPlan(
+    id: json["_id"],
+    subscriptionType: json["subscriptionType"],
+    features: json["features"] == null ? [] : List<String>.from(json["features"]!.map((x) => x)),
+    price: json["price"]?.toDouble(),
+    duration: json["duration"],
+    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+    v: json["__v"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "_id": id,
+    "subscriptionType": subscriptionType,
+    "features": features == null ? [] : List<dynamic>.from(features!.map((x) => x)),
+    "price": price,
+    "duration": duration,
     "createdAt": createdAt?.toIso8601String(),
     "updatedAt": updatedAt?.toIso8601String(),
     "__v": v,

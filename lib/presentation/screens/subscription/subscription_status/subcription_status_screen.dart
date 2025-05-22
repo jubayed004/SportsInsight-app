@@ -1,3 +1,4 @@
+import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/custom_assets/assets.gen.dart';
 import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
@@ -8,9 +9,20 @@ import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
-class SubscriptionStatusScreen extends StatelessWidget {
-  const SubscriptionStatusScreen({super.key});
+class SubscriptionStatusScreen extends StatefulWidget {
+  SubscriptionStatusScreen({super.key});
+
+  @override
+  State<SubscriptionStatusScreen> createState() =>
+      _SubscriptionStatusScreenState();
+}
+
+class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
+  final profileController = GetControllers.instance.getProfileController();
+  final controller = GetControllers.instance.getSubscriptionController();
 
   @override
   Widget build(BuildContext context) {
@@ -19,124 +31,169 @@ class SubscriptionStatusScreen extends StatelessWidget {
       appBar: AppBar(
           centerTitle: true,
           backgroundColor: Colors.white,
-          title: CustomText(text: "Subscription status",fontWeight: FontWeight.w500,fontSize: 16,),
-          leading:CustomBackButton(
+          title: CustomText(text: "Subscription status",
+            fontWeight: FontWeight.w500,
+            fontSize: 16,),
+          leading: CustomBackButton(
             onTap: () {
               AppRouter.route.pop();
             },
           )
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16,vertical: 20),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-               Container(
-                 height: 135,
-                 padding: EdgeInsets.only(left: 10),
-                 decoration: BoxDecoration(
+            Container(
+              height: 135,
+              padding: EdgeInsets.only(left: 10),
+              decoration: BoxDecoration(
                   color: Color(0xfffffbeb),
-                   borderRadius: BorderRadius.circular(8),
-                   border: Border.all(color: Colors.white.withAlpha(50),width: 1),
-                   boxShadow: [
-                     BoxShadow(
-                       color: Colors.black.withOpacity(0.2),
-                       blurRadius: 24,
-                       spreadRadius: 0,
-                       offset: Offset(4, 4),
-                     ),
-                   ]
-                 ),
-                 child: Stack(
-                   children: [
-                     Row(
-                       children: [
-                         Container(
-                           padding: EdgeInsets.all(8),
-                           decoration: BoxDecoration(
-                             color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                      color: Colors.white.withAlpha(50), width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.2),
+                      blurRadius: 24,
+                      spreadRadius: 0,
+                      offset: Offset(4, 4),
+                    ),
+                  ]
+              ),
+              child: Stack(
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
 
-                             borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(4),
 
-                           ),
-                           child: Assets.icons.subtwoicon.svg(),
-                         ),
-                         Gap(10),
-                         Column(
-                           crossAxisAlignment: CrossAxisAlignment.start,
-                           mainAxisAlignment: MainAxisAlignment.center,
-                           children: [
-                             CustomText(text: "Your subscription is active until:",fontSize: 12,fontWeight: FontWeight.w500,),
-                             CustomText(text: "March 10, 2025",fontWeight: FontWeight.w600,fontSize: 20,),
+                        ),
+                        child: Assets.icons.subtwoicon.svg(),
+                      ),
+                      Gap(10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomText(text: "Your subscription is active until:",
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,),
+                          CustomText(text: "March 10, 2025",
+                            fontWeight: FontWeight.w600,
+                            fontSize: 20,),
 
-                           ],
-                         ),
-                         
-                       ],
-                     ),
-                     Positioned(
-                       right: 0,
-                         bottom: 0,
-                         child: Assets.icons.subicon.svg()
-                     )
-                   ],
-                 ),
-               ),
+                        ],
+                      ),
+
+                    ],
+                  ),
+                  Positioned(
+                      right: 0,
+                      bottom: 0,
+                      child: Assets.icons.subicon.svg()
+                  )
+                ],
+              ),
+            ),
             Gap(20),
-            CustomText(text: "subscription Type",fontSize: 14,fontWeight: FontWeight.w400,bottom: 8,),
+            CustomText(text: "subscription Type",
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              bottom: 8,),
             SizedBox(
               width: double.infinity,
               child: Card(
                 elevation: 2,
                 color: Colors.white,
                 shape: OutlineInputBorder(
-                   borderRadius: BorderRadius.circular(2),
-                  borderSide: BorderSide.none,
-                  gapPadding: 100
+                    borderRadius: BorderRadius.circular(2),
+                    borderSide: BorderSide.none,
+                    gapPadding: 100
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(18.0),
-                  child: CustomText(text: "Gold User",fontWeight: FontWeight.w400,fontSize: 14,textAlign: TextAlign.start,color: AppColors.secondTextColor,),
+                  child: CustomText(
+                    text: profileController.profile.value.data?.subscriptionPlan
+                        ?.subscriptionType ?? "",
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    textAlign: TextAlign.start,
+                    color: AppColors.secondTextColor,),
                 ),
               ),
             ),
-            CustomText(text: "Last Purchase Date",fontSize: 14,fontWeight: FontWeight.w400,bottom: 8,top: 8,),
-            SizedBox(
-              width: double.infinity,
-              child: Card(
-                elevation: 2,
-                color: Colors.white,
-                shape: OutlineInputBorder(
-                   borderRadius: BorderRadius.circular(2),
-                  borderSide: BorderSide.none,
-                  gapPadding: 100
+            CustomText(text: "Last Purchase Date",
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              bottom: 8,
+              top: 8,),
+            Obx(() {
+              return SizedBox(
+                width: double.infinity,
+                child: Card(
+                  elevation: 2,
+                  color: Colors.white,
+                  shape: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(2),
+                      borderSide: BorderSide.none,
+                      gapPadding: 100
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(18.0),
+                    child: CustomText(
+                      text: DateFormat('MMMM dd, yyyy').format(
+                        profileController.profile.value.data
+                            ?.subscriptionStartDate ?? DateTime.now(),
+                      ),
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                      textAlign: TextAlign.start,
+                      color: AppColors.secondTextColor,),
+                  ),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: CustomText(text: "January 25, 2025",fontWeight: FontWeight.w400,fontSize: 14,textAlign: TextAlign.start,color: AppColors.secondTextColor,),
+              );
+            }),
+            CustomText(text: "Subscription Expiry Date",
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              bottom: 8,
+              top: 8,),
+            Obx(() {
+              print(profileController.profile.value.data?.subscriptionEndDate);
+              return SizedBox(
+                width: double.infinity,
+                child: Card(
+                  elevation: 2,
+                  color: Colors.white,
+                  shape: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(2),
+                      borderSide: BorderSide.none,
+                      gapPadding: 100
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(18.0),
+                    child: CustomText(text: DateFormat('MMMM dd, yyyy').format(
+                      profileController.profile.value.data
+                          ?.subscriptionEndDate ??
+                          DateTime.now(),
+                    ),
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                      textAlign: TextAlign.start,
+                      color: AppColors.secondTextColor,),
+                  ),
                 ),
-              ),
-            ),
-            CustomText(text: "Subscription Expiry Date",fontSize: 14,fontWeight: FontWeight.w400,bottom: 8,top: 8,),
-            SizedBox(
-              width: double.infinity,
-              child: Card(
-                elevation: 2,
-                color: Colors.white,
-                shape: OutlineInputBorder(
-                   borderRadius: BorderRadius.circular(2),
-                  borderSide: BorderSide.none,
-                  gapPadding: 100
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: CustomText(text: "March 10, 2025",fontWeight: FontWeight.w400,fontSize: 14,textAlign: TextAlign.start,color: AppColors.secondTextColor,),
-                ),
-              ),
-            ),
+              );
+            }),
             Gap(20),
             CustomButton(
-              onTap: (){
+              onTap: () {
                 showCustomAnimatedDialog(
                   animationSrc: "assets/images/warning.png",
                   context: context,
@@ -146,25 +203,26 @@ class SubscriptionStatusScreen extends StatelessWidget {
                     CustomButton(
                       width: double.infinity,
                       height: 36,
-                      fillColor: Colors.white,                 // White background
-                      borderWidth: 1,                          // Border width
-                      borderColor: AppColors.greenColor,               // Border color (black)
+                      fillColor: Colors.white,
+                      // White background
+                      borderWidth: 1,
+                      // Border width
+                      borderColor: AppColors.greenColor,
+                      // Border color (black)
                       onTap: () {
                         AppRouter.route.pop();
                       },
                       textColor: AppColors.greenColor,
                       title: "Cancel",
                       isBorder: true,
-                      fontSize: 14,// Ensure the border is visible
+                      fontSize: 14, // Ensure the border is visible
                     ),
                     CustomButton(
                       width: double.infinity,
                       height: 36,
-                      onTap: ()async{
-
+                      onTap: () async {
                         AppRouter.route.pop();
-                        await Future.delayed(Duration(milliseconds: 100));
-                   /*     showCustomAnimatedDialog(
+                        showCustomAnimatedDialog(
                           context: context,
                           title: "Success",
                           subtitle: "Your password has been changed successfully.",
@@ -175,18 +233,21 @@ class SubscriptionStatusScreen extends StatelessWidget {
                               height: 36,
                               width: 100,
                               onTap: () {
-                                AppRouter.route.goNamed(RoutePath.settingsScreen);  // Navigate
+                                final play =  profileController.profile.value.data?.subscriptionPlan?.id;
+                                print(play);
+                                if(play != null){
+                                  controller.paymentUrl(subscriptionId: play);
+                                }
                               },
                               title: "Confirm",
                               fontSize: 14,
                             ),
                           ],
-                        );*/
+                        );
 
                       },
                       title: " Confirm",
                       fontSize: 14,
-
                     ),
                   ],
                 );
@@ -195,7 +256,7 @@ class SubscriptionStatusScreen extends StatelessWidget {
             ),
             Gap(20),
             CustomButton(
-              onTap: (){
+              onTap: () {
                 showCustomAnimatedDialog(
                   animationSrc: "assets/images/warning.png",
                   context: context,
@@ -205,29 +266,29 @@ class SubscriptionStatusScreen extends StatelessWidget {
                     CustomButton(
                       width: double.infinity,
                       height: 36,
-                      fillColor: Colors.white,                 // White background
-                      borderWidth: 1,                          // Border width
-                      borderColor: AppColors.greenColor,               // Border color (black)
+                      fillColor: Colors.white,
+                      // White background
+                      borderWidth: 1,
+                      // Border width
+                      borderColor: AppColors.greenColor,
+                      // Border color (black)
                       onTap: () {
                         AppRouter.route.pop();
                       },
                       textColor: AppColors.greenColor,
                       title: "Cancel",
                       isBorder: true,
-                      fontSize: 14,// Ensure the border is visible
+                      fontSize: 14, // Ensure the border is visible
                     ),
                     CustomButton(
                       width: double.infinity,
                       height: 36,
-                      onTap: ()async{
-
+                      onTap: () async {
                         AppRouter.route.pop();
                         AppRouter.route.pushNamed(RoutePath.changeSubscriptionScreen);
-
                       },
                       title: " Confirm",
                       fontSize: 14,
-
                     ),
                   ],
                 );

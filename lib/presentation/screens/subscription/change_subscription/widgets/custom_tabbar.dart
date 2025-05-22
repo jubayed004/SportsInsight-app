@@ -6,6 +6,7 @@ class CustomTabbar extends StatefulWidget {
   const CustomTabbar({
     super.key,
     required this.tabController,
+
   });
 
   final TabController tabController;
@@ -58,7 +59,17 @@ class _CustomTabbarState extends State<CustomTabbar> {
         ),
         labelColor: Colors.black,
         unselectedLabelColor: Colors.black,
-        tabs: tabPairs.map((tabPair) => tabPair.tab).toList(),
+        tabs: [
+          Tab(
+            text: 'Gold',
+          ),
+          Tab(
+            text: 'Silver',
+          ),
+          Tab(
+            text: 'Bronze',
+          )
+        ],
       ),
     );
   }
@@ -66,7 +77,7 @@ class _CustomTabbarState extends State<CustomTabbar> {
   // Function to get the gradient for each tab
   LinearGradient _getTabGradient(int index) {
     switch (index) {
-      case 0:
+      case 2:
         return LinearGradient(
           colors: [
             Color(0xFFF97619),
@@ -94,7 +105,7 @@ class _CustomTabbarState extends State<CustomTabbar> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         );
-      case 2:
+      case 0:
         return LinearGradient(
           colors: [
             Color(0xFFF9BC2E),

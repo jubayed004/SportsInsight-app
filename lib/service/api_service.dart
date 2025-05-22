@@ -80,7 +80,7 @@ class ApiClient {
         headers: isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
       ).timeout(Duration(seconds: duration));
 
-      log.d("Body => ${response.body}");
+      log.d("Body $url => ${response.body}");
       log.d("Status Code => ${response.statusCode}");
 
       log.i('|📒📒📒|-----------------[[ GET ]] method response end -----------------|📒📒📒|');
