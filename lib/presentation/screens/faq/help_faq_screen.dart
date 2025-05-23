@@ -6,8 +6,8 @@ import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easy_faq/flutter_easy_faq.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HelpFaqScreen extends StatefulWidget {
   const HelpFaqScreen({super.key});
@@ -19,12 +19,14 @@ class HelpFaqScreen extends StatefulWidget {
 class _HelpFaqScreenState extends State<HelpFaqScreen> {
   final controller = GetControllers.instance.getFaqController();
 
+  // প্লাস ছাড়া ফোন নম্বর
+  final String phoneNumber = '12124567890';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-
         centerTitle: true,
         backgroundColor: Colors.white,
         title: CustomText(
@@ -45,18 +47,17 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ListView.builder(
-                 physics: NeverScrollableScrollPhysics(),
+                physics: NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemCount: controller.faqData.value.data?.length ?? 0,
                 itemBuilder: (context, index) {
                   var faqItem = controller.faqData.value.data?[index];
-                  print(faqItem);
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 8.0),
                     child: EasyFaq(
                       backgroundColor: Colors.white,
-                      question: faqItem?.question ?? "No Question",  // Handle null value for question
-                      answer: faqItem?.description ?? "No Answer",  // Handle null value for answer
+                      question: faqItem?.question ?? "No Question",
+                      answer: faqItem?.description ?? "No Answer",
                       anserTextStyle: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
@@ -66,9 +67,7 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
                   );
                 },
               ),
-
-              // Help Text
-
+              Gap(20),
               CustomText(
                 text: "Need More Help?",
                 fontWeight: FontWeight.w500,
@@ -76,14 +75,15 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
                 textAlign: TextAlign.start,
               ),
               Gap(16),
-
-              // Contact Card with Call Us
               Card(
                 color: Colors.white,
-                child: ListTile(
-                  leading: Assets.icons.callus.svg(),
-                  title: Text("Call Us (+1-212-456-7890)"),
-                  subtitle: Text("Our help line service is active: 24/7"),
+                child: InkWell(
+                  onTap: () => _openDialScreen(context, phoneNumber),
+                  child: ListTile(
+                    leading: Assets.icons.callus.svg(),
+                    title: Text("Call Us (+1-212-456-7890)"),
+                    subtitle: Text("Our help line service is active: 24/7"),
+                  ),
                 ),
               ),
             ],
@@ -92,5 +92,39 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
       ),
     );
   }
-}
 
+  Future<void> _openDialScreen(BuildContext context, String phoneNumber) async {
+    final Uri dialUri = Uri(scheme: 'tel', path: phoneNumber);
+
+    try {
+      if (await canLaunchUrl(dialUri)) {
+        bool launched = await launchUrl(dialUri, mode: LaunchMode.externalApplication);
+        if (!launched) {
+          _showErrorDialog(context, "Dialer app found but failed to open.");
+        }
+      } else {
+        // এখানে আপনি ইউজারকে নম্বর কপি করার অপশন দিতে পারেন
+        _showErrorDialog(context, "No dialer app found on this device.");
+      }
+    } catch (e) {
+      _showErrorDialog(context, "Error: ${e.toString()}");
+    }
+  }
+
+
+  void _showErrorDialog(BuildContext context, String message) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Error"),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text("OK"),
+          )
+        ],
+      ),
+    );
+  }
+}

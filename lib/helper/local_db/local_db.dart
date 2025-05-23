@@ -135,12 +135,12 @@ class DBHelper {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       await prefs.clear().then((value) async {
         toastMessage(message: "logout_successful");
-        AppRouter.route.goNamed(RoutePath.onboardingScreen);
+        AppRouter.route.goNamed(RoutePath.signInScreen);
       }).onError((error,stack){
-        AppRouter.route.goNamed(RoutePath.onboardingScreen);
+        AppRouter.route.goNamed(RoutePath.signInScreen);
       });
     }catch(e){
-      AppRouter.route.goNamed(RoutePath.onboardingScreen);
+      AppRouter.route.goNamed(RoutePath.signInScreen);
     }
   }
 }

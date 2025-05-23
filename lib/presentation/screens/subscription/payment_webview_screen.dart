@@ -1,5 +1,7 @@
 import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
+import 'package:betwise_app/helper/dialog/show_custom_animated_dialog.dart';
+import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
@@ -32,7 +34,26 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
               bool isSuccess = url.contains('/success');
               bool isHttps = url.contains('https');
               if(isSuccess){
-                AppRouter.route.goNamed(RoutePath.navigationPage);
+                showCustomAnimatedDialog(
+                  context: context,
+                  title: "Success",
+                  subtitle:
+                  "Your subscription plan has been changed successfully.",
+                  animationSrc: "assets/animation/success.json",
+                  // Path to your Lottie animation
+                  isDismissible: true,
+                  actionButton: [
+                    CustomButton(
+                      height: 36,
+                      width: 100,
+                      onTap: () {
+                        AppRouter.route.goNamed(RoutePath.navigationPage);
+                      },
+                      title: "Confirm",
+                      fontSize: 14,
+                    ),
+                  ],
+                );
               }
               if(isHttps){
                 return NavigationActionPolicy.ALLOW;

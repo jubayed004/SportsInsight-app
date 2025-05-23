@@ -4,6 +4,7 @@ import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/dialog/show_custom_animated_dialog.dart';
 import 'package:betwise_app/helper/image/network_image.dart';
+import 'package:betwise_app/helper/local_db/local_db.dart';
 import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/screens/profile/widgets/profile_box_card.dart';
@@ -14,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
@@ -23,8 +25,14 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery
+        .of(context)
+        .size
+        .width;
+    final height = MediaQuery
+        .of(context)
+        .size
+        .height;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -66,12 +74,16 @@ class ProfileScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                          SizedBox(
+                        SizedBox(
                           height: 100.h,
                           width: 100.w,
                           child: ClipRRect(
                               borderRadius: BorderRadius.circular(5),
-                              child: CustomNetworkImage(imageUrl: profileController.profile.value.data?.profileImage??"",)
+                              child: Obx(() {
+                                return CustomNetworkImage(
+                                  imageUrl: profileController.profile.value.data
+                                      ?.profileImage ?? "",);
+                              })
                           ),
                         ),
 
@@ -83,7 +95,8 @@ class ProfileScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment: MainAxisAlignment
+                                      .spaceBetween,
                                   children: [
                                     Flexible(
                                       child: CustomText(
@@ -95,23 +108,28 @@ class ProfileScreen extends StatelessWidget {
                                     Gap(8),
                                     GestureDetector(
                                       onTap: () {
-                                        AppRouter.route.pushNamed(RoutePath.editProfileScreen);
+                                        AppRouter.route.pushNamed(
+                                            RoutePath.editProfileScreen);
                                       },
                                       child: Container(
                                         padding: EdgeInsets.all(2),
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(2),
+                                          borderRadius: BorderRadius.circular(
+                                              2),
                                           color: Colors.white,
                                           border: Border.all(
-                                              color: AppColors.greenColor, width: 1),
+                                              color: AppColors.greenColor,
+                                              width: 1),
                                         ),
                                         child: GestureDetector(
-                                          onTap: () => AppRouter.route.pushNamed(
-                                            RoutePath.editProfileScreen,
-                                          ),
+                                          onTap: () =>
+                                              AppRouter.route.pushNamed(
+                                                RoutePath.editProfileScreen,
+                                              ),
                                           child: Row(
                                             children: [
-                                              Assets.icons.edit.svg(width: 14.w),
+                                              Assets.icons.edit.svg(
+                                                  width: 14.w),
                                               CustomText(
                                                 text: "Edit Profile ",
                                                 fontWeight: FontWeight.w500,
@@ -131,7 +149,8 @@ class ProfileScreen extends StatelessWidget {
                                     Gap(4),
                                     FittedBox(
                                         child: CustomText(
-                                          text: profileController.email.text ?? "",
+                                          text: profileController.email.text ??
+                                              "",
                                           overflow: TextOverflow.ellipsis,
                                           maxLines: 2,
                                         ))
@@ -142,7 +161,9 @@ class ProfileScreen extends StatelessWidget {
                                   children: [
                                     Assets.icons.call.svg(),
                                     Gap(4),
-                                    CustomText(text: profileController.number.text??"")
+                                    CustomText(
+                                        text: profileController.number.text ??
+                                            "")
                                   ],
                                 ),
                                 Gap(8),
@@ -175,9 +196,9 @@ class ProfileScreen extends StatelessWidget {
                       text: "Give Feedback",
                       onTap: () {
                         showCustomAnimatedDialogTwo(
-                          context: context,
-                          controller: controller,
-                          profileController: profileController
+                            context: context,
+                            controller: controller,
+                            profileController: profileController
                         );
                       },
                       //onTap: () => buildShowLanguageDialog(context),
@@ -226,7 +247,7 @@ class ProfileScreen extends StatelessWidget {
                             context: context,
                             title: "Warning",
                             subtitle:
-                                "Are you sure you want to change your subscription plan?",
+                            "Are you sure you want to change your subscription plan?",
                             actionButton: [
                               CustomButton(
                                 width: double.infinity,
@@ -256,9 +277,9 @@ class ProfileScreen extends StatelessWidget {
                                     context: context,
                                     title: "Success",
                                     subtitle:
-                                        "You have been logged out successfully.",
+                                    "You have been logged out successfully.",
                                     animationSrc:
-                                        "assets/animation/success.json",
+                                    "assets/animation/success.json",
                                     // Path to your Lottie animation
                                     isDismissible: true,
                                     actionButton: [
@@ -266,8 +287,7 @@ class ProfileScreen extends StatelessWidget {
                                         height: 36,
                                         width: 100,
                                         onTap: () {
-                                          AppRouter.route.goNamed(RoutePath
-                                              .signInScreen); // Navigate
+                                          DBHelper().logOut();// Navigate
                                         },
                                         title: "Confirm",
                                         fontSize: 14,

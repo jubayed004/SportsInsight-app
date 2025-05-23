@@ -47,11 +47,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Column(
           children: [
-          /* controller.isSubscription ? */ProfileBoxCard(
-              icons: Assets.icons.mysubscip.svg(),
-              text: "My Subscription",
-              onTap: () => AppRouter.route.pushNamed(RoutePath.subscriptionStatusScreen),
-            ),/*:SizedBox(),*/
+            FutureBuilder(
+                future: GetControllers.instance.getGlobalController().check(),
+                builder: (BuildContext context, AsyncSnapshot<bool> isActive){
+                  return (isActive.data ?? false)?ProfileBoxCard(
+                    icons: Assets.icons.mysubscip.svg(),
+                    text: "My Subscription",
+                    onTap: () => AppRouter.route.pushNamed(RoutePath.subscriptionStatusScreen),
+                  ): SizedBox();
+                },
+            ),
             ProfileBoxCard(
               icons: Assets.icons.changepass.svg(),
               text: "Change Password",

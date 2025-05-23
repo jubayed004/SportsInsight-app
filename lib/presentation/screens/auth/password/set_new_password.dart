@@ -32,7 +32,7 @@ class SetNewPassword extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                CustomText(text: "set_a_new_password".tr,
+                CustomText(text: "set_a_new_password",
                     fontWeight: FontWeight.w800,
                     fontSize: 24),
                 CustomText(

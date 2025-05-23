@@ -54,7 +54,7 @@ class SearchScreenController extends GetxController{
           pagingController.appendPage(newItems, pageKey + 1);
         }
       } else {
-        pagingController.error = 'Failed to load notifications';
+        pagingController.error = 'You are not allowed to see this content';
       }
     } catch (e) {
       pagingController.error = 'Something went wrong';

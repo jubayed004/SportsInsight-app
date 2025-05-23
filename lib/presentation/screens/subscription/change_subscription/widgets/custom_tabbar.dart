@@ -63,13 +63,13 @@ class _CustomTabbarState extends State<CustomTabbar> {
         unselectedLabelColor: Colors.black,
         tabs: [
           Tab(
-            text: controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType??"",
+            text: (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType??"").toUpperCase(),
           ),
           Tab(
-            text: controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType??"",
+            text: (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType??"").toUpperCase(),
           ),
           Tab(
-            text: controller.typeModel.value.data?.subscriptionPlans?[2].subscriptionType??"",
+            text: (controller.typeModel.value.data?.subscriptionPlans?[2].subscriptionType??"").toUpperCase(),
           )
         ],
       ),

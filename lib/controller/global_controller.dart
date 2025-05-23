@@ -21,6 +21,21 @@ class GlobalController extends GetxController{
     }
   }
 
+  Future<bool> check() async {
+    try {
+      var response = await apiClient.get(url: ApiUrl.checkActive());
+      if (response.statusCode == 200) {
+        final checkModel = CheckActive.fromJson(response.body);
+        isActive.value = checkModel.data?.isVisible ?? false;
+        return checkModel.data?.isVisible ?? false;
+      }else{
+        return false;
+      }
+    } catch (err) {
+      return false;
+    }
+  }
+
   @override
   void onReady() {
     getSubscription();
