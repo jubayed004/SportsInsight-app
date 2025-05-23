@@ -106,28 +106,7 @@ class _SubscriptionPlanViewTwoState extends State<SubscriptionPlanViewTwo> {
                 // Subscribe Now Button
                 CustomButton(
                   onTap: () {
-                    showCustomAnimatedDialog(
-                      context: context,
-                      title: "Success",
-                      subtitle:
-                      "Your subscription plan has been changed successfully.",
-                      animationSrc: "assets/animation/success.json",
-                      // Path to your Lottie animation
-                      isDismissible: true,
-                      actionButton: [
-                        CustomButton(
-                          height: 36,
-                          width: 100,
-                          onTap: () {
-                            AppRouter.route.goNamed(
-                              RoutePath.navigationPage,
-                            ); // Navigate
-                          },
-                          title: "Confirm",
-                          fontSize: 14,
-                        ),
-                      ],
-                    );
+
                  showCustomAnimatedDialog(
                  animationSrc: "assets/images/warning.png",
                  context: context,
@@ -153,8 +132,28 @@ class _SubscriptionPlanViewTwoState extends State<SubscriptionPlanViewTwo> {
                      height: 36,
                      onTap: ()async{
 
-                       AppRouter.route.pop();
-                       subscriptionController.paymentUrl(subscriptionId: widget.id);
+                       showCustomAnimatedDialog(
+                         context: context,
+                         title: "Success",
+                         subtitle:
+                         "Your subscription plan has been changed successfully.",
+                         animationSrc: "assets/animation/success.json",
+                         // Path to your Lottie animation
+                         isDismissible: true,
+                         actionButton: [
+                           CustomButton(
+                             height: 36,
+                             width: 100,
+                             onTap: () {
+                               subscriptionController.paymentUrl(subscriptionId: widget.id);
+                               AppRouter.route.pop();
+                           //    AppRouter.route.goNamed(RoutePath.navigationPage,); // Navigate
+                             },
+                             title: "Confirm",
+                             fontSize: 14,
+                           ),
+                         ],
+                       );
                      },
                      title: " Confirm",
                      fontSize: 14,

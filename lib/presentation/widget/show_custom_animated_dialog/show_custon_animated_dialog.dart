@@ -56,15 +56,25 @@ void showCustomAnimatedDialogTwo({
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Expanded(child: CustomText(text: "Give Feedback",fontSize: 16,fontWeight: FontWeight.w500,textAlign: TextAlign.center,)),
+                        Expanded(
+                          child: CustomText(
+                            text: "Give Feedback",
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
                         GestureDetector(
-                          onTap: (){
+                          onTap: () {
                             AppRouter.route.pop();
                           },
                           child: CircleAvatar(
                             radius: 12,
                             backgroundColor: AppColors.greenColor,
-                            child: Icon(Icons.close,color: Colors.white,),
+                            child: Icon(
+                              Icons.close,
+                              color: Colors.white,
+                            ),
                           ),
                         )
                       ],
@@ -75,11 +85,18 @@ void showCustomAnimatedDialogTwo({
                       color: Color(0xffEAECF0),
                     ),
                     Gap(24),
-                    CustomText(text: "Reason for Feedback",fontWeight: FontWeight.w500,fontSize: 16,),
+                    CustomText(
+                      text: "Reason for Feedback",
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                    ),
                     Gap(16),
                     CustomTextField(
-                      validator: (v){
-
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Please select a reason for feedback';
+                        }
+                        return null;
                       },
                       textEditingController: profileController.subject,
                       hintText: "Select One ",
@@ -87,53 +104,58 @@ void showCustomAnimatedDialogTwo({
                       fillColor: Colors.white,
                     ),
                     Gap(24),
-                    CustomText(text: "Description",fontWeight: FontWeight.w500,fontSize: 16,),
+                    CustomText(
+                      text: "Description",
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                    ),
                     Gap(16),
                     PrimaryContainer(
                       radius: 10,
-                      child: TextField(
-                        onChanged: (value) {
-
-                        },
-                        maxLines: 8,
+                      child: TextFormField(
                         controller: profileController.feedback,
+                        maxLines: 8,
                         style: const TextStyle(fontSize: 16, color: Colors.black),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Please enter a description';
+                          }
+                          return null;
+                        },
                         decoration: const InputDecoration(
-                            contentPadding:
-                            EdgeInsets.only(left: 10, right: 10, bottom: 10, top: 10),
-                            border: InputBorder.none,
-                            filled: false,
-                            focusedBorder: InputBorder.none,
-                            errorBorder: InputBorder.none,
-                            disabledBorder: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            hintText: 'Briefly describe the issue...',
-                            hintStyle: TextStyle(fontSize: 14, color: AppColors.blackColor),
-
+                          contentPadding: EdgeInsets.only(left: 10, right: 10, bottom: 10, top: 10),
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          errorBorder: InputBorder.none,
+                          disabledBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          hintText: 'Briefly describe the issue...',
+                          hintStyle: TextStyle(fontSize: 14, color: AppColors.blackColor),
                         ),
-
                       ),
                     ),
                     Gap(16),
                     CustomButton(
                       isLoading: profileController.isUpdateLoading.value,
-                      onTap: (){
-                      if(formKey.currentState!.validate()){
-                        profileController.giveFeedback();
-                      }
-                      AppRouter.route.pop();
-                      showSuccessDialog(
-                        controller: controller,
-                        profile: profileController,
-                        context: context,
-                        barrierLabel: barrierLabel,
-                      );
-                    },title: "Submit Report",)
-
+                      onTap: () {
+                        if (formKey.currentState!.validate()) {
+                          profileController.giveFeedback();
+                          AppRouter.route.pop();
+                          showSuccessDialog(
+                            controller: controller,
+                            profile: profileController,
+                            context: context,
+                            barrierLabel: barrierLabel,
+                          );
+                        }
+                      },
+                      title: "Submit Report",
+                    )
                   ],
                 ),
               ),
             ),
+
           ),
         ),
       );

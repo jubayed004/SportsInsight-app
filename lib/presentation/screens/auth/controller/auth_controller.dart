@@ -52,8 +52,10 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value){
           loginMethod(false);
+          print(globalController.isActive.value);
+          print(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed == false);
           if(globalController.isActive.value){
-            if(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed != true){
+            if(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed == false){
               AppRouter.route.goNamed(RoutePath.subscriptionScreen);
             }else{
               AppRouter.route.goNamed(RoutePath.navigationPage);
@@ -114,7 +116,7 @@ class AuthController extends GetxController {
       otpMethod(true);
       final body = {
         "email": email,
-
+        "code": verifyOtp.text
       };
 
       var response = await apiClient.post(body: body, url: ApiUrl.forgotOtp(), isBasic: true);
@@ -167,7 +169,7 @@ class AuthController extends GetxController {
       resetMethod(true);
       final body = {
         "email": email,
-        "password": resetPassword.text,
+        "newPassword": resetPassword.text,
         "confirmPassword": resetConfirmPassword.text
       };
 

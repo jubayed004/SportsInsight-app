@@ -64,7 +64,7 @@ class VerifyOtpScreen extends StatelessWidget {
                     fontSize: 30),
                 Gap(8),
                 CustomText(
-                  text: "${"Please enter the code we've sent to michelle.rivera@example.com"} $email",
+                  text: "${"Please enter the code we've sent to"} $email",
                   color: AppColors.secondTextColor,
                   maxLines: 2,
                   textAlign: TextAlign.start,),

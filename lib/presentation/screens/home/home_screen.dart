@@ -144,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       child: CupertinoSearchTextField(
                         onTap: () {
-                          navigationController.selectedNavIndex.value = 2;
+                          navigationController.selectedNavIndex.value = 1;
                         },
                         keyboardType: TextInputType.none,
                         placeholder: "Search Here",
@@ -199,7 +199,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           timeAgo: time,
                           matchTitle: item.postTitle??"",
                           predictions: item.predictionDescription ?? "",
-                          analystLabel: item.predictionType??"",
+                          analystLabel: "${item.targetUser??""} Analyst",
+
                           image: item.postImage ??"",
                         ),
                       ),

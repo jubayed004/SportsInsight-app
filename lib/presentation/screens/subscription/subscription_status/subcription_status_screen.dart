@@ -242,6 +242,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
                                 if(play != null){
                                   controller.paymentUrl(subscriptionId: play);
                                 }
+                                AppRouter.route.pop();
                               },
                               title: "Confirm",
                               fontSize: 14,

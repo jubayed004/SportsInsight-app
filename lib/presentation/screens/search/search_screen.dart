@@ -127,7 +127,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             timeAgo: time,
                             matchTitle: item.postTitle??"🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
                             predictions: item.predictionDescription ?? "",
-                            analystLabel: item.predictionType??"Gold Analyst",
+                            analystLabel:" ${item.targetUser ?? "Gold Analyst"} Analyst",
                             image: item.postImage ??"",
                           ),
                         ),
