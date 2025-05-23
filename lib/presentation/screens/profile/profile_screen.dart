@@ -208,6 +208,7 @@ class ProfileScreen extends StatelessWidget {
                       text: "Notification",
                       onTap: () {
                         controller.selectedNavIndex.value = 2;
+
                       },
                     ),
                     CustomAlignText(
