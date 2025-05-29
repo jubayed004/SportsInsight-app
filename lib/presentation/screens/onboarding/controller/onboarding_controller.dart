@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 class OnboardingController extends GetxController {
   RxInt currentIndex = 0.obs;
 
+
   final List<OnboardingModel> onboardingList = [
     OnboardingModel(
       image:"assets/icons/onb1.svg",

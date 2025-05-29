@@ -32,29 +32,30 @@ class SetNewPassword extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                CustomText(text: "set_a_new_password",
+                CustomText(text: "Set Your New Password",
                     fontWeight: FontWeight.w800,
                     fontSize: 24),
                 CustomText(
-                  text: "create_a_secure_password_to_protect_your_account_and_get_started_seamlessly"
+                  text: "Create a secure password to protect your account and get started seamlessly!"
                       .tr, color: AppColors.secondTextColor, maxLines: 2,),
                 const Gap(24),
 
                 ///=============================== Password text ==================================
                 const Gap(12),
-                CustomAlignText(text: "password"),
+                CustomAlignText(text: "New Password"),
                 const Gap(8),
                 CustomTextField(
-                  hintText: "enter_your_password".tr,
+                  fillColor: Colors.white,
+                  hintText: "enter your new password" ,
                   isPassword: true,
                   keyboardType: TextInputType.text,
                   textEditingController: _authController.resetPassword,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Password_is_required'.tr;
+                      return 'Password is required';
                     }
                     if (value.length < 6) {
-                      return 'Password_must_be_at_least_6_characters'.tr;
+                      return 'Password must be at least 6 characters';
                     }
                     return null;
                   },
@@ -62,18 +63,19 @@ class SetNewPassword extends StatelessWidget {
 
                 ///=============================== Confirm Password text ==================================
                 const Gap(24),
-                CustomAlignText(text: "confirm_password".tr),
+                CustomAlignText(text: "New Confirm password"),
                 const Gap(8),
                 CustomTextField(
-                  hintText: "confirm_your_password".tr,
+                  fillColor: Colors.white,
+                  hintText: "confirm your new password" ,
                   isPassword: true,
                   keyboardType: TextInputType.text,
                   textEditingController: _authController.resetConfirmPassword,
                   validator: (value) {
                     if (value!.isEmpty) {
-                      return "field_can_t_be_empty".tr;
+                      return "field can't be empty";
                     } else if (value != _authController.resetPassword.text) {
-                      return "password_should_match".tr;
+                      return "password should match";
                     }
                     return null;
                   },
@@ -82,7 +84,7 @@ class SetNewPassword extends StatelessWidget {
                 Obx(() {
                   return CustomButton(
                     isLoading: _authController.resetLoading.value,
-                      title: "confirm".tr, onTap: () {
+                      title: "confirm", onTap: () {
                     if (_formKey.currentState!.validate()) {
                       _authController.reset(email: email);
                     }
