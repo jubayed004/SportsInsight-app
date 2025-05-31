@@ -97,6 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             )),
                           ),
                         ),
+
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
