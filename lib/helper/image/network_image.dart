@@ -1,3 +1,4 @@
+import 'package:betwise_app/service/api_url.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class CustomNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String finalUrl = "http://10.0.60.26:8003/$imageUrl";
+    final String finalUrl = "${ApiUrl.base}/$imageUrl";
 
     if (imageUrl.isEmpty) {
       print("Empty Image URL: $imageUrl");
