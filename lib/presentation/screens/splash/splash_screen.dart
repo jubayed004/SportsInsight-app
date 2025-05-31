@@ -24,20 +24,31 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   final DBHelper dbHelper = serviceLocator();
+  final globalController = GetControllers.instance.getGlobalController();
+  final profileController = GetControllers.instance.getProfileController();
 
   @override
   void initState() {
     super.initState();
-   checkLoginStatus();
-   GetControllers.instance.getGlobalController();
+    checkLoginStatus();
+    GetControllers.instance.getGlobalController();
   }
 
   Future<void> checkLoginStatus() async {
-final token = await dbHelper.getToken();
+    final token = await dbHelper.getToken();
 
-    Future.delayed(Duration(seconds: 2), () {
+    Future.delayed(Duration(seconds: 2), () async {
       if (token.isNotEmpty && !(JwtDecoder.isExpired(token))) {
-        AppRouter.route.goNamed(RoutePath.navigationPage);
+        if (await globalController.getSubscription()) {
+           await profileController.getProfile();
+          if(profileController.profile.value.data?.isSubscribed ?? false){
+            AppRouter.route.goNamed(RoutePath.navigationPage);
+          }else{
+            AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+          }
+        } else {
+          AppRouter.route.goNamed(RoutePath.navigationPage);
+        }
       } else {
         AppRouter.route.goNamed(RoutePath.onboardingScreen);
       }
@@ -60,8 +71,7 @@ final token = await dbHelper.getToken();
                   alignment: Alignment.center,
                   child: Assets.images.splashimage.image(width: 230.w)
 
-
-                /*Animate(
+                  /*Animate(
                       effects: [
                         MoveEffect(
                             begin: Offset(-width, 0),
@@ -73,9 +83,9 @@ final token = await dbHelper.getToken();
                       ],
                       //child: Assets.images.splashLogo.image(height: 50, width: 50),
                   ),*/
-              ),
+                  ),
               Gap(12),
-        /*  Row(
+              /*  Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Animate(
@@ -94,7 +104,7 @@ final token = await dbHelper.getToken();
               ),
             ],
           ),*/
-        /*  Gap(5),
+              /*  Gap(5),
           Animate(
             effects: [FadeEffect(duration: 600.ms, delay: 2800.ms)],
             child: CustomText(text: "by_and_for_the_community", color: AppColors.whiteColor),

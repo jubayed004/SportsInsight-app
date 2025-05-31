@@ -24,15 +24,16 @@ class ChangeSubscriptionScreen extends StatefulWidget {
       _ChangeSubscriptionScreenState();
 }
 
-class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
-    with SingleTickerProviderStateMixin {
+class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> with TickerProviderStateMixin {
   final controller = GetControllers.instance.getSubscriptionController();
   late TabController _tabController;
+  late TabController _tabController1;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _tabController1 = TabController(length: 2, vsync: this);
   }
 
   @override
@@ -85,62 +86,149 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen>
                       const EdgeInsets.only(top: 24.0, left: 14, right: 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       // Heading and description at the top
                       Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
+                          CustomTabbar(
+                            tabController: _tabController1,
+                            tabLabels: [
+                              "Daily",
+                          "Monthly"
+                          /*    (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType ?? ""),
+                              (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType ?? ""),*/
+                            ],
+                          ),
+                          Gap(40),
                           Text(
-                            "Choose Your Subscription Plan",
+                            "Choose Your Plan",
                             style: TextStyle(
                                 fontWeight: FontWeight.w500, fontSize: 24),
                             textAlign: TextAlign.center,
                           ),
                           Gap(10),
                           Text(
-                            "Get the best features to grow your business!",
+                            "Smart Picks. Smarter Bets.",
                             style: TextStyle(
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14,
                                 color: AppColors.secondTextColor),
                             textAlign: TextAlign.center,
                           ),
-                          Gap(24),
-                          CustomTabbar(tabController: _tabController),
-                          Gap(24),
                         ],
                       ),
                       SizedBox(
-                        height: MediaQuery.of(context).size.height /
-                            2, // You can adjust the size here
+                        height: (MediaQuery.of(context).size.height /
+                            2)+100,
                         child: TabBarView(
                           physics: NeverScrollableScrollPhysics(),
-                          controller: _tabController,
+                          controller: _tabController1,
                           children: [
-                            SubscriptionPlanViewTwo(
-                              id: data?[0].id ?? "",
-                              planName: data?[0].duration ?? "",
-                              price: data?[0].price ?? 0,
-                              color: Colors.black,
-                              containerColor: const Color(0xFFAFF9BA),
-                              features: data?[0].features ?? [],
+                            SizedBox(
+                              height: (MediaQuery.of(context).size.height /
+                                  2)+100,
+                              child: Column(
+                                children: [
+                                  Gap(24),
+                                  CustomTabbar(
+                                    tabController: _tabController1,
+                                    tabLabels: [
+                                      (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType ?? ""),
+                                      (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType ?? ""),
+                                      (controller.typeModel.value.data?.subscriptionPlans?[2].subscriptionType ?? ""),
+                                    ],
+                                  ),
+                                  Gap(24),
+                                  SizedBox(
+                                    height: MediaQuery.of(context).size.height / 2,
+                                    child: TabBarView(
+                                      physics: NeverScrollableScrollPhysics(),
+                                      controller: _tabController1,
+                                      children: [
+                                        SubscriptionPlanViewTwo(
+                                          id: data?[0].id ?? "",
+                                          planName: data?[0].duration ?? "",
+                                          price: data?[0].price ?? 0,
+                                          color: Colors.black,
+                                          containerColor: const Color(0xFFAFF9BA),
+                                          features: data?[0].features ?? [],
+                                        ),
+                                        SubscriptionPlanViewTwo(
+                                          id: data?[1].id ?? "",
+                                          planName: data?[1].duration ?? "",
+                                          price: data?[1].price ?? 0,
+                                          color: Colors.black,
+                                          containerColor: Color(0xFFAFF9BA),
+                                          features: data?[1].features ?? [],
+                                        ),
+                                        SubscriptionPlanViewTwo(
+                                          planName: data?[2].duration ?? "",
+                                          price: data?[2].price ?? 0,
+                                          color: Colors.black,
+                                          containerColor: Color(0xFFAFF9BA),
+                                          id: data?[2].id ?? "",
+                                          features: data?[2].features ?? [],
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                            SubscriptionPlanViewTwo(
-                              id: data?[1].id ?? "",
-                              planName: data?[1].duration ?? "",
-                              price: data?[1].price ?? 0,
-                              color: Colors.black,
-                              containerColor: Color(0xFFAFF9BA),
-                              features: data?[1].features ?? [],
+                            SizedBox(
+                              height: (MediaQuery.of(context).size.height /
+                                  2)+100,
+                              child: Column(
+                                children: [
+                                  Gap(24),
+                                  CustomTabbar(
+                                    tabController: _tabController,
+                                    tabLabels: [
+                                      (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType ?? ""),
+                                      (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType ?? ""),
+                                      (controller.typeModel.value.data?.subscriptionPlans?[2].subscriptionType ?? ""),
+                                    ],
+                                  ),
+                                  Gap(24),
+                                  SizedBox(
+                                    height: MediaQuery.of(context).size.height / 2,
+                                    child: TabBarView(
+                                      physics: NeverScrollableScrollPhysics(),
+                                      controller: _tabController,
+                                      children: [
+                                        SubscriptionPlanViewTwo(
+                                          id: data?[0].id ?? "",
+                                          planName: data?[0].duration ?? "",
+                                          price: data?[0].price ?? 0,
+                                          color: Colors.black,
+                                          containerColor: const Color(0xFFAFF9BA),
+                                          features: data?[0].features ?? [],
+                                        ),
+                                        SubscriptionPlanViewTwo(
+                                          id: data?[1].id ?? "",
+                                          planName: data?[1].duration ?? "",
+                                          price: data?[1].price ?? 0,
+                                          color: Colors.black,
+                                          containerColor: Color(0xFFAFF9BA),
+                                          features: data?[1].features ?? [],
+                                        ),
+                                        SubscriptionPlanViewTwo(
+                                          planName: data?[2].duration ?? "",
+                                          price: data?[2].price ?? 0,
+                                          color: Colors.black,
+                                          containerColor: Color(0xFFAFF9BA),
+                                          id: data?[2].id ?? "",
+                                          features: data?[2].features ?? [],
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                            SubscriptionPlanViewTwo(
-                              planName: data?[2].duration ?? "",
-                              price: data?[2].price ?? 0,
-                              color: Colors.black,
-                              containerColor: Color(0xFFAFF9BA),
-                              id: data?[2].id ?? "",
-                              features: data?[2].features ?? [],
-                            )
                           ],
                         ),
                       )

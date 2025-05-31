@@ -6,11 +6,12 @@ import 'package:betwise_app/utils/app_colors/app_colors.dart'; // Import your ap
 class CustomTabbar extends StatefulWidget {
   const CustomTabbar({
     super.key,
-    required this.tabController,
+    required this.tabController, required this.tabLabels,
 
   });
 
   final TabController tabController;
+  final List<String> tabLabels;  //
 
   @override
   _CustomTabbarState createState() => _CustomTabbarState();
@@ -61,17 +62,7 @@ class _CustomTabbarState extends State<CustomTabbar> {
         ),
         labelColor: Colors.black,
         unselectedLabelColor: Colors.black,
-        tabs: [
-          Tab(
-            text: (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType??"").toUpperCase(),
-          ),
-          Tab(
-            text: (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType??"").toUpperCase(),
-          ),
-          Tab(
-            text: (controller.typeModel.value.data?.subscriptionPlans?[2].subscriptionType??"").toUpperCase(),
-          )
-        ],
+        tabs: widget.tabLabels.map((label) => Tab(text: label.toUpperCase())).toList(),
       ),
     );
   }

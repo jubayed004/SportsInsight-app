@@ -92,7 +92,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                             textAlign: TextAlign.center,
                           ),
                           Gap(24),
-                          CustomTabbar(tabController: _tabController),
+                          //CustomTabbar(tabController: _tabController),
                           Gap(24),
                         ],
                       ),

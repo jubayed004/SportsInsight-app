@@ -50,10 +50,11 @@ class AuthController extends GetxController {
           id: loginModel.data?.user?.id??"",
           email: decodedToken['email']??"",
           role:  decodedToken['role']??"",
-        ).then((value){
+        ).then((value) async {
           loginMethod(false);
           print(globalController.isActive.value);
           print(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed == false);
+          await dbHelper.saveMembership(isAlreadySubscribe: loginModel.data?.user?.isSubscribed ?? false);
           if(globalController.isActive.value){
             if(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed == false){
               AppRouter.route.goNamed(RoutePath.subscriptionScreen);
@@ -243,7 +244,7 @@ class AuthController extends GetxController {
   activeMethod(bool status) => activeLoading.value = status;
 
   ///Active Account
-  final TextEditingController accountVerifyOtp = TextEditingController();
+  final accountVerifyOtp = TextEditingController();
 
   Future<void> activeAccount({required String email}) async {
     try {
@@ -266,14 +267,14 @@ class AuthController extends GetxController {
           id: decodedToken['userId']??"",
           email: decodedToken['email']??"",
           role:  decodedToken['role']??"",
-        ).then((value){
+        ).then((value) async {
           activeMethod(false);
-          if(globalController.isActive.value){
+
+          if(await globalController.getSubscription()){
             AppRouter.route.goNamed(RoutePath.subscriptionScreen);
           }else{
             AppRouter.route.goNamed(RoutePath.navigationPage);
           }
-          accountVerifyOtp.clear();
         }).onError((error,stack){
           activeMethod(false);
           toastMessage(message: error.toString());

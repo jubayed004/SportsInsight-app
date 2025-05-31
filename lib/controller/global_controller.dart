@@ -7,17 +7,19 @@ class GlobalController extends GetxController{
   final ApiClient apiClient = serviceLocator();
   final Rx<bool> isActive = false.obs;
 
-  void getSubscription() async {
+  Future<bool> getSubscription() async {
     try {
       var response = await apiClient.get(url: ApiUrl.checkActive());
       if (response.statusCode == 200) {
         final checkModel = CheckActive.fromJson(response.body);
         isActive.value = checkModel.data?.isVisible ?? false;
-
         print(isActive.value);
+        return checkModel.data?.isVisible ?? false;
+      }else{
+        return false;
       }
     } catch (err) {
-      isActive.value = false;
+      return false;
     }
   }
 

@@ -30,7 +30,7 @@ class ErrorCard extends StatelessWidget {
                 CustomText(text: "something_went_wrong", fontWeight: FontWeight.w600, fontSize: 24.sp),
                 const Gap(12),
                 CustomText(text: "the_application_has_encountered_an_unknown_error",maxLines: 2,),
-                CustomText(text: "please_try_again_later"),
+                CustomText(text: "please try again later"),
               ],
             ),
             const Gap(24),
