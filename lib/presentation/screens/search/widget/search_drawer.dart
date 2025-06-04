@@ -1,17 +1,13 @@
 import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
 import 'package:betwise_app/presentation/screens/no_internet/no_data_card.dart';
 import 'package:betwise_app/presentation/screens/no_internet/no_internet_card.dart';
-
 import 'package:betwise_app/presentation/widget/align/custom_align_text.dart';
-import 'package:betwise_app/presentation/widget/custom_text/custom_text.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:betwise_app/utils/app_const/app_const.dart';
-
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -33,7 +29,10 @@ class _SearchDrawerState extends State<SearchDrawer> {
     "All Analysts",
     "Gold Analyst",
     "Silver Analyst",
-    "Bronze Analyst"
+    "Bronze Analyst",
+    "Quick Hit",
+    "Triple Threat",
+    "Jackpot Chase"
   ];
 
   @override
@@ -229,7 +228,7 @@ class _SearchDrawerState extends State<SearchDrawer> {
                           filled: true,
                           hintStyle: TextStyle(color: AppColors.blackColor)),
                       hint: CustomText(
-                        text: "Select One ".tr,
+                        text: "Select One ",
                         color: AppColors.blackColor,
                         fontSize: 16,
                       ),
@@ -246,6 +245,12 @@ class _SearchDrawerState extends State<SearchDrawer> {
                             controller.target.value = "silver";
                           }else if(value == 'Bronze Analyst'){
                             controller.target.value = "bronze";
+                          }else if(value == 'Quick Hit'){
+                            controller.target.value = "Quick Hit";
+                          }else if(value == 'Triple Threat'){
+                            controller.target.value = "Triple Threat";
+                          }else if(value == 'Jackpot Chase'){
+                            controller.target.value = "Jackpot Chase";
                           }
                         }
                       },
