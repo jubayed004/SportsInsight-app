@@ -28,12 +28,14 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
   final controller = GetControllers.instance.getSubscriptionController();
   late TabController _tabController;
   late TabController _tabController1;
+  late TabController _tabController2;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
     _tabController1 = TabController(length: 2, vsync: this);
+    _tabController2 = TabController(length: 3, vsync: this);
   }
 
   @override
@@ -97,7 +99,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                             tabController: _tabController1,
                             tabLabels: [
                               "Daily",
-                          "Monthly"
+                              "Monthly"
                           /*    (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType ?? ""),
                               (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType ?? ""),*/
                             ],
@@ -134,7 +136,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                                 children: [
                                   Gap(24),
                                   CustomTabbar(
-                                    tabController: _tabController1,
+                                    tabController: _tabController2,
                                     tabLabels: [
                                       (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType ?? ""),
                                       (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType ?? ""),
@@ -146,7 +148,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                                     height: MediaQuery.of(context).size.height / 2,
                                     child: TabBarView(
                                       physics: NeverScrollableScrollPhysics(),
-                                      controller: _tabController1,
+                                      controller: _tabController2,
                                       children: [
                                         SubscriptionPlanViewTwo(
                                           id: data?[0].id ?? "",
@@ -187,9 +189,9 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                                   CustomTabbar(
                                     tabController: _tabController,
                                     tabLabels: [
-                                      (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType ?? ""),
-                                      (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType ?? ""),
-                                      (controller.typeModel.value.data?.subscriptionPlans?[2].subscriptionType ?? ""),
+                                      (controller.typeModel.value.data?.subscriptionPlans?[3].subscriptionType ?? ""),
+                                      (controller.typeModel.value.data?.subscriptionPlans?[4].subscriptionType ?? ""),
+                                      (controller.typeModel.value.data?.subscriptionPlans?[5].subscriptionType ?? ""),
                                     ],
                                   ),
                                   Gap(24),
@@ -200,28 +202,28 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                                       controller: _tabController,
                                       children: [
                                         SubscriptionPlanViewTwo(
-                                          id: data?[0].id ?? "",
-                                          planName: data?[0].duration ?? "",
-                                          price: data?[0].price ?? 0,
+                                          id: data?[3].id ?? "",
+                                          planName: data?[3].duration ?? "",
+                                          price: data?[3].price ?? 0,
                                           color: Colors.black,
                                           containerColor: const Color(0xFFAFF9BA),
-                                          features: data?[0].features ?? [],
+                                          features: data?[3].features ?? [],
                                         ),
                                         SubscriptionPlanViewTwo(
-                                          id: data?[1].id ?? "",
-                                          planName: data?[1].duration ?? "",
-                                          price: data?[1].price ?? 0,
+                                          id: data?[4].id ?? "",
+                                          planName: data?[4].duration ?? "",
+                                          price: data?[4].price ?? 0,
                                           color: Colors.black,
                                           containerColor: Color(0xFFAFF9BA),
-                                          features: data?[1].features ?? [],
+                                          features: data?[4].features ?? [],
                                         ),
                                         SubscriptionPlanViewTwo(
-                                          planName: data?[2].duration ?? "",
-                                          price: data?[2].price ?? 0,
+                                          planName: data?[5].duration ?? "",
+                                          price: data?[5].price ?? 0,
                                           color: Colors.black,
                                           containerColor: Color(0xFFAFF9BA),
-                                          id: data?[2].id ?? "",
-                                          features: data?[2].features ?? [],
+                                          id: data?[5].id ?? "",
+                                          features: data?[5].features ?? [],
                                         )
                                       ],
                                     ),
