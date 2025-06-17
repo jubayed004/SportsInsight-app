@@ -4,6 +4,7 @@ import 'package:betwise_app/presentation/components/custom_text/custom_text.dart
 import 'package:betwise_app/presentation/screens/home/model/home_model.dart';
 import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
 import 'package:betwise_app/presentation/widget/custom_post_betwise/custom_post_betwise.dart';
+import 'package:betwise_app/service/api_url.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 
 import 'package:flutter/cupertino.dart';
@@ -128,7 +129,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             matchTitle: item.postTitle??"🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
                             predictions: item.predictionDescription ?? "",
                             analystLabel:" ${item.targetUser ?? "Gold Analyst"} Analyst",
-                            image: item.postImage ??"",
+                            image:"${ ApiUrl.networkImage}${item.postImage ??""}",
                           ),
                         ),
                       );
