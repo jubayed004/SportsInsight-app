@@ -1,7 +1,7 @@
 class ApiUrl {
   ApiUrl._();
-  static String base = "http://10.0.60.26:8003";
-  static String networkImage = "http://10.0.60.26:8003/";
+  static String base = "http://63.178.140.14:8001";
+  static String networkImage = "http://63.178.140.14:8001/";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 
@@ -58,7 +58,7 @@ class ApiUrl {
 
 
 
-///=============================Subscription ==================
+ ///=============================Subscription ==================
   static getSubscription() => '$base/subscription-plan/get-all-subscriptionPlans';
   static paymentUrlGet() => '$base/payment/post-checkout';
   static checkActive() => '$base/subscription-plan/get-subscriptionSectionVisibility';

@@ -30,9 +30,9 @@ class _SearchDrawerState extends State<SearchDrawer> {
     "Gold Analyst",
     "Silver Analyst",
     "Bronze Analyst",
-    "Quick Hit",
-    "Triple Threat",
-    "Jackpot Chase"
+    "Quick Hit Analyst",
+    "Triple Threat Analyst",
+    "Jackpot Chase Analyst"
   ];
 
   @override
@@ -245,12 +245,12 @@ class _SearchDrawerState extends State<SearchDrawer> {
                             controller.target.value = "silver";
                           }else if(value == 'Bronze Analyst'){
                             controller.target.value = "bronze";
-                          }else if(value == 'Quick Hit'){
-                            controller.target.value = "Quick Hit";
-                          }else if(value == 'Triple Threat'){
-                            controller.target.value = "Triple Threat";
-                          }else if(value == 'Jackpot Chase'){
-                            controller.target.value = "Jackpot Chase";
+                          }else if(value == "Quick Hit Analyst"){
+                            controller.target.value = "quick_hit";
+                          }else if(value == "Triple Threat Analyst"){
+                            controller.target.value = "triple_threat";
+                          }else if(value == "Jackpot Chase Analyst"){
+                            controller.target.value = "jackpot_chase";
                           }
                         }
                       },

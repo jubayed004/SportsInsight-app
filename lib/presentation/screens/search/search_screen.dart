@@ -129,7 +129,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             matchTitle: item.postTitle??"🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
                             predictions: item.predictionDescription ?? "",
                             analystLabel:" ${item.targetUser ?? "Gold Analyst"} Analyst",
-                            image:"${ ApiUrl.networkImage}${item.postImage ??""}",
+                            image:"${ApiUrl.networkImage}${item.postImage ??""}",
                           ),
                         ),
                       );
