@@ -1,7 +1,7 @@
 class ApiUrl {
   ApiUrl._();
-  static String base = "http://63.178.140.14:8001";
-  static String networkImage = "http://63.178.140.14:8001/";
+  static String base = "https://api.betwisepicks.com";
+  static String networkImage = "https://api.betwisepicks.com/";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 

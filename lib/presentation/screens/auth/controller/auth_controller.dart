@@ -82,7 +82,7 @@ class AuthController extends GetxController {
   /// ============================= Forget Password =====================================
   RxBool forgetLoading = false.obs;
   forgetMethod(bool status) => forgetLoading.value = status;
-  final TextEditingController forgetEmail = TextEditingController();
+  final TextEditingController forgetEmail = TextEditingController(text: "namoy46609@forcrack.com");
 
   void forget() async {
     try {
@@ -110,14 +110,13 @@ class AuthController extends GetxController {
   /// ============================= Verify OTP =====================================
   RxBool otpLoading = false.obs;
   otpMethod(bool status) => otpLoading.value = status;
-  final TextEditingController verifyOtp = TextEditingController();
 
-  void otpVerify({required String email}) async {
+  void otpVerify({required String email, required String otp}) async {
     try {
       otpMethod(true);
       final body = {
         "email": email,
-        "code": verifyOtp.text
+        "code": otp
       };
 
       var response = await apiClient.post(body: body, url: ApiUrl.forgotOtp(), isBasic: true);
@@ -126,7 +125,6 @@ class AuthController extends GetxController {
 
         otpMethod(false);
         AppRouter.route.pushNamed(RoutePath.setNewPassword, extra: email);
-        verifyOtp.clear();
         toastMessage(message: response.body?['message']?.toString());
       } else {
         otpMethod(false);
@@ -197,7 +195,7 @@ class AuthController extends GetxController {
 
   ///Sign Up
   final TextEditingController nameSignUp = TextEditingController();
-  final TextEditingController emailSignUp = TextEditingController(text: "michelle.rivera@example.com");
+  final TextEditingController emailSignUp = TextEditingController(text: "namoy46609@forcrack.com");
   final TextEditingController passwordSignUp = TextEditingController();
   final TextEditingController confirmPasswordSignUp = TextEditingController();
   final TextEditingController phoneNumberSignUp = TextEditingController();
@@ -244,15 +242,14 @@ class AuthController extends GetxController {
   activeMethod(bool status) => activeLoading.value = status;
 
   ///Active Account
-  final accountVerifyOtp = TextEditingController();
 
-  Future<void> activeAccount({required String email}) async {
+  Future<void> activeAccount({required String email, required String otp}) async {
     try {
       activeMethod(true);
 
       final body = {
         "email": email,
-        "activationCode": accountVerifyOtp.text.trim()
+        "activationCode": otp
       };
       print("verifyOtpScreen1");
       var response = await apiClient.post(body: body, url: ApiUrl.activateOtp(), isBasic: true);
