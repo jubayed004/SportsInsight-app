@@ -38,6 +38,7 @@ class _NavigationPageState extends State<NavigationPage> {
         ],
       ),
       bottomNavigationBar: SafeArea(
+        bottom: false,
         child: Container(
           padding: EdgeInsets.only(bottom: 20,top: 6),
           decoration: BoxDecoration(
@@ -58,6 +59,7 @@ class _NavigationPageState extends State<NavigationPage> {
               _controller.icons.length,
                   (index) => Expanded(
                 child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () {
                     _controller.selectedNavIndex.value = index;
                   },

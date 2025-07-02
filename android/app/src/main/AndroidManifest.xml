@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.CALL_PHONE"/>
 
     <application
-        android:label="betwise_app"
+        android:label="BetWisePicks"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 

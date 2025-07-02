@@ -26,9 +26,8 @@ class HomeController extends GetxController{
         final userServiceAll = HomeModel.fromJson(response.body);
         final newItems = userServiceAll.data?.posts ?? [];
         if (newItems.isEmpty) {
-          isLoadingMove.value = false;
+          pagingController.appendLastPage(newItems);
         } else {
-          isLoadingMove.value = false;
           pagingController.appendPage(newItems, pageKey + 1);
         }
       } else {
