@@ -31,7 +31,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
   late TabController _tabController2;
 
   @override
-  void initState() {
+  void initState() {    
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
     _tabController1 = TabController(length: 2, vsync: this);
@@ -98,7 +98,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                           CustomTabbar(
                             tabController: _tabController1,
                             tabLabels: [
-                              "Daily",
+                          /*    "Daily",*/
                               "Monthly"
                           /*    (controller.typeModel.value.data?.subscriptionPlans?[0].subscriptionType ?? ""),
                               (controller.typeModel.value.data?.subscriptionPlans?[1].subscriptionType ?? ""),*/
@@ -129,7 +129,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                           physics: NeverScrollableScrollPhysics(),
                           controller: _tabController1,
                           children: [
-                            SizedBox(
+                       /*     SizedBox(
                               height: (MediaQuery.of(context).size.height /
                                   2)+100,
                               child: Column(
@@ -179,7 +179,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                                   ),
                                 ],
                               ),
-                            ),
+                            ),*/
                             SizedBox(
                               height: (MediaQuery.of(context).size.height /
                                   2)+100,

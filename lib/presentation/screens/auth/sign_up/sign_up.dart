@@ -28,19 +28,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery
-        .of(context)
-        .size
-        .height;
-    final isDarkMode = Theme
-        .of(context)
-        .brightness == Brightness.dark;
+    final height = MediaQuery.of(context).size.height;
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-   backgroundColor: AppColors.whiteColor,
-
-      body:  Center(
+      backgroundColor: AppColors.whiteColor,
+      body: Center(
         child: SingleChildScrollView(
-          padding: EdgeInsets.only(left: 16, top: 54,right: 16,bottom: 44),
+          padding: EdgeInsets.only(left: 16, top: 54, right: 16, bottom: 44),
           child: Form(
             key: _formKey,
             child: Column(
@@ -50,33 +44,38 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 CustomText(
                   text: 'Create Your Account',
                   fontWeight: FontWeight.w800,
-                  fontSize: 24,
+                  fontSize: 24.sp,
                 ),
                 CustomText(
                   text: "Join BetWise Picks today. Get expert insights, win smarter, and stay ahead of the game!",
                   color: AppColors.secondTextColor,
                   maxLines: 3,
-
                 ),
                 Gap(14),
-                CustomAlignText(text: "Name",fontWeight: FontWeight.w500,),
+                CustomAlignText(
+                  text: "Name",
+                  fontWeight: FontWeight.w500,
+
+                ),
                 Gap(8.0),
                 CustomTextField(
                   fieldBorderColor: AppColors.secondTextColor,
-                  fieldBorderRadius: 10,
+                  fieldBorderRadius: 10.r,
                   fillColor: Colors.white,
                   hintText: "John",
                   keyboardType: TextInputType.text,
                   textEditingController: _authController.nameSignUp,
-
                 ),
                 Gap(14),
-                CustomAlignText(text: "Email",fontWeight: FontWeight.w500,),
+                CustomAlignText(
+                  text: "Email",
+                  fontWeight: FontWeight.w500,
+                ),
                 Gap(8.0),
                 CustomTextField(
                   hintText: "michelle.rivera@example.com",
                   fieldBorderColor: AppColors.secondTextColor,
-                  fieldBorderRadius: 10,
+                  fieldBorderRadius: 10.r,
                   fillColor: Colors.white,
                   keyboardType: TextInputType.emailAddress,
                   textEditingController: _authController.emailSignUp,
@@ -94,25 +93,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 Gap(14),
-                CustomAlignText(text: "Contact number",fontWeight: FontWeight.w500,),
+                CustomAlignText(
+                  text: "Contact number",
+                  fontWeight: FontWeight.w500,
+                ),
                 Gap(8.0),
                 CustomTextField(
                   textEditingController: _authController.phoneNumberSignUp,
                   fieldBorderColor: AppColors.secondTextColor,
-                  fieldBorderRadius: 10,
+                  fieldBorderRadius: 10.r,
                   fillColor: Colors.white,
                   hintText: "(603) 555-0123",
                   keyboardType: TextInputType.phone,
-
                 ),
                 Gap(14),
-
-                CustomAlignText(text: "PassWord",fontWeight: FontWeight.w500,),
+                CustomAlignText(
+                  text: "PassWord",
+                  fontWeight: FontWeight.w500,
+                ),
                 Gap(8.0),
                 CustomTextField(
-
                   fieldBorderColor: AppColors.secondTextColor,
-                  fieldBorderRadius: 10,
+                  fieldBorderRadius: 10.r,
                   fillColor: Colors.white,
                   hintText: "•••••••••••••",
                   isPassword: true,
@@ -123,13 +125,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       return 'Password_is_required';
                     }
                     if (value.length < 6) {
-                      return 'Password_must_be_at_least_6_characters'.tr;
+                      return 'Password must be at least 6 characters';
                     }
                     return null;
                   },
                 ),
                 Gap(14),
-                CustomAlignText(text: " Confirm password",fontWeight: FontWeight.w500),
+                CustomAlignText(text: " Confirm password", fontWeight: FontWeight.w500),
                 Gap(8.0),
                 CustomTextField(
                   fieldBorderColor: AppColors.secondTextColor,
@@ -141,10 +143,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   textEditingController: _authController.confirmPasswordSignUp,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please_confirm_your_password';
+                      return 'Please confirm your password';
                     }
                     if (value != _authController.passwordSignUp.text) {
-                      return 'Passwords_do_not_match';
+                      return 'Passwords do not match';
                     }
                     return null;
                   },
@@ -158,7 +160,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       color: AppColors.secondTextColor,
                       width: MediaQuery.of(context).size.width * .38,
                     ),
-                    CustomText(text: "OR", left: 8.w, right: 8.w,fontWeight: FontWeight.w600,),
+                    CustomText(
+                      text: "OR",
+                      left: 8.w,
+                      right: 8.w,
+                      fontWeight: FontWeight.w600,
+                    ),
                     Container(
                       height: 1.5.h,
                       color: AppColors.secondTextColor,
@@ -172,17 +179,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   child: RichText(
                     text: TextSpan(
                       text: 'Already have an account?',
-                      style: TextStyle(color: AppColors.secondTextColor, fontSize: 16,fontWeight: FontWeight.w400 ),
+                      style: TextStyle(color: AppColors.secondTextColor, fontSize: 16.sp, fontWeight: FontWeight.w400),
                       children: [
                         TextSpan(
                           text: " Log In",
-                          style: TextStyle(color: AppColors.blueColor,fontWeight: FontWeight.w600),
+                          style: TextStyle(color: AppColors.blueColor, fontWeight: FontWeight.w600,fontSize: 14.sp),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
                               AppRouter.route.goNamed(RoutePath.signInScreen);
                             },
                         ),
-
                       ],
                     ),
                   ),
@@ -190,17 +196,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 Gap(24),
                 Obx(() {
                   return CustomButton(
-                    isLoading: _authController.loginLoading.value,
+                    isLoading: _authController.signUpLoading.value,
                     title: " Continue   ",
-                   showIcon : false,
+                    showIcon: false,
                     onTap: () {
-                       if (_formKey.currentState!.validate()) {
+                      if (_formKey.currentState!.validate()) {
                         _authController.signUp();
                       }
                     },
                   );
                 }),
-
               ],
             ),
           ),

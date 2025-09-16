@@ -91,12 +91,12 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                           child: widget.isSignUp ? Text(
                             _authController.resendActiveLoading.value
                                 ? "loading"
-                                : "resend_otp",
+                                : "resend otp",
                             style: const TextStyle(
                                 decoration: TextDecoration.underline),
                           ) : Text(
                             _authController.resendOTPLoading.value ? "loading"
-                                : "resend_otp",
+                                : "resend otp",
                             style: const TextStyle(
                                 decoration: TextDecoration.underline),
                           ),
@@ -117,7 +117,8 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                         _authController.activeAccount(
                             email: widget.email, otp: accountVerifyOtp.text);
                       } else {
-                        _authController.otpVerify(email: widget.email, otp: accountVerifyOtp.text);
+                        _authController.otpVerify(
+                            email: widget.email, otp: accountVerifyOtp.text);
                       }
                     },
                   );

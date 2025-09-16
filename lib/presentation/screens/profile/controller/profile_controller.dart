@@ -85,6 +85,7 @@ class ProfileController extends GetxController {
       }
 
       print(body);
+      print(multipartBody);
       final response = await apiClient.multipartRequest(url: ApiUrl.updateProfile(), body: body, multipartBody: multipartBody, reqType: "PATCH");
 
       if(response.statusCode == 200){

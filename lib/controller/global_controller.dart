@@ -1,6 +1,7 @@
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
 import 'package:betwise_app/service/api_service.dart';
 import 'package:betwise_app/service/api_url.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 class GlobalController extends GetxController{
@@ -13,7 +14,9 @@ class GlobalController extends GetxController{
       if (response.statusCode == 200) {
         final checkModel = CheckActive.fromJson(response.body);
         isActive.value = checkModel.data?.isVisible ?? false;
-        print(isActive.value);
+        if (kDebugMode) {
+          print(isActive.value);
+        }
         return checkModel.data?.isVisible ?? false;
       }else{
         return false;

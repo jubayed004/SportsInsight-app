@@ -1,4 +1,4 @@
-package com.example.betwise_app
+package com.betwisepi.betwise_app
 
 import io.flutter.embedding.android.FlutterActivity
 

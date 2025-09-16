@@ -1,6 +1,7 @@
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CustomTextField extends StatefulWidget {
@@ -86,7 +87,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       cursorColor: widget.cursorColor,
       style: widget.inputTextStyle ??
           GoogleFonts.poppins(
-              fontSize: 16,
+              fontSize: 16.sp,
               fontWeight: FontWeight.w400,
               color: AppColors.blackColor),
       onChanged: widget.onChanged,
@@ -102,7 +103,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         hintText: widget.hintText,
         hintStyle: widget.hintStyle ??
             GoogleFonts.poppins(
-                fontSize: 16,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w400,
                 color: AppColors.secondTextColor),
         fillColor: widget.fillColor,

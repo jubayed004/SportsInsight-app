@@ -11,6 +11,7 @@ import 'package:flutter/cupertino.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get_time_ago/get_time_ago.dart';
 import 'package:iconsax/iconsax.dart';
@@ -38,10 +39,10 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   final homeController = GetControllers.instance.getHomeController();
   final controller = GetControllers.instance.getProfileController();
   final navigationController = GetControllers.instance.getNavigationControllerMain();
+
   @override
   Widget build(BuildContext context) {
     final double width = MediaQuery.of(context).size.width;
@@ -49,7 +50,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
-
         slivers: [
           const SliverGap(34),
 
@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
             pinned: false,
             backgroundColor: Colors.white,
             elevation: 0,
-             toolbarHeight: 90,
+            toolbarHeight: 90,
             flexibleSpace: FlexibleSpaceBar(
               titlePadding: EdgeInsets.zero,
               centerTitle: false,
@@ -74,62 +74,60 @@ class _HomeScreenState extends State<HomeScreen> {
                         Padding(
                           padding: const EdgeInsets.only(right: 10),
                           child: Container(
-                            height: 50,
-                            width: 50,
+                            height: 50.h,
+                            width: 50.w,
                             decoration: const BoxDecoration(shape: BoxShape.circle),
                             child: Obx(() => controller.loading.value == Status.completed
                                 ? ClipRRect(
-                              borderRadius: BorderRadius.circular(25),
-                              child: CustomNetworkImage(
-                                imageUrl: controller.profile.value.data?.profileImage ?? "",
-                              ),
-                            )
+                                    borderRadius: BorderRadius.circular(25.r),
+                                    child: CustomNetworkImage(
+                                      imageUrl: controller.profile.value.data?.profileImage ?? "",
+                                    ),
+                                  )
                                 : Shimmer.fromColors(
-                              baseColor: AppColors.whiteColor.withAlpha(50),
-                              highlightColor: AppColors.whiteColor.withAlpha(100),
-                              child: Container(
-                                height: 50,
-                                width: 50,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.primaryColor,
-                                ),
-                              ),
-                            )),
+                                    baseColor: AppColors.whiteColor.withAlpha(50),
+                                    highlightColor: AppColors.whiteColor.withAlpha(100),
+                                    child: Container(
+                                      height: 50.h,
+                                      width: 50.w,
+                                      decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: AppColors.primaryColor,
+                                      ),
+                                    ),
+                                  )),
                           ),
                         ),
-
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Obx(() => controller.loading.value == Status.completed
                                   ? Text(
-                                "Hello ${controller.profile.value.data?.name?? ""} ",
-
-                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                              )
+                                      "Hello ${controller.profile.value.data?.name ?? ""} ",
+                                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                                    )
                                   : Shimmer.fromColors(
-                                baseColor: AppColors.whiteColor.withAlpha(50),
-                                highlightColor: AppColors.whiteColor.withAlpha(100),
-                                child: Container(
-                                  height: 10,
-                                  width: 120,
-                                  color: AppColors.primaryColor,
-                                ),
-                              )),
-                              const Text(
+                                      baseColor: AppColors.whiteColor.withAlpha(50),
+                                      highlightColor: AppColors.whiteColor.withAlpha(100),
+                                      child: Container(
+                                        height: 10.h,
+                                        width: 120.w,
+                                        color: AppColors.primaryColor,
+                                      ),
+                                    )),
+                               Text(
                                 "Welcome to BetWisePicks",
-                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
+                                style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400),
                               ),
                             ],
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                     SizedBox(height: 6.h),
                     Container(
-                      height: 50,
+                      height: 50.h,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
                         color: const Color(0xFFF0FDF4),
@@ -138,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.15),
-                            blurRadius: 8,
+                            blurRadius: 8.r,
                             spreadRadius: 1,
                             offset: const Offset(2, 2),
                           ),
@@ -160,12 +158,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-
           /// Optional Extra UI
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.only(left: 16.0),
-              child: Text("Product Categories", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              child: Text("Product Categories", style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
             ),
           ),
 
@@ -186,11 +183,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.greenColor.withValues(alpha: 0.4), width: 1),
+                        border: Border.all(color: AppColors.greenColor.withValues(alpha: 0.4), width: 1.w),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.1),
-                            blurRadius: 8,
+                            blurRadius: 8.r,
                             offset: const Offset(1, 2),
                           ),
                         ],
@@ -199,11 +196,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.all(12),
                         child: CustomPostWidget(
                           timeAgo: time,
-                          matchTitle: item.postTitle??"",
+                          matchTitle: item.postTitle ?? "",
                           predictions: item.predictionDescription ?? "",
-                          analystLabel: "${item.targetUser??""} Analyst",
-
-                          image: "${ApiUrl.networkImage}${item.postImage ??""}",
+                          analystLabel: "${item.targetUser ?? ""} Analyst",
+                          image: "${ApiUrl.networkImage}${item.postImage ?? ""}",
                         ),
                       ),
                     );
@@ -223,5 +219,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-

@@ -36,13 +36,12 @@ class SignInScreen extends StatelessWidget {
                 CustomText(
                   text: '"Welcome Back!"',
                   fontWeight: FontWeight.w800,
-                  fontSize: 24,
+                  fontSize: 24.sp,
                 ),
                 CustomText(
                   text: "Access your account and stay ahead with expert picks.",
                   color: AppColors.secondTextColor,
                   maxLines: 3,
-
                 ),
                 Gap(24),
                 CustomAlignText(text: "Email"),
@@ -50,7 +49,7 @@ class SignInScreen extends StatelessWidget {
                 CustomTextField(
                   hintText: "michelle.rivera@example.com",
                   fieldBorderColor: AppColors.secondTextColor,
-                  fieldBorderRadius: 10,
+                  fieldBorderRadius: 10.r,
                   fillColor: Colors.white,
                   keyboardType: TextInputType.emailAddress,
                   textEditingController: _authController.email,
@@ -71,9 +70,8 @@ class SignInScreen extends StatelessWidget {
                 CustomAlignText(text: "PassWord"),
                 Gap(8.0),
                 CustomTextField(
-
                   fieldBorderColor: AppColors.secondTextColor,
-                  fieldBorderRadius: 10,
+                  fieldBorderRadius: 10.r,
                   fillColor: Colors.white,
                   hintText: "•••••••••••••",
                   isPassword: true,
@@ -90,7 +88,6 @@ class SignInScreen extends StatelessWidget {
                   },
                 ),
                 Gap(5),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -98,8 +95,7 @@ class SignInScreen extends StatelessWidget {
                       return GestureDetector(
                         onTap: () {
                           // Toggling the rememberMe value
-                          _authController.rememberMe.value =
-                              !_authController.rememberMe.value;
+                          _authController.rememberMe.value = !_authController.rememberMe.value;
                         },
                         child: Row(
                           children: [
@@ -108,25 +104,18 @@ class SignInScreen extends StatelessWidget {
                               height: 16.h,
                               width: 16.w,
                               decoration: BoxDecoration(
-                                color:
-                                    _authController.rememberMe.value
-                                        ? AppColors.blackColor
-                                        : Colors.transparent,
-                                border: Border.all(
-                                  width: .5.sp,
-                                  color: AppColors.secondTextColor
-                                ),
+                                color: _authController.rememberMe.value ? AppColors.blackColor : Colors.transparent,
+                                border: Border.all(width: .5.sp, color: AppColors.secondTextColor),
                                 borderRadius: BorderRadius.circular(4.sp),
                               ),
                               child: Center(
-                                child:
-                                    _authController.rememberMe.value
-                                        ? Icon(
-                                          Icons.check,
-                                          color: AppColors.whiteColor,
-                                          size: 14.sp,
-                                        )
-                                        : const SizedBox(),
+                                child: _authController.rememberMe.value
+                                    ? Icon(
+                                        Icons.check,
+                                        color: AppColors.whiteColor,
+                                        size: 14.sp,
+                                      )
+                                    : const SizedBox(),
                               ),
                             ),
                             CustomText(
@@ -139,7 +128,6 @@ class SignInScreen extends StatelessWidget {
                         ),
                       );
                     }),
-
                     GestureDetector(
                       onTap: () {
                         AppRouter.route.pushNamed(RoutePath.forgotPassScreen);
@@ -149,6 +137,7 @@ class SignInScreen extends StatelessWidget {
                         color: AppColors.greenColor,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -176,14 +165,14 @@ class SignInScreen extends StatelessWidget {
                   child: RichText(
                     text: TextSpan(
                       text: 'Don’t have an account?',
-                      style: TextStyle(color: AppColors.secondTextColor, fontSize: 16,fontWeight: FontWeight.w400 ),
+                      style: TextStyle(color: AppColors.secondTextColor, fontSize: 16.sp, fontWeight: FontWeight.w400),
                       children: [
                         TextSpan(
                           text: " Sign Up",
-                          style: TextStyle(color: AppColors.blueColor,fontWeight: FontWeight.w600),
+                          style: TextStyle(color: AppColors.blueColor, fontWeight: FontWeight.w600, fontSize: 14.sp),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                             AppRouter.route.goNamed(RoutePath.signUpScreen);
+                              AppRouter.route.goNamed(RoutePath.signUpScreen);
                             },
                         ),
                       ],
@@ -202,7 +191,6 @@ class SignInScreen extends StatelessWidget {
                     },
                   );
                 }),
-
               ],
             ),
           ),

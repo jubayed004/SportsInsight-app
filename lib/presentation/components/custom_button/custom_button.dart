@@ -57,7 +57,7 @@ class CustomButton extends StatelessWidget {
           border: isBorder
               ? Border.all(color: borderColor ?? Colors.black, width: borderWidth ?? 2)  // Ensure fallback if borderColor is null
               : null,
-          borderRadius: BorderRadius.circular(borderRadius ?? 6),
+          borderRadius: BorderRadius.circular(borderRadius ?? 6.r),
           color: fillColor,
         ),
         child: Row(
