@@ -7,6 +7,7 @@ import 'package:betwise_app/presentation/components/custom_button/custom_button.
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -16,8 +17,7 @@ class SubscriptionStatusScreen extends StatefulWidget {
   SubscriptionStatusScreen({super.key});
 
   @override
-  State<SubscriptionStatusScreen> createState() =>
-      _SubscriptionStatusScreenState();
+  State<SubscriptionStatusScreen> createState() => _SubscriptionStatusScreenState();
 }
 
 class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
@@ -31,15 +31,16 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
       appBar: AppBar(
           centerTitle: true,
           backgroundColor: Colors.white,
-          title: CustomText(text: "Subscription status",
+          title: CustomText(
+            text: "Subscription status",
             fontWeight: FontWeight.w500,
-            fontSize: 16,),
+            fontSize: 16,
+          ),
           leading: CustomBackButton(
             onTap: () {
               AppRouter.route.pop();
             },
-          )
-      ),
+          )),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         child: Column(
@@ -51,8 +52,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
               decoration: BoxDecoration(
                   color: Color(0xfffffbeb),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                      color: Colors.white.withAlpha(50), width: 1),
+                  border: Border.all(color: Colors.white.withAlpha(50), width: 1),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.2),
@@ -60,8 +60,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
                       spreadRadius: 0,
                       offset: Offset(4, 4),
                     ),
-                  ]
-              ),
+                  ]),
               child: Stack(
                 children: [
                   Row(
@@ -70,9 +69,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: Colors.white,
-
                           borderRadius: BorderRadius.circular(4),
-
                         ),
                         child: Assets.icons.subtwoicon.svg(),
                       ),
@@ -81,116 +78,108 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CustomText(text: "Your subscription is active until:",
+                          CustomText(
+                            text: "Your subscription is active until:",
                             fontSize: 12,
-                            fontWeight: FontWeight.w500,),
-                          CustomText(text: DateFormat('MMMM dd, yyyy').format(
-                            profileController.profile.value.data
-                                ?.subscriptionEndDate ??
-                                DateTime.now(),
+                            fontWeight: FontWeight.w500,
                           ),
+                          CustomText(
+                            text: DateFormat('MMMM dd, yyyy').format(
+                              profileController.profile.value.data?.subscriptionEndDate ?? DateTime.now(),
+                            ),
                             fontWeight: FontWeight.w600,
-                            fontSize: 20,),
-
+                            fontSize: 20,
+                          ),
                         ],
                       ),
-
                     ],
                   ),
-                  Positioned(
-                      right: 0,
-                      bottom: 0,
-                      child: Assets.icons.subicon.svg()
-                  )
+                  Positioned(right: 0, bottom: 0, child: Assets.icons.subicon.svg())
                 ],
               ),
             ),
             Gap(20),
-            CustomText(text: "subscription Type",
+            CustomText(
+              text: "subscription Type",
               fontSize: 14,
               fontWeight: FontWeight.w400,
-              bottom: 8,),
+              bottom: 8,
+            ),
             SizedBox(
               width: double.infinity,
               child: Card(
                 elevation: 2,
                 color: Colors.white,
-                shape: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(2),
-                    borderSide: BorderSide.none,
-                    gapPadding: 100
-                ),
+                shape: OutlineInputBorder(borderRadius: BorderRadius.circular(2), borderSide: BorderSide.none, gapPadding: 100),
                 child: Padding(
                   padding: const EdgeInsets.all(18.0),
                   child: CustomText(
-                    text: profileController.profile.value.data?.subscriptionPlan
-                        ?.subscriptionType ?? "",
+                    text: profileController.profile.value.data?.subscriptionPlan?.subscriptionType ?? "",
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
                     textAlign: TextAlign.start,
-                    color: AppColors.secondTextColor,),
+                    color: AppColors.secondTextColor,
+                  ),
                 ),
               ),
             ),
-            CustomText(text: "Last Purchase Date",
+            CustomText(
+              text: "Last Purchase Date",
               fontSize: 14,
               fontWeight: FontWeight.w400,
               bottom: 8,
-              top: 8,),
+              top: 8,
+            ),
             Obx(() {
               return SizedBox(
                 width: double.infinity,
                 child: Card(
                   elevation: 2,
                   color: Colors.white,
-                  shape: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(2),
-                      borderSide: BorderSide.none,
-                      gapPadding: 100
-                  ),
+                  shape: OutlineInputBorder(borderRadius: BorderRadius.circular(2), borderSide: BorderSide.none, gapPadding: 100),
                   child: Padding(
                     padding: const EdgeInsets.all(18.0),
                     child: CustomText(
                       text: DateFormat('MMMM dd, yyyy').format(
-                        profileController.profile.value.data
-                            ?.subscriptionStartDate ?? DateTime.now(),
+                        profileController.profile.value.data?.subscriptionStartDate ?? DateTime.now(),
                       ),
                       fontWeight: FontWeight.w400,
                       fontSize: 14,
                       textAlign: TextAlign.start,
-                      color: AppColors.secondTextColor,),
+                      color: AppColors.secondTextColor,
+                    ),
                   ),
                 ),
               );
             }),
-            CustomText(text: "Subscription Expiry Date",
+            CustomText(
+              text: "Subscription Expiry Date",
               fontSize: 14,
               fontWeight: FontWeight.w400,
               bottom: 8,
-              top: 8,),
+              top: 8,
+            ),
             Obx(() {
-              print(profileController.profile.value.data?.subscriptionEndDate);
+              if (kDebugMode) {
+                print(profileController.profile.value.data?.subscriptionEndDate);
+              }
               return SizedBox(
                 width: double.infinity,
                 child: Card(
                   elevation: 2,
                   color: Colors.white,
-                  shape: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(2),
-                      borderSide: BorderSide.none,
-                      gapPadding: 100
-                  ),
+                  shape: OutlineInputBorder(borderRadius: BorderRadius.circular(2), borderSide: BorderSide.none, gapPadding: 100),
                   child: Padding(
                     padding: const EdgeInsets.all(18.0),
-                    child: CustomText(text: DateFormat('MMMM dd, yyyy').format(
-                      profileController.profile.value.data
-                          ?.subscriptionEndDate ??
-                          DateTime.now(),
-                    ),
+                    child: CustomText(
+                      text: DateFormat('MMMM dd, yyyy').format(
+                        profileController.profile.value.data?.subscriptionEndDate ?? DateTime.now(),
+                      ),
                       fontWeight: FontWeight.w400,
                       fontSize: 14,
                       textAlign: TextAlign.start,
-                      color: AppColors.secondTextColor,),
+                      color: AppColors.secondTextColor,
+                    ),
                   ),
                 ),
               );
@@ -208,48 +197,28 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
                       width: double.infinity,
                       height: 36,
                       fillColor: Colors.white,
-                      // White background
                       borderWidth: 1,
-                      // Border width
                       borderColor: AppColors.greenColor,
-                      // Border color (black)
                       onTap: () {
                         AppRouter.route.pop();
                       },
                       textColor: AppColors.greenColor,
                       title: "Cancel",
                       isBorder: true,
-                      fontSize: 14, // Ensure the border is visible
+                      fontSize: 14,
                     ),
                     CustomButton(
                       width: double.infinity,
                       height: 36,
                       onTap: () async {
+                        final play = profileController.profile.value.data?.subscriptionPlan?.id;
+                        if (kDebugMode) {
+                          print(play);
+                        }
+                        if (play != null) {
+                          controller.paymentUrl(subscriptionId: play);
+                        }
                         AppRouter.route.pop();
-                        showCustomAnimatedDialog(
-                          context: context,
-                          title: "Success",
-                          subtitle: "Your password has been changed successfully.",
-                          animationSrc: "assets/animation/success.json",  // Path to your Lottie animation
-                          isDismissible: true,
-                          actionButton: [
-                            CustomButton(
-                              height: 36,
-                              width: 100,
-                              onTap: () {
-                                final play =  profileController.profile.value.data?.subscriptionPlan?.id;
-                                print(play);
-                                if(play != null){
-                                  controller.paymentUrl(subscriptionId: play);
-                                }
-                                AppRouter.route.pop();
-                              },
-                              title: "Confirm",
-                              fontSize: 14,
-                            ),
-                          ],
-                        );
-
                       },
                       title: " Confirm",
                       fontSize: 14,

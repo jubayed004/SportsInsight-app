@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class ProfileBoxCard extends StatelessWidget {
-   ProfileBoxCard({
+   const ProfileBoxCard({
     super.key,
     required this.text,
     required this.icons,

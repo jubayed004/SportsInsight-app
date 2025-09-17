@@ -132,18 +132,18 @@ class ProfileController extends GetxController {
     }
   }
 
-  Future<void> getAdmin() async{
+/*  Future<void> getAdmin() async{
     final role = await dbHelper.getUserRole();
     print(role);
     if(role == "superAdmin"){
       isAdmin.value = true;
     }
-  }
+  }*/
 
 @override
   void onReady() {
     Future.wait([
-      getAdmin(),
+
       getProfile(),
     ]);
     super.onReady();

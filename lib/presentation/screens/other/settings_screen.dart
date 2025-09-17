@@ -50,11 +50,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             FutureBuilder(
                 future: GetControllers.instance.getGlobalController().check(),
                 builder: (BuildContext context, AsyncSnapshot<bool> isActive){
-                  return (isActive.data ?? false)?ProfileBoxCard(
+                  return /*(isActive.data ?? false)?*/ProfileBoxCard(
                     icons: Assets.icons.mysubscip.svg(),
                     text: "My Subscription",
                     onTap: () => AppRouter.route.pushNamed(RoutePath.subscriptionStatusScreen),
-                  ): SizedBox();
+                  );/*: SizedBox();*/
                 },
             ),
             ProfileBoxCard(
