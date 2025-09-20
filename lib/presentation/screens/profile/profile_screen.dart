@@ -78,7 +78,9 @@ class ProfileScreen extends StatelessWidget {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(5),
                               child: Obx(() {
+
                                 final imageUrl = profileController.profile.value.data?.profileImage;
+                                print( "======================profile image=================${ApiUrl.networkImage}$imageUrl");
                                 if (imageUrl == null || imageUrl.isEmpty) {
                                   return SvgPicture.asset(
                                     'assets/icons/Profileicon.svg',

@@ -77,7 +77,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             height: 50.h,
                             width: 50.w,
                             decoration: const BoxDecoration(shape: BoxShape.circle),
-                            child: Obx(() => controller.loading.value == Status.completed
+                            child: Obx(() =>
+                            controller.loading.value == Status.completed
                                 ? ClipRRect(
                                     borderRadius: BorderRadius.circular(25.r),
                                     child: CustomNetworkImage(
@@ -102,20 +103,23 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Obx(() => controller.loading.value == Status.completed
-                                  ? Text(
-                                      "Hello ${controller.profile.value.data?.name ?? ""} ",
-                                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                                    )
-                                  : Shimmer.fromColors(
-                                      baseColor: AppColors.whiteColor.withAlpha(50),
-                                      highlightColor: AppColors.whiteColor.withAlpha(100),
-                                      child: Container(
-                                        height: 10.h,
-                                        width: 120.w,
-                                        color: AppColors.primaryColor,
-                                      ),
-                                    )),
+                              Obx(() {
+                                print( "Hello======================= ${controller.profile.value.data?.name ?? ""} ");
+                                return controller.loading.value == Status.completed
+                                    ? Text(
+                                  "Hello ${controller.profile.value.data?.name ?? ""} ",
+                                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                                )
+                                    : Shimmer.fromColors(
+                                  baseColor: AppColors.whiteColor.withAlpha(50),
+                                  highlightColor: AppColors.whiteColor.withAlpha(100),
+                                  child: Container(
+                                    height: 10.h,
+                                    width: 120.w,
+                                    color: AppColors.primaryColor,
+                                  ),
+                                );
+                              } ),
                                Text(
                                 "Welcome to BetWisePicks",
                                 style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400),
@@ -135,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         border: Border.all(color: Colors.black.withOpacity(0.3), width: 1),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.15),
+                            color: Colors.black.withValues(alpha: 0.15),
                             blurRadius: 8.r,
                             spreadRadius: 1,
                             offset: const Offset(2, 2),
@@ -178,6 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 builderDelegate: PagedChildBuilderDelegate<HomePost>(
                   itemBuilder: (context, item, index) {
                     final time = GetTimeAgo.parse(item.updatedAt ?? DateTime.now());
+                    print("=============================Post image===================${ApiUrl.networkImage}${item.postImage ?? ""}");
                     return Container(
                       margin: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(

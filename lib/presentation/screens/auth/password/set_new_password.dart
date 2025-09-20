@@ -36,8 +36,7 @@ class SetNewPassword extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     fontSize: 24),
                 CustomText(
-                  text: "Create a secure password to protect your account and get started seamlessly!"
-                      .tr, color: AppColors.secondTextColor, maxLines: 2,),
+                  text: "Create a secure password to protect your account and get started seamlessly!", color: AppColors.secondTextColor, maxLines: 2,),
                 const Gap(24),
 
                 ///=============================== Password text ==================================

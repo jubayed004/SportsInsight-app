@@ -26,7 +26,7 @@ import 'route_path.dart';
 
 class AppRouter {
   static final GoRouter initRoute = GoRouter(
-    initialLocation: RoutePath.splashScreen.addBasePath,
+    initialLocation: RoutePath.subscriptionScreen.addBasePath,
     debugLogDiagnostics: true,
     navigatorKey: GlobalKey<NavigatorState>(),
     routes: [

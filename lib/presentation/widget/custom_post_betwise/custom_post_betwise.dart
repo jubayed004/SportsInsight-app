@@ -3,6 +3,7 @@ import 'package:betwise_app/presentation/components/custom_netwrok_image/custom_
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
 class CustomPostWidget extends StatelessWidget {
@@ -13,7 +14,7 @@ class CustomPostWidget extends StatelessWidget {
   final String? image;
 
 
-  CustomPostWidget({
+  const CustomPostWidget({
     required this.timeAgo,
     required this.matchTitle,
     required this.predictions,
@@ -28,7 +29,7 @@ class CustomPostWidget extends StatelessWidget {
       children: [
         _CustomHeader(timeAgo: timeAgo),
         Gap(16),
-        CustomNetworkImage(imageUrl: image?? "", height: 200, width: 338),
+        CustomNetworkImage(imageUrl: image?? "", height: 200.h, width: 338.w),
         Gap(16),
         _PredictionSection(predictions: predictions, analystLabel: analystLabel, matchTitle: matchTitle),
       ],
@@ -39,14 +40,14 @@ class CustomPostWidget extends StatelessWidget {
 class _CustomHeader extends StatelessWidget {
   final String timeAgo;
 
-  _CustomHeader({required this.timeAgo});
+  const _CustomHeader({required this.timeAgo});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Assets.images.bitwisepicksimage.image(height: 36),
+        Assets.images.bitwisepicksimage.image(height: 36.h),
         CustomText(
           text: timeAgo,
           color: AppColors.secondTextColor,
