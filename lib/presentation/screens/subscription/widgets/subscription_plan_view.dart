@@ -152,7 +152,7 @@ class _SubscriptionPlanViewState extends State<SubscriptionPlanView> {
                           height: 36.h,
                           onTap: () async {
                             AppRouter.route.pop();
-                            subscriptionController.paymentUrl(subscriptionId: widget.id);
+               /*             subscriptionController.paymentUrl(subscriptionId: widget.id);*/
                           },
                           title: " Confirm",
                           fontSize: 14.sp,

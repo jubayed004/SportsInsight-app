@@ -11,6 +11,19 @@ class SubscriptionModel {
     this.data,
   });
 
+  SubscriptionModel copyWith({
+    int? statusCode,
+    bool? success,
+    String? message,
+    Data? data,
+  }) =>
+      SubscriptionModel(
+        statusCode: statusCode ?? this.statusCode,
+        success: success ?? this.success,
+        message: message ?? this.message,
+        data: data ?? this.data,
+      );
+
   factory SubscriptionModel.fromJson(Map<String, dynamic> json) => SubscriptionModel(
     statusCode: json["statusCode"],
     success: json["success"],
@@ -28,16 +41,25 @@ class SubscriptionModel {
 
 class Data {
   final Meta? meta;
-  final List<SubscriptionPlan>? subscriptionPlans;
+  final List<SubscriptionPlanItem>? subscriptionPlans;
 
   Data({
     this.meta,
     this.subscriptionPlans,
   });
 
+  Data copyWith({
+    Meta? meta,
+    List<SubscriptionPlanItem>? subscriptionPlans,
+  }) =>
+      Data(
+        meta: meta ?? this.meta,
+        subscriptionPlans: subscriptionPlans ?? this.subscriptionPlans,
+      );
+
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     meta: json["meta"] == null ? null : Meta.fromJson(json["meta"]),
-    subscriptionPlans: json["subscriptionPlans"] == null ? [] : List<SubscriptionPlan>.from(json["subscriptionPlans"]!.map((x) => SubscriptionPlan.fromJson(x))),
+    subscriptionPlans: json["subscriptionPlans"] == null ? [] : List<SubscriptionPlanItem>.from(json["subscriptionPlans"]!.map((x) => SubscriptionPlanItem.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -59,6 +81,19 @@ class Meta {
     this.totalPage,
   });
 
+  Meta copyWith({
+    int? page,
+    int? limit,
+    int? total,
+    int? totalPage,
+  }) =>
+      Meta(
+        page: page ?? this.page,
+        limit: limit ?? this.limit,
+        total: total ?? this.total,
+        totalPage: totalPage ?? this.totalPage,
+      );
+
   factory Meta.fromJson(Map<String, dynamic> json) => Meta(
     page: json["page"],
     limit: json["limit"],
@@ -74,16 +109,16 @@ class Meta {
   };
 }
 
-class SubscriptionPlan {
+class SubscriptionPlanItem {
   final String? id;
   final String? subscriptionType;
   final List<String>? features;
-  final double? price;
+  final num? price;
   final String? duration;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
-  SubscriptionPlan({
+  SubscriptionPlanItem({
     this.id,
     this.subscriptionType,
     this.features,
@@ -93,11 +128,30 @@ class SubscriptionPlan {
     this.updatedAt,
   });
 
-  factory SubscriptionPlan.fromJson(Map<String, dynamic> json) => SubscriptionPlan(
+  SubscriptionPlanItem copyWith({
+    String? id,
+    String? subscriptionType,
+    List<String>? features,
+    num? price,
+    String? duration,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) =>
+      SubscriptionPlanItem(
+        id: id ?? this.id,
+        subscriptionType: subscriptionType ?? this.subscriptionType,
+        features: features ?? this.features,
+        price: price ?? this.price,
+        duration: duration ?? this.duration,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+
+  factory SubscriptionPlanItem.fromJson(Map<String, dynamic> json) => SubscriptionPlanItem(
     id: json["_id"],
     subscriptionType: json["subscriptionType"],
     features: json["features"] == null ? [] : List<String>.from(json["features"]!.map((x) => x)),
-    price: json["price"]?.toDouble(),
+    price: json["price"],
     duration: json["duration"],
     createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
     updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),

@@ -18,6 +18,7 @@ class AuthController extends GetxController {
   final DBHelper dbHelper = serviceLocator();
 
   final globalController = GetControllers.instance.getGlobalController();
+  final subcripotion = GetControllers.instance.getSubscriptionController();
 
   /// ============================= Login Account =====================================
   RxBool loginLoading = false.obs;
@@ -267,7 +268,7 @@ class AuthController extends GetxController {
         ).then((value) async {
           activeMethod(false);
 
-          if(await globalController.getSubscription()){
+          if(subcripotion.hasActiveSubscription){
             AppRouter.route.goNamed(RoutePath.subscriptionScreen);
           }else{
             AppRouter.route.goNamed(RoutePath.navigationPage);

@@ -59,9 +59,9 @@ class ApiUrl {
 
 
  ///=============================Subscription ==================
-  static getSubscription() => '$base/subscription-plan/get-all-subscriptionPlans';
+  static getSubscription({required String monthly}) => '$base/subscription-plan/get-all-subscriptionPlans?duration=$monthly';
   static paymentUrlGet() => '$base/payment/post-checkout';
-  static checkActive() => '$base/subscription-plan/get-subscriptionSectionVisibility';
+  static subcriptionStatus() => '$base/payment/update-subscription-status-for-app-user';
 
 
 }

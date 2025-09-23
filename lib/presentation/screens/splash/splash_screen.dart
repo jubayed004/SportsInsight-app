@@ -26,6 +26,7 @@ class _SplashScreenState extends State<SplashScreen> {
   final DBHelper dbHelper = serviceLocator();
   final globalController = GetControllers.instance.getGlobalController();
   final profileController = GetControllers.instance.getProfileController();
+  final subscriptionController = GetControllers.instance.getSubscriptionController();
 
   @override
   void initState() {
@@ -37,22 +38,61 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> checkLoginStatus() async {
     final token = await dbHelper.getToken();
 
-    Future.delayed(Duration(seconds: 2), () async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    try {
       if (token.isNotEmpty && !(JwtDecoder.isExpired(token))) {
-        if (await globalController.getSubscription()) {
-           await profileController.getProfile();
-          if(profileController.profile.value.data?.isSubscribed ?? false){
-            AppRouter.route.goNamed(RoutePath.navigationPage);
-          }else{
-            AppRouter.route.goNamed(RoutePath.subscriptionScreen);
-          }
-        } else {
-          AppRouter.route.goNamed(RoutePath.navigationPage);
-        }
+        // User is logged in, check subscription status
+        await _checkSubscriptionAndNavigate();
       } else {
+        // User is not logged in
         AppRouter.route.goNamed(RoutePath.onboardingScreen);
       }
-    });
+    } catch (e) {
+      debugPrint("Error in splash screen: $e");
+      // Fallback to onboarding on error
+      AppRouter.route.goNamed(RoutePath.onboardingScreen);
+    }
+  }
+
+  Future<void> _checkSubscriptionAndNavigate() async {
+    try {
+      // Initialize RevenueCat and get customer info
+      await Future.wait([
+        subscriptionController.fetchSubscription(),
+        subscriptionController.fetchCustomerInfo(),
+      ]);
+
+      // Check RevenueCat subscription status first
+      if (subscriptionController.hasActiveSubscription) {
+        // User has active RevenueCat subscription
+        debugPrint("User has active RevenueCat subscription");
+        AppRouter.route.goNamed(RoutePath.navigationPage);
+        return;
+      }
+
+      // If no RevenueCat subscription, check API subscription as fallback
+      if (subscriptionController.hasActiveSubscription) {
+        await profileController.getProfile();
+        if (profileController.profile.value.data?.isSubscribed ?? false) {
+          // User has API subscription but not RevenueCat
+          debugPrint("User has API subscription");
+          AppRouter.route.goNamed(RoutePath.navigationPage);
+        } else {
+          // User has no subscription
+          debugPrint("User has no subscription");
+          AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+        }
+      } else {
+        // API call failed, but user is logged in - go to main app
+        debugPrint("API call failed, navigating to main app");
+        AppRouter.route.goNamed(RoutePath.navigationPage);
+      }
+    } catch (e) {
+      debugPrint("Error checking subscription: $e");
+      // On error, default to navigation page for logged in users
+      AppRouter.route.goNamed(RoutePath.navigationPage);
+    }
   }
 
   @override
@@ -62,7 +102,7 @@ class _SplashScreenState extends State<SplashScreen> {
       backgroundColor: AppColors.primaryColor,
       body: Center(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -70,45 +110,8 @@ class _SplashScreenState extends State<SplashScreen> {
               Align(
                   alignment: Alignment.center,
                   child: Assets.images.splashimage.image(width: 230.w)
-
-                  /*Animate(
-                      effects: [
-                        MoveEffect(
-                            begin: Offset(-width, 0),
-                            end: Offset(0, 0),
-                            duration: 800.ms,
-                            curve: Curves.easeOut,
-                        ),
-                        FadeEffect(duration: 500.ms),
-                      ],
-                      //child: Assets.images.splashLogo.image(height: 50, width: 50),
-                  ),*/
-                  ),
-              Gap(12),
-              /*  Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Animate(
-                effects: [FadeEffect(duration: 600.ms, delay: 1000.ms)],
-                child: CustomText(text: "CIGARS", fontWeight: FontWeight.w800, fontSize: 16, color: AppColors.primaryColor,),
               ),
-              Gap(5),
-              Animate(
-                effects: [FadeEffect(duration: 600.ms, delay: 1600.ms)],
-                child: CustomText(text: "LOUNGES", fontWeight: FontWeight.w800, fontSize: 16, color: AppColors.primaryColor,),
-              ),
-              Gap(5),
-              Animate(
-                effects: [FadeEffect(duration: 600.ms, delay: 2200.ms)],
-                child: CustomText(text: "DIRECTORY", fontWeight: FontWeight.w800, fontSize: 16, color: AppColors.primaryColor,),
-              ),
-            ],
-          ),*/
-              /*  Gap(5),
-          Animate(
-            effects: [FadeEffect(duration: 600.ms, delay: 2800.ms)],
-            child: CustomText(text: "by_and_for_the_community", color: AppColors.whiteColor),
-          ),*/
+              const Gap(12),
             ],
           ),
         ),

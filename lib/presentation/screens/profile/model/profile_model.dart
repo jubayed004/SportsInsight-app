@@ -11,6 +11,19 @@ class ProfileModel {
     this.data,
   });
 
+  ProfileModel copyWith({
+    int? statusCode,
+    bool? success,
+    String? message,
+    Data? data,
+  }) =>
+      ProfileModel(
+        statusCode: statusCode ?? this.statusCode,
+        success: success ?? this.success,
+        message: message ?? this.message,
+        data: data ?? this.data,
+      );
+
   factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
     statusCode: json["statusCode"],
     success: json["success"],
@@ -35,12 +48,13 @@ class Data {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final int? v;
-  final String? address;
-  final String? phoneNumber;
-  final String? profileImage;
   final DateTime? subscriptionEndDate;
   final SubscriptionPlan? subscriptionPlan;
   final DateTime? subscriptionStartDate;
+  final String? address;
+  final String? phoneNumber;
+  final String? profileImage;
+  final String? packageType;
 
   Data({
     this.id,
@@ -51,13 +65,49 @@ class Data {
     this.createdAt,
     this.updatedAt,
     this.v,
-    this.address,
-    this.phoneNumber,
-    this.profileImage,
     this.subscriptionEndDate,
     this.subscriptionPlan,
     this.subscriptionStartDate,
+    this.address,
+    this.phoneNumber,
+    this.profileImage,
+    this.packageType,
   });
+
+  Data copyWith({
+    String? id,
+    AuthId? authId,
+    String? name,
+    String? email,
+    bool? isSubscribed,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? v,
+    DateTime? subscriptionEndDate,
+    SubscriptionPlan? subscriptionPlan,
+    DateTime? subscriptionStartDate,
+    String? address,
+    String? phoneNumber,
+    String? profileImage,
+    String? packageType,
+  }) =>
+      Data(
+        id: id ?? this.id,
+        authId: authId ?? this.authId,
+        name: name ?? this.name,
+        email: email ?? this.email,
+        isSubscribed: isSubscribed ?? this.isSubscribed,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        v: v ?? this.v,
+        subscriptionEndDate: subscriptionEndDate ?? this.subscriptionEndDate,
+        subscriptionPlan: subscriptionPlan ?? this.subscriptionPlan,
+        subscriptionStartDate: subscriptionStartDate ?? this.subscriptionStartDate,
+        address: address ?? this.address,
+        phoneNumber: phoneNumber ?? this.phoneNumber,
+        profileImage: profileImage ?? this.profileImage,
+        packageType: packageType ?? this.packageType,
+      );
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     id: json["_id"],
@@ -68,12 +118,13 @@ class Data {
     createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
     updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
     v: json["__v"],
-    address: json["address"],
-    phoneNumber: json["phoneNumber"],
-    profileImage: json["profile_image"],
     subscriptionEndDate: json["subscriptionEndDate"] == null ? null : DateTime.parse(json["subscriptionEndDate"]),
     subscriptionPlan: json["subscriptionPlan"] == null ? null : SubscriptionPlan.fromJson(json["subscriptionPlan"]),
     subscriptionStartDate: json["subscriptionStartDate"] == null ? null : DateTime.parse(json["subscriptionStartDate"]),
+    address: json["address"],
+    phoneNumber: json["phoneNumber"],
+    profileImage: json["profile_image"],
+    packageType: json["packageType"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -85,12 +136,13 @@ class Data {
     "createdAt": createdAt?.toIso8601String(),
     "updatedAt": updatedAt?.toIso8601String(),
     "__v": v,
-    "address": address,
-    "phoneNumber": phoneNumber,
-    "profile_image": profileImage,
     "subscriptionEndDate": subscriptionEndDate?.toIso8601String(),
     "subscriptionPlan": subscriptionPlan?.toJson(),
     "subscriptionStartDate": subscriptionStartDate?.toIso8601String(),
+    "address": address,
+    "phoneNumber": phoneNumber,
+    "profile_image": profileImage,
+    "packageType": packageType,
   };
 }
 
@@ -116,6 +168,29 @@ class AuthId {
     this.updatedAt,
     this.v,
   });
+
+  AuthId copyWith({
+    String? id,
+    String? name,
+    String? email,
+    String? role,
+    bool? isBlocked,
+    bool? isActive,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? v,
+  }) =>
+      AuthId(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        email: email ?? this.email,
+        role: role ?? this.role,
+        isBlocked: isBlocked ?? this.isBlocked,
+        isActive: isActive ?? this.isActive,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        v: v ?? this.v,
+      );
 
   factory AuthId.fromJson(Map<String, dynamic> json) => AuthId(
     id: json["_id"],
@@ -162,6 +237,27 @@ class SubscriptionPlan {
     this.updatedAt,
     this.v,
   });
+
+  SubscriptionPlan copyWith({
+    String? id,
+    String? subscriptionType,
+    List<String>? features,
+    double? price,
+    String? duration,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? v,
+  }) =>
+      SubscriptionPlan(
+        id: id ?? this.id,
+        subscriptionType: subscriptionType ?? this.subscriptionType,
+        features: features ?? this.features,
+        price: price ?? this.price,
+        duration: duration ?? this.duration,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        v: v ?? this.v,
+      );
 
   factory SubscriptionPlan.fromJson(Map<String, dynamic> json) => SubscriptionPlan(
     id: json["_id"],

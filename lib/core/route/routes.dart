@@ -26,7 +26,7 @@ import 'route_path.dart';
 
 class AppRouter {
   static final GoRouter initRoute = GoRouter(
-    initialLocation: RoutePath.subscriptionScreen.addBasePath,
+    initialLocation: RoutePath.splashScreen.addBasePath,
     debugLogDiagnostics: true,
     navigatorKey: GlobalKey<NavigatorState>(),
     routes: [
@@ -70,7 +70,7 @@ class AppRouter {
               state: state,
             ),
       ),
-      GoRoute(
+ /*     GoRoute(
         name: RoutePath.paymentWebViewScreen,
         path: RoutePath.paymentWebViewScreen.addBasePath,
         pageBuilder:
@@ -78,7 +78,7 @@ class AppRouter {
               child: PaymentWebViewScreen(paymentUrl: state.extra as String),
               state: state,
             ),
-      ),
+      ),*/
       GoRoute(
         name: RoutePath.verifyOtpScreen,
         path: RoutePath.verifyOtpScreen.addBasePath,

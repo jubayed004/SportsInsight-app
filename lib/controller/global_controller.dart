@@ -8,7 +8,7 @@ class GlobalController extends GetxController{
   final ApiClient apiClient = serviceLocator();
   final Rx<bool> isActive = false.obs;
 
-  Future<bool> getSubscription() async {
+/*  Future<bool> getSubscription() async {
     try {
       var response = await apiClient.get(url: ApiUrl.checkActive());
       if (response.statusCode == 200) {
@@ -39,13 +39,13 @@ class GlobalController extends GetxController{
     } catch (err) {
       return false;
     }
-  }
+  }*/
 
-  @override
+/*  @override
   void onReady() {
     getSubscription();
     super.onReady();
-  }
+  }*/
 }
 
 

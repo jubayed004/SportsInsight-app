@@ -145,7 +145,7 @@ class _SubscriptionPlanViewTwoState extends State<SubscriptionPlanViewTwo> {
                              height: 36,
                              width: 100,
                              onTap: () {
-                               subscriptionController.paymentUrl(subscriptionId: widget.id);
+                              /* subscriptionController.paymentUrl(subscriptionId: widget.id);*/
                                AppRouter.route.pop();
                            //    AppRouter.route.goNamed(RoutePath.navigationPage,); // Navigate
                              },

@@ -140,12 +140,5 @@ class ProfileController extends GetxController {
     }
   }*/
 
-@override
-  void onReady() {
-    Future.wait([
 
-      getProfile(),
-    ]);
-    super.onReady();
-  }
 }
