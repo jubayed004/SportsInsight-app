@@ -84,29 +84,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Icon(
                       Icons.error_outline,
-                      size: 64,
+                      size: 64.sp,
                       color: Colors.red[400],
                     ),
                     Gap(16),
                     CustomText(
                       text: "Something went wrong!",
-                      fontSize: 16,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
                       color: Colors.red[600],
                     ),
                     Gap(8),
                     CustomText(
                       text: "Please try again",
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       color: Colors.grey[600],
                     ),
                     Gap(24),
                     CustomButton(
-                      width: 120,
-                      height: 40,
+                      width: 120.w,
+                      height: 40.h,
                       onTap: () => profileController.getProfile(),
                       title: "Retry",
-                      fontSize: 14,
+                      fontSize: 14.sp,
                     ),
                   ],
                 ),
@@ -119,30 +119,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Icon(
                       Icons.wifi_off,
-                      size: 64,
+                      size: 64.sp,
                       color: Colors.orange[400],
                     ),
                     Gap(16),
                     CustomText(
                       text: "No Internet Connection",
-                      fontSize: 16,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
                       color: Colors.orange[600],
                     ),
                     Gap(8),
                     CustomText(
                       text: "Please check your connection and try again",
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       color: Colors.grey[600],
                       textAlign: TextAlign.center,
                     ),
                     Gap(24),
                     CustomButton(
-                      width: 120,
-                      height: 40,
+                      width: 120.w,
+                      height: 40.h,
                       onTap: () => profileController.getProfile(),
                       title: "Retry",
-                      fontSize: 14,
+                      fontSize: 14.sp,
                     ),
                   ],
                 ),
@@ -155,37 +155,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Icon(
                       Icons.person_off_outlined,
-                      size: 64,
+                      size: 64.sp,
                       color: Colors.grey[400],
                     ),
                     Gap(16),
                     CustomText(
                       text: "Profile Not Found",
-                      fontSize: 16,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
                       color: Colors.grey[700],
                     ),
                     Gap(8),
                     CustomText(
                       text: "Unable to load profile data",
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       color: Colors.grey[600],
                     ),
                     Gap(24),
                     CustomButton(
-                      width: 120,
-                      height: 40,
+                      width: 120.w,
+                      height: 40.h,
                       onTap: () => profileController.getProfile(),
                       title: "Retry",
-                      fontSize: 14,
+                      fontSize: 14.sp,
                     ),
                   ],
                 ),
               );
 
             case Status.completed:
-            default:
-            // Show the main UI when data is loaded successfully
+
               break;
           }
 

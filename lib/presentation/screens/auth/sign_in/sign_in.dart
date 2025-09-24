@@ -172,7 +172,7 @@ class SignInScreen extends StatelessWidget {
                           style: TextStyle(color: AppColors.blueColor, fontWeight: FontWeight.w600, fontSize: 14.sp),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              AppRouter.route.goNamed(RoutePath.signUpScreen);
+                              AppRouter.route.pushNamed(RoutePath.signUpScreen);
                             },
                         ),
                       ],

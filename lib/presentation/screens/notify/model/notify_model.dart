@@ -1,4 +1,3 @@
-
 class NotificationModel {
   final int? statusCode;
   final bool? success;
@@ -11,6 +10,19 @@ class NotificationModel {
     this.message,
     this.data,
   });
+
+  NotificationModel copyWith({
+    int? statusCode,
+    bool? success,
+    String? message,
+    Data? data,
+  }) =>
+      NotificationModel(
+        statusCode: statusCode ?? this.statusCode,
+        success: success ?? this.success,
+        message: message ?? this.message,
+        data: data ?? this.data,
+      );
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) => NotificationModel(
     statusCode: json["statusCode"],
@@ -29,21 +41,30 @@ class NotificationModel {
 
 class Data {
   final Meta? meta;
-  final List<Result>? result;
+  final List<NotificationItem>? notification;
 
   Data({
     this.meta,
-    this.result,
+    this.notification,
   });
+
+  Data copyWith({
+    Meta? meta,
+    List<NotificationItem>? notification,
+  }) =>
+      Data(
+        meta: meta ?? this.meta,
+        notification: notification ?? this.notification,
+      );
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     meta: json["meta"] == null ? null : Meta.fromJson(json["meta"]),
-    result: json["notification"] == null ? [] : List<Result>.from(json["notification"]!.map((x) => Result.fromJson(x))),
+    notification: json["notification"] == null ? [] : List<NotificationItem>.from(json["notification"]!.map((x) => NotificationItem.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
     "meta": meta?.toJson(),
-    "notification": result == null ? [] : List<dynamic>.from(result!.map((x) => x.toJson())),
+    "notification": notification == null ? [] : List<dynamic>.from(notification!.map((x) => x.toJson())),
   };
 }
 
@@ -60,6 +81,19 @@ class Meta {
     this.totalPage,
   });
 
+  Meta copyWith({
+    int? page,
+    int? limit,
+    int? total,
+    int? totalPage,
+  }) =>
+      Meta(
+        page: page ?? this.page,
+        limit: limit ?? this.limit,
+        total: total ?? this.total,
+        totalPage: totalPage ?? this.totalPage,
+      );
+
   factory Meta.fromJson(Map<String, dynamic> json) => Meta(
     page: json["page"],
     limit: json["limit"],
@@ -75,7 +109,7 @@ class Meta {
   };
 }
 
-class Result {
+class NotificationItem {
   final String? id;
   final String? toId;
   final String? title;
@@ -84,7 +118,7 @@ class Result {
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
-  Result({
+  NotificationItem({
     this.id,
     this.toId,
     this.title,
@@ -94,7 +128,26 @@ class Result {
     this.updatedAt,
   });
 
-  factory Result.fromJson(Map<String, dynamic> json) => Result(
+  NotificationItem copyWith({
+    String? id,
+    String? toId,
+    String? title,
+    String? message,
+    bool? isRead,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) =>
+      NotificationItem(
+        id: id ?? this.id,
+        toId: toId ?? this.toId,
+        title: title ?? this.title,
+        message: message ?? this.message,
+        isRead: isRead ?? this.isRead,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+
+  factory NotificationItem.fromJson(Map<String, dynamic> json) => NotificationItem(
     id: json["_id"],
     toId: json["toId"],
     title: json["title"],

@@ -4,15 +4,10 @@ import 'package:betwise_app/core/dependency/get_it_injection.dart';
 import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/local_db/local_db.dart';
-import 'package:betwise_app/presentation/components/custom_image/custom_image.dart';
-import 'package:betwise_app/presentation/widget/custom_text/custom_text.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:get/get.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -23,8 +18,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  final DBHelper dbHelper = serviceLocator();
-  final globalController = GetControllers.instance.getGlobalController();
+  final DBHelper dbHelper = serviceLocator<DBHelper>();
   final profileController = GetControllers.instance.getProfileController();
   final subscriptionController = GetControllers.instance.getSubscriptionController();
 
@@ -32,72 +26,46 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     checkLoginStatus();
-    GetControllers.instance.getGlobalController();
   }
 
   Future<void> checkLoginStatus() async {
-    final token = await dbHelper.getToken();
-
-    await Future.delayed(const Duration(seconds: 2));
-
     try {
-      if (token.isNotEmpty && !(JwtDecoder.isExpired(token))) {
-        // User is logged in, check subscription status
-        await _checkSubscriptionAndNavigate();
-      } else {
-        // User is not logged in
-        AppRouter.route.goNamed(RoutePath.onboardingScreen);
+      final token = await dbHelper.getToken();
+      if (token.isEmpty || JwtDecoder.isExpired(token)) {
+        AppRouter.route.goNamed(RoutePath.signInScreen);
+        return;
       }
+      await _checkSubscriptionAndNavigate();
     } catch (e) {
-      debugPrint("Error in splash screen: $e");
-      // Fallback to onboarding on error
-      AppRouter.route.goNamed(RoutePath.onboardingScreen);
+      AppRouter.route.goNamed(RoutePath.signInScreen);
     }
   }
 
   Future<void> _checkSubscriptionAndNavigate() async {
     try {
-      // Initialize RevenueCat and get customer info
       await Future.wait([
-        subscriptionController.fetchSubscription(),
         subscriptionController.fetchCustomerInfo(),
+        profileController.getProfile(),
       ]);
 
-      // Check RevenueCat subscription status first
-      if (subscriptionController.hasActiveSubscription) {
-        // User has active RevenueCat subscription
-        debugPrint("User has active RevenueCat subscription");
-        AppRouter.route.goNamed(RoutePath.navigationPage);
-        return;
-      }
+      final hasRevenueCatSubscription = subscriptionController.hasActiveSubscription;
+      final hasApiSubscription = profileController.profile.value.data?.isSubscribed ?? false;
 
-      // If no RevenueCat subscription, check API subscription as fallback
-      if (subscriptionController.hasActiveSubscription) {
-        await profileController.getProfile();
-        if (profileController.profile.value.data?.isSubscribed ?? false) {
-          // User has API subscription but not RevenueCat
-          debugPrint("User has API subscription");
-          AppRouter.route.goNamed(RoutePath.navigationPage);
-        } else {
-          // User has no subscription
-          debugPrint("User has no subscription");
-          AppRouter.route.goNamed(RoutePath.subscriptionScreen);
-        }
-      } else {
-        // API call failed, but user is logged in - go to main app
-        debugPrint("API call failed, navigating to main app");
+      if (hasRevenueCatSubscription || hasApiSubscription) {
+        debugPrint("User has active subscription");
         AppRouter.route.goNamed(RoutePath.navigationPage);
+      } else {
+        debugPrint("User does NOT have subscription");
+        AppRouter.route.goNamed(RoutePath.subscriptionScreen);
       }
     } catch (e) {
       debugPrint("Error checking subscription: $e");
-      // On error, default to navigation page for logged in users
-      AppRouter.route.goNamed(RoutePath.navigationPage);
+      AppRouter.route.goNamed(RoutePath.subscriptionScreen);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: AppColors.primaryColor,
       body: Center(

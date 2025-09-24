@@ -11,36 +11,67 @@ import 'package:get/get.dart';
 
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
-class HomeController extends GetxController{
- final PagingController<int, HomePost> pagingController = PagingController(firstPageKey: 1);
- final TextEditingController searchController = TextEditingController();
+class HomeController extends GetxController {
+  final PagingController<int, HomePost> pagingController =
+  PagingController(firstPageKey: 1);
+  final TextEditingController searchController = TextEditingController();
   final ApiClient apiClient = serviceLocator();
   RxBool isLoadingMove = false.obs;
 
-  Future<void> getProject(int pageKey) async {
+  Future<void> getProject({required int pageKey, required String yes}) async {
     if (isLoadingMove.value) return;
     isLoadingMove.value = true;
+
     try {
-       final response = await apiClient.get(url: ApiUrl.getAllPost(pageKey: pageKey,));
+      final response = await apiClient.get(
+        url: ApiUrl.getAllPost(pageKey: pageKey, yes: yes),
+      );
+
       if (response.statusCode == 200) {
         final userServiceAll = HomeModel.fromJson(response.body);
         final newItems = userServiceAll.data?.posts ?? [];
+
         if (newItems.isEmpty) {
           pagingController.appendLastPage(newItems);
         } else {
           pagingController.appendPage(newItems, pageKey + 1);
         }
       } else {
-        if (response.statusCode == 503) {
-          pagingController.error = 'An error occurred';
-        } else if (response.statusCode == 404) {
-          pagingController.error = 'An error occurred';
-        } else {
-          pagingController.error = 'An error occurred';
+        /// Meaningful error messages based on status code
+        switch (response.statusCode) {
+          case 400:
+            pagingController.error =
+            'Bad request. Please try again later.';
+            break;
+          case 401:
+            pagingController.error =
+            'Unauthorized. Please log in again.';
+            break;
+          case 403:
+            pagingController.error =
+            'Access forbidden. You don’t have permission.';
+            break;
+          case 404:
+            pagingController.error = 'No posts found.';
+            break;
+          case 408:
+            pagingController.error = 'Request timed out. Please try again.';
+            break;
+          case 500:
+            pagingController.error =
+            'Server error. Please try again later.';
+            break;
+          case 503:
+            pagingController.error =
+            'Service unavailable. Please try again later.';
+            break;
+          default:
+            pagingController.error =
+            'Unexpected error (Code: ${response.statusCode}).';
         }
       }
     } catch (e) {
-      pagingController.error = 'An error occurred';
+      pagingController.error = 'Something went wrong: ${e.toString()}';
     } finally {
       isLoadingMove.value = false;
     }
@@ -49,8 +80,9 @@ class HomeController extends GetxController{
   @override
   void onInit() {
     pagingController.addPageRequestListener((pageKey) {
-    getProject(pageKey);
+      getProject(pageKey: pageKey, yes: "yes");
     });
     super.onInit();
   }
 }
+

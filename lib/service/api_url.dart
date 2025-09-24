@@ -1,7 +1,7 @@
 class ApiUrl {
   ApiUrl._();
-  static String base = "https://api.betwisepicks.com";
-  static String networkImage = "https://api.betwisepicks.com/";
+  static String base = "http://3.76.70.78:8001";
+  static String networkImage = "http://3.76.70.78:8001/";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 
@@ -48,13 +48,13 @@ class ApiUrl {
 
 
   ///User All==================
-  static getAllPost({required int pageKey}) => '$base/post/get-all-posts?page=$pageKey&limit=10';
+  static getAllPost({required int pageKey,required String yes}) => '$base/post/get-all-posts?appUser=$yes&limit=10&page=$pageKey';
   static getAllType() => '$base/post/get-all-unique-types';
-  static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction}){
-    return '$base/post/get-all-posts?targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=10';
+  static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction, required String yes}){
+    return '$base/post/get-all-posts?appUser=$yes&targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=10';
   }
   static getNotification({required int pageKey}) => '$base/notification/get-all-notifications?page=$pageKey&limit=20';
-  static deleteNotification({required String id}) => '$base/notification/delete-notification/$id';
+  static deleteNotification({required String id}) => '$base/notification/delete-notification?notificationId=$id';
 
 
 

@@ -182,13 +182,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 builderDelegate: PagedChildBuilderDelegate<HomePost>(
                   itemBuilder: (context, item, index) {
                     final time = GetTimeAgo.parse(item.updatedAt ?? DateTime.now());
-                    print("=============================Post image===================${ApiUrl.networkImage}${item.postImage ?? ""}");
                     return Container(
                       margin: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.greenColor.withValues(alpha: 0.4), width: 1.w),
+                        border: Border.all(
+                          color: AppColors.greenColor.withValues(alpha: 0.4),
+                          width: 1.w,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.1),
@@ -209,14 +211,63 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     );
                   },
+
+                  // 👇 Error state for first load
                   firstPageErrorIndicatorBuilder: (context) => Center(
                     child: ErrorCard(
                       onTap: () => homeController.pagingController.refresh(),
                       text: homeController.pagingController.error.toString(),
                     ),
                   ),
+
+                  // 👇 Error state for loading next page
+                  newPageErrorIndicatorBuilder: (context) => Center(
+                    child: ElevatedButton(
+                      onPressed: () => homeController.pagingController.retryLastFailedRequest(),
+                      child: const Text("Retry"),
+                    ),
+                  ),
+
+                  // 👇 Empty state when no items
+                  noItemsFoundIndicatorBuilder: (context) => const Center(
+                    child: Text(
+                      "No posts found",
+                      style: TextStyle(color: Colors.grey, fontSize: 14),
+                    ),
+                  ),
+
+                  // 👇 Shimmer or loading indicator
+                  firstPageProgressIndicatorBuilder: (context) => ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: 5, // shimmer count
+                    itemBuilder: (context, index) => Container(
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Shimmer.fromColors(
+                        baseColor: Colors.grey[300]!,
+                        highlightColor: Colors.grey[100]!,
+                        child: Container(height: 120, width: double.infinity, color: Colors.white),
+                      ),
+                    ),
+                  ),
+
+                  newPageProgressIndicatorBuilder: (context) => const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
                 ),
-              ),
+              )
+
             ),
           ),
         ],

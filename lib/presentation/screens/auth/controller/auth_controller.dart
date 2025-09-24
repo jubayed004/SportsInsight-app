@@ -8,6 +8,7 @@ import 'package:betwise_app/helper/toast_message/toast_message.dart';
 import 'package:betwise_app/presentation/screens/auth/model/login_model.dart';
 import 'package:betwise_app/service/api_service.dart';
 import 'package:betwise_app/service/api_url.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
@@ -53,9 +54,6 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value) async {
           loginMethod(false);
-          print(globalController.isActive.value);
-          print(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed == false);
-          await dbHelper.saveMembership(isAlreadySubscribe: loginModel.data?.user?.isSubscribed ?? false);
           if(globalController.isActive.value){
             if(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed == false){
               AppRouter.route.goNamed(RoutePath.subscriptionScreen);
@@ -63,7 +61,7 @@ class AuthController extends GetxController {
               AppRouter.route.goNamed(RoutePath.navigationPage);
             }
           }else{
-            AppRouter.route.goNamed(RoutePath.navigationPage);
+            AppRouter.route.goNamed(RoutePath.subscriptionScreen);
           }
           email.clear();
           password.clear();
@@ -252,9 +250,13 @@ class AuthController extends GetxController {
         "email": email,
         "activationCode": otp
       };
-      print("verifyOtpScreen1");
+      if (kDebugMode) {
+        print("verifyOtpScreen1");
+      }
       var response = await apiClient.post(body: body, url: ApiUrl.activateOtp(), isBasic: true);
-      print("verifyOtpScreen2");
+      if (kDebugMode) {
+        print("verifyOtpScreen2");
+      }
       if (response.statusCode == 201) {
         final accessToken = response.body?['data']?['accessToken'];
 
@@ -267,12 +269,7 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value) async {
           activeMethod(false);
-
-          if(subcripotion.hasActiveSubscription){
-            AppRouter.route.goNamed(RoutePath.subscriptionScreen);
-          }else{
-            AppRouter.route.goNamed(RoutePath.navigationPage);
-          }
+          AppRouter.route.goNamed(RoutePath.subscriptionScreen);
         }).onError((error,stack){
           activeMethod(false);
           toastMessage(message: error.toString());

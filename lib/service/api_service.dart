@@ -49,7 +49,7 @@ Future<Map<String, String>> bearerHeaderInfoForDelete() async {
   log.i('|📍📍📍|----------------- [[ DELETE TOKEN ]] $token -----------------|📍📍📍|');
 
   return {
-    HttpHeaders.authorizationHeader: token,
+    HttpHeaders.authorizationHeader: "Bearer $token",
   };
 }
 

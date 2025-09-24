@@ -14,7 +14,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class SubscriptionStatusScreen extends StatefulWidget {
-  SubscriptionStatusScreen({super.key});
+  const SubscriptionStatusScreen({super.key});
 
   @override
   State<SubscriptionStatusScreen> createState() => _SubscriptionStatusScreenState();
@@ -27,8 +27,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
   @override
   void initState() {
     super.initState();
-    // Initialize RevenueCat data when screen loads
-    profileController.getProfile();
+
     _initializeSubscriptionData();
   }
 
@@ -36,6 +35,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
     await Future.wait([
       controller.fetchSubscription(),
       controller.fetchCustomerInfo(),
+      profileController.getProfile()
     ]);
   }
 
@@ -59,17 +59,15 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         child: Obx(() {
-          // Check if user has RevenueCat subscription
           final hasRevenueCatSub = controller.hasActiveSubscription;
           final entitlement = controller.activeEntitlement;
 
-          // Use RevenueCat data if available, otherwise use profile data
           final subscriptionEndDate = hasRevenueCatSub && entitlement?.expirationDate != null
               ? DateTime.parse(entitlement!.expirationDate!)
               : profileController.profile.value.data?.subscriptionEndDate ?? DateTime.now();
 
           final subscriptionStartDate = hasRevenueCatSub && entitlement?.originalPurchaseDate != null
-              ? DateTime.parse(entitlement!.originalPurchaseDate!)
+              ? DateTime.parse(entitlement!.originalPurchaseDate)
               : profileController.profile.value.data?.subscriptionStartDate ?? DateTime.now();
 
           final subscriptionType = hasRevenueCatSub

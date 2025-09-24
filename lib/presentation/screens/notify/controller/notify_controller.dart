@@ -17,7 +17,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 class NotifyController extends GetxController {
   final ApiClient apiClient = serviceLocator();
 
-  final PagingController<int, Result> pagingController = PagingController(firstPageKey: 1);
+  final PagingController<int, NotificationItem> pagingController = PagingController(firstPageKey: 1);
 
   RxBool isLoadingMove = false.obs;
 
@@ -48,7 +48,7 @@ class NotifyController extends GetxController {
       if (response.statusCode == 200) {
         final NotificationModel notificationModel = NotificationModel.fromJson(response.body);
 
-        final newItems = notificationModel.data?.result ?? [];
+        final newItems = notificationModel.data?.notification ?? [];
 
 
         debugPrint("New=================${newItems.length}");
@@ -72,9 +72,14 @@ class NotifyController extends GetxController {
 
 
   Future<void> deleteNotification( String id) async {
+    final body = {
+
+        "notificationId": id
+
+    };
     try {
       final response = await apiClient.delete(
-        url: ApiUrl.deleteNotification( id: id), body: {},
+        url: ApiUrl.deleteNotification( id: id), body: body,
       );
 
       if (response.statusCode == 200) {

@@ -25,12 +25,12 @@ class SearchScreenController extends GetxController{
   void onInit() {
     super.onInit();
     pagingController.addPageRequestListener((pageKey) {
-      getAllSearch(pageKey);
+      getAllSearch( pageKey: pageKey, yes: 'yes');
     });
   }
 
   RxBool isLoadingMove = false.obs;
-  Future<void> getAllSearch( int pageKey ) async {
+  Future<void> getAllSearch({required int pageKey, required String yes}) async {
     if (isLoadingMove.value) return;
     isLoadingMove.value = true;
 
@@ -41,7 +41,7 @@ class SearchScreenController extends GetxController{
         sort: short.value,
         sport: sports.value,
         prediction: prediction.value,
-        target: target.value,
+        target: target.value, yes: yes,
       ));
 
       if (response.statusCode == 200) {
