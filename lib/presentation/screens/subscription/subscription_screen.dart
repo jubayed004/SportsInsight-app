@@ -61,51 +61,49 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with TickerProv
     return SafeArea(
       top: false,
       child: Scaffold(
+        appBar: AppBar(backgroundColor: Colors.transparent,),
         backgroundColor: Colors.white,
         body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 54.0, left: 14, right: 14),
-            child: Obx(() {
-              if (controller.subscription.value == Status.loading || controller.isLoading.value) {
+          child: Obx(() {
+            if (controller.subscription.value == Status.loading || controller.isLoading.value) {
+              return SizedBox(
+                height: MediaQuery.of(context).size.height - 100,
+                child: Center(
+                  child: SpinKitCircle(
+                    color: AppColors.primaryColor,
+                    size: 40.0,
+                  ),
+                ),
+              );
+            }
+
+            if (controller.hasActiveSubscription) {
+              return _buildActiveSubscriptionView();
+            }
+
+            switch (controller.subscription.value) {
+              case Status.internetError:
+                return SizedBox(
+                  height: MediaQuery.of(context).size.height - 100,
+                  child: NoInternetCard(onTap: () => controller.getSubscription(monthly: 'monthly')),
+                );
+              case Status.noDataFound:
                 return SizedBox(
                   height: MediaQuery.of(context).size.height - 100,
                   child: Center(
-                    child: SpinKitCircle(
-                      color: AppColors.primaryColor,
-                      size: 40.0,
-                    ),
-                  ),
+                      child: NoDataCard(onTap: () => controller.getSubscription(monthly: 'monthly'))),
                 );
-              }
-
-              if (controller.hasActiveSubscription) {
-                return _buildActiveSubscriptionView();
-              }
-
-              switch (controller.subscription.value) {
-                case Status.internetError:
-                  return SizedBox(
-                    height: MediaQuery.of(context).size.height - 100,
-                    child: NoInternetCard(onTap: () => controller.getSubscription(monthly: 'monthly')),
-                  );
-                case Status.noDataFound:
-                  return SizedBox(
-                    height: MediaQuery.of(context).size.height - 100,
-                    child: Center(
-                        child: NoDataCard(onTap: () => controller.getSubscription(monthly: 'monthly'))),
-                  );
-                case Status.error:
-                  return SizedBox(
-                    height: MediaQuery.of(context).size.height - 100,
-                    child: ErrorCard(onTap: () => controller.getSubscription(monthly: 'monthly')),
-                  );
-                case Status.completed:
-                  return _buildSubscriptionPlansView();
-                default:
-                  return _buildSubscriptionPlansView();
-              }
-            }),
-          ),
+              case Status.error:
+                return SizedBox(
+                  height: MediaQuery.of(context).size.height - 100,
+                  child: ErrorCard(onTap: () => controller.getSubscription(monthly: 'monthly')),
+                );
+              case Status.completed:
+                return _buildSubscriptionPlansView();
+              default:
+                return _buildSubscriptionPlansView();
+            }
+          }),
         ),
       ),
     );
@@ -245,20 +243,18 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with TickerProv
                     tabLabels: ["Monthly"],
                   ),
                   const Gap(40),
-                  const Text(
-                    "Choose Your Plan",
-                    style: TextStyle(fontWeight: FontWeight.w500, fontSize: 24),
-                    textAlign: TextAlign.center,
-                  ),
-                  const Gap(10),
                   Text(
-                    "Smart Picks. Smarter Bets.",
-                    style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: AppColors.secondTextColor),
+                    "Choose Your Plan",
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 22),
                     textAlign: TextAlign.center,
                   ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "Personalized insights for smarter decisions.",
+                    style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14, color: Colors.grey[700]),
+                    textAlign: TextAlign.center,
+                  ),
+
                 ],
               ),
               SizedBox(

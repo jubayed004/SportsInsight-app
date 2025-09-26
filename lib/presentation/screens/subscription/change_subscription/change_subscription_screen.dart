@@ -283,20 +283,18 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                   tabLabels: ["Monthly"],
                 ),
                 const Gap(40),
-                const Text(
-                  "Choose Your Plan",
-                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 24),
-                  textAlign: TextAlign.center,
-                ),
-                const Gap(10),
                 Text(
-                  "Smart Picks. Smarter Bets.",
-                  style: TextStyle(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                      color: AppColors.secondTextColor),
+                  "Choose Your Plan",
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 22),
                   textAlign: TextAlign.center,
                 ),
+                const SizedBox(height: 8),
+                Text(
+                  "Personalized insights for smarter decisions.",
+                  style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14, color: Colors.grey[700]),
+                  textAlign: TextAlign.center,
+                ),
+
               ],
             ),
             SizedBox(
@@ -440,7 +438,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
         context: context,
         builder: (context) => AlertDialog(
           title: const Text("Change Subscription"),
-          content: const Text("This will start a new subscription. Your current subscription will continue until it expires, then the new one will take effect."),
+          content: const Text("By upgrading your subscription, your current plan will be replaced with the new one. Don’t worry—you’ll get all the benefits of your new plan right away!"),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),

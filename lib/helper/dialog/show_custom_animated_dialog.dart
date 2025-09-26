@@ -7,8 +7,9 @@ void showCustomAnimatedDialog({
   bool isDismissible = true,
   String? title,
   String? subtitle,
+  Widget? contentWidget, // <-- New optional widget (TextField, etc.)
   List<Widget>? actionButton,
- String? animationSrc, // Dynamically change the animation source
+  String? animationSrc, // Dynamically change the animation source
 }) {
   showGeneralDialog(
     context: context,
@@ -25,25 +26,27 @@ void showCustomAnimatedDialog({
         child: Dialog(
           backgroundColor: Colors.white,
           insetPadding: const EdgeInsets.symmetric(horizontal: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           elevation: 8,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
-              maxWidth: 200,
-              minWidth: 150,
+              maxWidth: 300,
+              minWidth: 200,
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CustomImage(
-                    imageSrc: animationSrc ?? "", // Pass dynamic image source (can be Lottie, PNG, or SVG)
-                    width: 100,
-                    height: 100,
-                    boxFit: BoxFit.contain,
-                  ),
-                  if (title != null)
+                  if (animationSrc != null && animationSrc.isNotEmpty)
+                    CustomImage(
+                      imageSrc: animationSrc,
+                      width: 100,
+                      height: 100,
+                      boxFit: BoxFit.contain,
+                    ),
+                  if (title != null) ...[
+                    const SizedBox(height: 10),
                     Text(
                       title,
                       textAlign: TextAlign.center,
@@ -52,6 +55,7 @@ void showCustomAnimatedDialog({
                         fontWeight: FontWeight.w500,
                       ),
                     ),
+                  ],
                   if (subtitle != null) ...[
                     const SizedBox(height: 10),
                     Text(
@@ -64,6 +68,10 @@ void showCustomAnimatedDialog({
                       ),
                     ),
                   ],
+                  if (contentWidget != null) ...[
+                    const SizedBox(height: 12),
+                    contentWidget,
+                  ],
                   const SizedBox(height: 24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -74,7 +82,8 @@ void showCustomAnimatedDialog({
                           child: button,
                         ),
                       );
-                    }).toList() ?? [],
+                    }).toList() ??
+                        [],
                   ),
                 ],
               ),

@@ -130,30 +130,33 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                      SizedBox(height: 6.h),
-                    Container(
-                      height: 50.h,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF0FDF4),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.black.withOpacity(0.3), width: 1),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.15),
-                            blurRadius: 8.r,
-                            spreadRadius: 1,
-                            offset: const Offset(2, 2),
-                          ),
-                        ],
-                      ),
-                      child: CupertinoSearchTextField(
-                        onTap: () {
-                          navigationController.selectedNavIndex.value = 1;
-                        },
-                        keyboardType: TextInputType.none,
-                        placeholder: "Search Here",
-                        prefixIcon: Icon(Iconsax.search_favorite, color: AppColors.blackColor),
-                        decoration: const BoxDecoration(color: Colors.transparent),
+                    GestureDetector(
+                      onTap: () {
+                        navigationController.selectedNavIndex.value = 1;
+                      },
+                      child: Container(
+                        height: 50.h,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF0FDF4),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.black.withOpacity(0.3), width: 1),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.15),
+                              blurRadius: 8.r,
+                              spreadRadius: 1,
+                              offset: const Offset(2, 2),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          spacing: 12,
+                          children: [
+                            Icon(Iconsax.search_favorite, color: AppColors.blackColor),
+                            CustomText(text: "Search here....",fontWeight: FontWeight.w500,fontSize: 14.sp,)
+                          ],
+                        )
                       ),
                     ),
                   ],

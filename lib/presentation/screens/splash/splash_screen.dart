@@ -2,12 +2,12 @@ import 'package:betwise_app/controller/get_controllers.dart';
 import 'package:betwise_app/core/custom_assets/assets.gen.dart';
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
 import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/local_db/local_db.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart'; // Make sure this is imported
 import 'package:jwt_decoder/jwt_decoder.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -30,14 +30,16 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> checkLoginStatus() async {
     try {
-      final token = await dbHelper.getToken();
+      final token = await dbHelper.getToken() ?? "";
       if (token.isEmpty || JwtDecoder.isExpired(token)) {
-        AppRouter.route.goNamed(RoutePath.signInScreen);
+        if (!mounted) return;
+        context.goNamed(RoutePath.onboardingScreen);
         return;
       }
       await _checkSubscriptionAndNavigate();
     } catch (e) {
-      AppRouter.route.goNamed(RoutePath.signInScreen);
+      if (!mounted) return;
+      context.goNamed(RoutePath.onboardingScreen);
     }
   }
 
@@ -51,16 +53,19 @@ class _SplashScreenState extends State<SplashScreen> {
       final hasRevenueCatSubscription = subscriptionController.hasActiveSubscription;
       final hasApiSubscription = profileController.profile.value.data?.isSubscribed ?? false;
 
+      if (!mounted) return;
+
       if (hasRevenueCatSubscription || hasApiSubscription) {
         debugPrint("User has active subscription");
-        AppRouter.route.goNamed(RoutePath.navigationPage);
+        context.goNamed(RoutePath.navigationPage);
       } else {
         debugPrint("User does NOT have subscription");
-        AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+        context.goNamed(RoutePath.subscriptionScreen);
       }
     } catch (e) {
       debugPrint("Error checking subscription: $e");
-      AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+      if (!mounted) return;
+      context.goNamed(RoutePath.subscriptionScreen);
     }
   }
 
@@ -76,8 +81,8 @@ class _SplashScreenState extends State<SplashScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Align(
-                  alignment: Alignment.center,
-                  child: Assets.images.splashimage.image(width: 230.w)
+                alignment: Alignment.center,
+                child: Assets.images.splashimage.image(width: 230.w),
               ),
               const Gap(12),
             ],

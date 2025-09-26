@@ -6,6 +6,7 @@ import 'package:betwise_app/helper/dialog/show_custom_animated_dialog.dart';
 import 'package:betwise_app/helper/image/network_image.dart';
 import 'package:betwise_app/helper/local_db/local_db.dart';
 import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
+import 'package:betwise_app/presentation/components/custom_image/custom_image.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/screens/profile/widgets/profile_box_card.dart';
 import 'package:betwise_app/presentation/widget/align/custom_align_text.dart';
@@ -224,10 +225,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   final imageUrl = profileController.profile.value.data?.profileImage;
                                   print("======================profile image=================$imageUrl");
                                   if (imageUrl == null || imageUrl.isEmpty) {
-                                    return SvgPicture.asset(
-                                      'assets/icons/Profileicon.svg',
-                                      fit: BoxFit.cover,
-                                    );
+                                    return CustomImage(imageSrc:  'assets/icons/Profileicon.svg');
                                   }
                                   return CustomNetworkImage(
                                     imageUrl: imageUrl,

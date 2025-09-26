@@ -1,4 +1,5 @@
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
+import 'package:betwise_app/core/route/route_path.dart';
 import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/helper/local_db/local_db.dart';
 import 'package:betwise_app/helper/toast_message/toast_message.dart';
@@ -88,7 +89,7 @@ class OtherController extends GetxController{
         "confirmPassword": confirmPassword.text
       };
 
-      var response = await apiClient.post(url: ApiUrl.changePassword(),body: body);
+      var response = await apiClient.patch(url: ApiUrl.changePassword(),body: body);
       if (response.statusCode == 200) {
         changePasswordLoadingMethod(false);
         toastMessage(message: response.body?['message']?.toString());
@@ -109,27 +110,40 @@ class OtherController extends GetxController{
   deleteMethod(bool status) => deleteLoading.value = status;
   final deletePassword = TextEditingController();
 
-  void deleteAccount() async {
-    try{
+  Future<void> deleteAccount() async {
+    try {
       deleteMethod(true);
+
+
+      final userEmail = await dbHelper.getUserEmail();
+
       final body = {
-        "password": deletePassword.text
+        "email": userEmail,
+        "password": deletePassword.text.trim(), // <-- UI থেকে ইনপুট পাসওয়ার্ড নেবে
       };
-      var response = await apiClient.post(body: body, url: ApiUrl.deleteUser());
+
+      var response = await apiClient.delete(
+        body: body,
+        url: ApiUrl.deleteUser(),
+      );
 
       if (response.statusCode == 200) {
         deleteMethod(false);
-        toastMessage(message: response.body?['message'].toString()??"something want wrong");
+        toastMessage(message: response.body?['message']?.toString() ?? "Account deleted successfully");
+
+
         await dbHelper.logOut();
+        AppRouter.route.go(RoutePath.signInScreen);
       } else {
         deleteMethod(false);
-        toastMessage(message: response.body?['message'].toString()??"something want wrong");
+        toastMessage(message: response.body?['message']?.toString() ?? "Something went wrong");
       }
-    }catch (err){
+    } catch (err) {
       deleteMethod(false);
+      toastMessage(message: "Failed to delete account");
     }
-
   }
+
   @override
   void onReady() {
     getPrivacyPolicy();

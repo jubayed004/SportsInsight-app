@@ -13,26 +13,40 @@ class CustomPostWidget extends StatelessWidget {
   final String analystLabel;
   final String? image;
 
-
   const CustomPostWidget({
+    super.key,
     required this.timeAgo,
     required this.matchTitle,
     required this.predictions,
     required this.analystLabel,
-    required this.image,
-
+    this.image, // fixed ✅ (removed required)
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _CustomHeader(timeAgo: timeAgo),
-        Gap(16),
-        CustomNetworkImage(imageUrl: image?? "", height: 200.h, width: 338.w),
-        Gap(16),
-        _PredictionSection(predictions: predictions, analystLabel: analystLabel, matchTitle: matchTitle),
-      ],
+    return Padding(
+      padding: EdgeInsets.all(12.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _CustomHeader(timeAgo: timeAgo),
+          Gap(16.h),
+          if (image != null && image!.isNotEmpty)
+            CustomNetworkImage(
+              imageUrl: image!,
+              height: 200.h,
+              width: double.infinity,
+              borderRadius: BorderRadius.circular(8.r),
+
+            ),
+          Gap(16.h),
+          _PredictionSection(
+            predictions: predictions,
+            analystLabel: analystLabel,
+            matchTitle: matchTitle,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -51,7 +65,7 @@ class _CustomHeader extends StatelessWidget {
         CustomText(
           text: timeAgo,
           color: AppColors.secondTextColor,
-          fontSize: 12,
+          fontSize: 12.sp,
         ),
       ],
     );
@@ -63,7 +77,7 @@ class _PredictionSection extends StatelessWidget {
   final String analystLabel;
   final String matchTitle;
 
-  _PredictionSection({
+  const _PredictionSection({
     required this.predictions,
     required this.analystLabel,
     required this.matchTitle,
@@ -74,9 +88,9 @@ class _PredictionSection extends StatelessWidget {
     return Column(
       children: [
         _MatchRow(matchTitle: matchTitle),
-        Gap(16),
+        Gap(16.h),
         _PredictionDetails(predictions: predictions),
-        Gap(16),
+        Gap(16.h),
         _GoldAnalystRow(analystLabel: analystLabel),
       ],
     );
@@ -86,19 +100,20 @@ class _PredictionSection extends StatelessWidget {
 class _MatchRow extends StatelessWidget {
   final String matchTitle;
 
-  _MatchRow({required this.matchTitle});
+  const _MatchRow({required this.matchTitle});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Assets.icons.vs.svg(),
-        Gap(6),
+        Assets.icons.vs.svg(height: 20.h, width: 20.w),
+        Gap(6.w),
         Expanded(
           child: CustomText(
             text: matchTitle,
             maxLines: 2,
+            fontSize: 14.sp,
             textAlign: TextAlign.start,
           ),
         ),
@@ -110,16 +125,24 @@ class _MatchRow extends StatelessWidget {
 class _PredictionDetails extends StatelessWidget {
   final String predictions;
 
-  _PredictionDetails({required this.predictions});
+  const _PredictionDetails({required this.predictions});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Assets.icons.prediction.svg(),
-        Gap(6),
-        CustomText(text: predictions)
+        Assets.icons.prediction.svg(height: 20.h, width: 20.w),
+        Gap(6.w),
+        Expanded(
+          child: CustomText(
+            textAlign: TextAlign.start,
+            text: predictions,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+            fontSize: 14.sp,
+          ),
+        ),
       ],
     );
   }
@@ -128,20 +151,20 @@ class _PredictionDetails extends StatelessWidget {
 class _GoldAnalystRow extends StatelessWidget {
   final String analystLabel;
 
-  _GoldAnalystRow({required this.analystLabel});
+  const _GoldAnalystRow({required this.analystLabel});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Assets.icons.statsBadges.svg(),
-        Gap(6),
+        Assets.icons.statsBadges.svg(height: 20.h, width: 20.w),
+        Gap(6.w),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomText(text: "Stats & Badges"),
-            Gap(10),
+            CustomText(text: "Stats & Badges", fontSize: 14.sp),
+            Gap(10.h),
             _GoldAnalyst(analystLabel: analystLabel),
           ],
         ),
@@ -153,24 +176,25 @@ class _GoldAnalystRow extends StatelessWidget {
 class _GoldAnalyst extends StatelessWidget {
   final String analystLabel;
 
-  _GoldAnalyst({required this.analystLabel});
+  const _GoldAnalyst({required this.analystLabel});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(6),
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(3),
-        color: Color(0xffFEF3C7),
+        borderRadius: BorderRadius.circular(4.r),
+        color: const Color(0xffFEF3C7),
         border: Border.all(
-          color: Color(0xffF59E0B),
+          color: const Color(0xffF59E0B),
+          width: 1.w,
         ),
       ),
       child: CustomText(
         text: analystLabel,
-        color: Color(0xffF59E0B),
+        color: const Color(0xffF59E0B),
+        fontSize: 12.sp,
       ),
     );
   }
 }
-

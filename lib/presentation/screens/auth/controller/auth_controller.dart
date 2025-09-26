@@ -54,15 +54,8 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value) async {
           loginMethod(false);
-          if(globalController.isActive.value){
-            if(loginModel.data?.user?.isSubscribed != null && loginModel.data?.user?.isSubscribed == false){
-              AppRouter.route.goNamed(RoutePath.subscriptionScreen);
-            }else{
               AppRouter.route.goNamed(RoutePath.navigationPage);
-            }
-          }else{
-            AppRouter.route.goNamed(RoutePath.subscriptionScreen);
-          }
+
           email.clear();
           password.clear();
         }).onError((error,stack){
