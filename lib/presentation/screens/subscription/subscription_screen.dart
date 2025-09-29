@@ -4,7 +4,9 @@ import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
 import 'package:betwise_app/presentation/screens/no_internet/no_data_card.dart';
 import 'package:betwise_app/presentation/screens/no_internet/no_internet_card.dart';
-import 'package:betwise_app/presentation/screens/subscription/change_subscription/widgets/custom_tabbar.dart';
+import 'package:betwise_app/presentation/screens/subscription/widgets/active_subcription_view.dart';
+import 'package:betwise_app/presentation/screens/subscription/widgets/subcription_header.dart';
+import 'package:betwise_app/presentation/screens/subscription/widgets/subscription_plan_view.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
 import 'package:betwise_app/utils/app_const/app_const.dart';
 import 'package:flutter/material.dart';
@@ -14,455 +16,391 @@ import 'package:get/get.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import 'model/subscription_model.dart';
+import 'controller/subscription_controller.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});
 
   @override
-  _SubscriptionScreenState createState() => _SubscriptionScreenState();
+  State<SubscriptionScreen> createState() => _SubscriptionScreenState();
 }
 
-class _SubscriptionScreenState extends State<SubscriptionScreen> with TickerProviderStateMixin {
-  final controller = GetControllers.instance.getSubscriptionController();
-  late TabController _tabController;
-  late TabController _tabController1;
+class _SubscriptionScreenState extends State<SubscriptionScreen>
+    with SingleTickerProviderStateMixin {
+  late final SubscriptionController controller;
+  late AnimationController _animationController;
+  late Animation<double> _fadeAnimation;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
-    _tabController1 = TabController(length: 1, vsync: this);
+    controller = GetControllers.instance.getSubscriptionController();
 
-    _initializeRevenueCat();
-  }
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
 
-  void _initializeRevenueCat() async {
-    await Future.wait([
-      controller.getSubscription(monthly: 'monthly'),
-      controller.fetchSubscription(),
-      controller.fetchCustomerInfo(),
-    ]);
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeInOut,
+    ));
 
-    // Check if user already has active subscription after initialization
-    if (mounted && controller.hasActiveSubscription) {
-      AppRouter.route.goNamed(RoutePath.navigationPage);
-    }
+    // ✅ Safe: call initialize after first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initializeScreen();
+    });
   }
 
   @override
   void dispose() {
-    _tabController.dispose();
-    _tabController1.dispose();
+    _animationController.dispose();
     super.dispose();
+  }
+
+  Future<void> _initializeScreen() async {
+    // Check if user already has active subscription
+    if (controller.hasActiveSubscription) {
+      _navigateToMain();
+      return;
+    }
+
+    await controller.refreshSubscriptionData();
+    if (mounted) {
+      _animationController.forward();
+    }
+  }
+
+  void _navigateToMain() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        AppRouter.route.goNamed(RoutePath.navigationPage);
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Scaffold(
-        appBar: AppBar(backgroundColor: Colors.transparent,),
-        backgroundColor: Colors.white,
-        body: SingleChildScrollView(
-          child: Obx(() {
-            if (controller.subscription.value == Status.loading || controller.isLoading.value) {
-              return SizedBox(
-                height: MediaQuery.of(context).size.height - 100,
-                child: Center(
-                  child: SpinKitCircle(
-                    color: AppColors.primaryColor,
-                    size: 40.0,
-                  ),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: controller.hasActiveSubscription
+            ? IconButton(
+          icon: const Icon(Icons.close, color: Colors.black54),
+          onPressed: () => AppRouter.route.pop(),
+        )
+            : null,
+        actions: [
+          if (!controller.hasActiveSubscription)
+            TextButton(
+              onPressed: _showRestorePurchasesDialog,
+              child: Text(
+                "Restore",
+                style: TextStyle(
+                  color: AppColors.primaryColor,
+                  fontWeight: FontWeight.w500,
                 ),
-              );
-            }
-
-            if (controller.hasActiveSubscription) {
-              return _buildActiveSubscriptionView();
-            }
-
-            switch (controller.subscription.value) {
-              case Status.internetError:
-                return SizedBox(
-                  height: MediaQuery.of(context).size.height - 100,
-                  child: NoInternetCard(onTap: () => controller.getSubscription(monthly: 'monthly')),
-                );
-              case Status.noDataFound:
-                return SizedBox(
-                  height: MediaQuery.of(context).size.height - 100,
-                  child: Center(
-                      child: NoDataCard(onTap: () => controller.getSubscription(monthly: 'monthly'))),
-                );
-              case Status.error:
-                return SizedBox(
-                  height: MediaQuery.of(context).size.height - 100,
-                  child: ErrorCard(onTap: () => controller.getSubscription(monthly: 'monthly')),
-                );
-              case Status.completed:
-                return _buildSubscriptionPlansView();
-              default:
-                return _buildSubscriptionPlansView();
-            }
-          }),
-        ),
+              ),
+            ),
+        ],
       ),
+      body: Obx(() => _buildBody()),
     );
   }
 
-  Widget _buildActiveSubscriptionView() {
-    final entitlement = controller.activeEntitlement;
-    final daysRemaining = controller.getDaysRemaining();
-    final expirationDate = controller.getFormattedDate(entitlement?.expirationDate);
+  Widget _buildBody() {
+    if (controller.isLoading.value && !controller.isInitialized.value) {
+      return _buildLoadingView();
+    }
 
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
+    if (controller.hasActiveSubscription) {
+      return ActiveSubscriptionView(controller: controller);
+    }
+
+    switch (controller.status.value) {
+      case SubscriptionStatus.error:
+        return _buildErrorView();
+      case SubscriptionStatus.noSubscription:
+        return _buildSubscriptionPlansView();
+      default:
+        return _buildSubscriptionPlansView();
+    }
+  }
+
+  Widget _buildLoadingView() {
+    return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [AppColors.primaryColor, AppColors.primaryColor.withOpacity(0.8)],
-              ),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.verified,
-              size: 64,
-              color: Colors.white,
-            ),
-          ),
-          const Gap(24),
-          const Text(
-            "Premium Active!",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
-            textAlign: TextAlign.center,
+          SpinKitCircle(
+            color: AppColors.primaryColor,
+            size: 50.0,
           ),
           const Gap(16),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.grey[50],
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.primaryColor.withOpacity(0.3)),
+          const Text(
+            "Loading subscription plans...",
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.black54,
             ),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text("Status:", style: TextStyle(fontWeight: FontWeight.w500)),
-                    Text(
-                      daysRemaining,
-                      style: TextStyle(
-                        color: AppColors.primaryColor,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                const Gap(8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text("Renewal Date:", style: TextStyle(fontWeight: FontWeight.w500)),
-                    Text(expirationDate, style: const TextStyle(fontWeight: FontWeight.w600)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const Gap(24),
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () => controller.launchManageSubscriptions(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryColor,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: const Text("Manage Subscription", style: TextStyle(color: Colors.white)),
-                ),
-              ),
-              const Gap(12),
-              Expanded(
-                child: Obx(() => OutlinedButton(
-                  onPressed: controller.isRestoring.value
-                      ? null
-                      : () => controller.restorePurchases(),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: AppColors.primaryColor),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: controller.isRestoring.value
-                      ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                      : const Text("Restore"),
-                )),
-              ),
-            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSubscriptionPlansView() {
-    final List<SubscriptionPlanItem> data = controller.typeModel.value.data?.subscriptionPlans ?? [];
-
-    // Check if we have enough data
-    if (data.length < 3) {
-      return const Center(
-        child: Text("Insufficient subscription data available"),
+  Widget _buildErrorView() {
+    if (controller.lastError.value == SubscriptionError.networkError) {
+      return Center(
+        child: NoInternetCard(
+          onTap: () => controller.refreshSubscriptionData(),
+        ),
       );
     }
 
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.only(top: 24.0, left: 14, right: 14),
-        child: Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomTabbar(
-                    tabController: _tabController1,
-                    tabLabels: ["Monthly"],
-                  ),
-                  const Gap(40),
-                  Text(
-                    "Choose Your Plan",
-                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 22),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    "Personalized insights for smarter decisions.",
-                    style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14, color: Colors.grey[700]),
-                    textAlign: TextAlign.center,
-                  ),
+    return Center(
+      child: ErrorCard(
+        onTap: () => controller.refreshSubscriptionData(),
+        text: controller.errorMessage.value.isNotEmpty
+            ? controller.errorMessage.value
+            : "Something went wrong. Please try again.",
+      ),
+    );
+  }
 
-                ],
-              ),
-              SizedBox(
-                height: (MediaQuery.of(context).size.height / 2) + 100,
-                child: TabBarView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  controller: _tabController1,
-                  children: [
-                    SizedBox(
-                      height: (MediaQuery.of(context).size.height / 2) + 100,
-                      child: Column(
-                        children: [
-                          const Gap(24),
-                          CustomTabbar(
-                            tabController: _tabController,
-                            tabLabels: [
-                              (data[0].subscriptionType ?? "Plan 1"),
-                              (data[1].subscriptionType ?? "Plan 2"),
-                              (data[2].subscriptionType ?? "Plan 3"),
-                            ],
-                          ),
-                          const Gap(24),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height / 2,
-                            child: TabBarView(
-                              physics: const NeverScrollableScrollPhysics(),
-                              controller: _tabController,
-                              children: [
-                                _buildRevenueCatPlanView(data[0]),
-                                _buildRevenueCatPlanView(data[1]),
-                                _buildRevenueCatPlanView(data[2]), // Fixed index
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            ],
-          ),
+  Widget _buildSubscriptionPlansView() {
+    final plans = controller.typeModel.value.data?.subscriptionPlans ?? [];
+    final packages = controller.availablePackages;
+
+    if (plans.isEmpty && packages.isEmpty) {
+      return Center(
+        child: NoDataCard(
+          onTap: () => controller.refreshSubscriptionData(),
+          text: "No subscription plans available",
+        ),
+      );
+    }
+
+    return FadeTransition(
+      opacity: _fadeAnimation,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        child: Column(
+          children: [
+            const SubscriptionHeader(),
+            const Gap(32),
+            if (plans.isNotEmpty)
+              _buildAPIPlans(plans)
+            else
+              _buildRevenueCatPlans(packages),
+            const Gap(24),
+            _buildFooter(),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildRevenueCatPlanView(SubscriptionPlanItem? planData) {
-    if (planData == null) return const SizedBox();
+  Widget _buildAPIPlans(List<SubscriptionPlanItem> plans) {
+    return Column(
+      children: plans.asMap().entries.map((entry) {
+        final index = entry.key;
+        final plan = entry.value;
+        final package =
+        controller.findMatchingPackage(plan.subscriptionType ?? "");
 
-    // Try to find matching package using subscription type
-    final package = _findMatchingPackage(planData.subscriptionType ?? "");
+        return Container(
+          margin: EdgeInsets.only(bottom: index < plans.length - 1 ? 16 : 0),
+          child: SubscriptionPlanCard(
+            plan: plan,
+            package: package,
+            controller: controller,
+            isPopular: index == 1,
+            onPurchase: () => _handlePurchase(package, plan),
+          ),
+        );
+      }).toList(),
+    );
+  }
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8),
-      padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        color: Color(0xFFAFF9BA),
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-      ),
-      child: Column(
-        children: [
-          Text(
-            planData.duration ?? "",
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
+  Widget _buildRevenueCatPlans(List<Package> packages) {
+    return Column(
+      children: packages.asMap().entries.map((entry) {
+        final index = entry.key;
+        final package = entry.value;
+
+        return Container(
+          margin: EdgeInsets.only(bottom: index < packages.length - 1 ? 16 : 0),
+          child: SubscriptionPlanCard(
+            package: package,
+            controller: controller,
+            isPopular: index == 1,
+            onPurchase: () => _handlePurchase(package, null),
           ),
-          const Gap(8),
-          Text(
-            package?.storeProduct.priceString ?? "\$${planData.price ?? 0}",
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildFooter() {
+    return Column(
+      children: [
+        Wrap(
+          alignment: WrapAlignment.center,
+          children: [
+            const Text(
+              "By subscribing, you agree to our ",
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+              textAlign: TextAlign.center,
             ),
-          ),
-          const Gap(16),
-          Expanded(
-            child: ListView.builder(
-              itemCount: planData.features?.length ?? 0,
-              itemBuilder: (context, index) {
-                final feature = planData.features?[index];
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    children: [
-                      Icon(Icons.check, color: AppColors.primaryColor, size: 16),
-                      const Gap(8),
-                      Expanded(
-                        child: Text(
-                          feature ?? "",
-                          style: const TextStyle(fontSize: 14, color: Colors.black),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-          const Gap(16),
-          Obx(() => SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: controller.isPurchasing.value
-                  ? null
-                  : () => _handlePurchase(package, planData),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryColor,
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              child: controller.isPurchasing.value
-                  ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                ),
-              )
-                  : const Text(
-                "Subscribe Now",
+            GestureDetector(
+              onTap: _openTermsOfService,
+              child: Text(
+                "Terms of Service",
                 style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                  color: AppColors.primaryColor,
+                  decoration: TextDecoration.underline,
                 ),
               ),
             ),
+            const Text(
+              " and ",
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+            GestureDetector(
+              onTap: _openPrivacyPolicy,
+              child: Text(
+                "Privacy Policy",
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.primaryColor,
+                  decoration: TextDecoration.underline,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const Gap(16),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.grey[50],
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.grey[300]!),
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.info_outline, size: 16, color: Colors.grey[600]),
+                  const Gap(8),
+                  Expanded(
+                    child: Text(
+                      "Subscription will auto-renew unless cancelled 24 hours before renewal.",
+                      style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+                    ),
+                  ),
+                ],
+              ),
+              const Gap(4),
+              Row(
+                children: [
+                  Icon(Icons.cancel_outlined, size: 16, color: Colors.grey[600]),
+                  const Gap(8),
+                  Expanded(
+                    child: Text(
+                      "Cancel anytime in your device's subscription settings.",
+                      style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _handlePurchase(
+      Package? package, SubscriptionPlanItem? plan) async {
+    if (package == null) {
+      _showError("This plan is currently unavailable. Please try again later.");
+      return;
+    }
+
+    final success = await controller.purchasePackage(package);
+    if (success && mounted) {
+      _navigateToMain();
+    }
+  }
+
+  void _showRestorePurchasesDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Restore Purchases"),
+        content: const Text(
+            "This will restore any previous purchases you made with this Apple ID or Google account. "
+                "Make sure you're signed in with the same account you used for the original purchase."),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Cancel"),
+          ),
+          Obx(() => ElevatedButton(
+            onPressed: controller.isRestoring.value
+                ? null
+                : () async {
+              Navigator.pop(context);
+              final success = await controller.restorePurchases();
+              if (success && mounted) {
+                _navigateToMain();
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryColor,
+            ),
+            child: controller.isRestoring.value
+                ? const SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                valueColor:
+                AlwaysStoppedAnimation<Color>(Colors.white),
+              ),
+            )
+                : const Text("Restore",
+                style: TextStyle(color: Colors.white)),
           )),
         ],
       ),
     );
   }
 
-  void _handlePurchase(Package? package, SubscriptionPlanItem planData) {
-    if (package != null) {
-      // Use RevenueCat package
-      controller.purchasePackage(package);
-    } else {
-      // Show error message or try to find any available package
-      debugPrint("No package found for plan: ${planData.subscriptionType}");
-
-      // Try to use any available package as fallback
-      final offerings = controller.allOfferings.value;
-      Package? fallbackPackage;
-
-      for (final offering in offerings.values) {
-        if (offering.availablePackages.isNotEmpty) {
-          fallbackPackage = offering.availablePackages.first;
-          break;
-        }
-      }
-
-      if (fallbackPackage != null) {
-        controller.purchasePackage(fallbackPackage);
-      } else {
-        // Show error message
-        Get.snackbar(
-          "Error",
-          "No subscription packages available. Please try again later.",
-          snackPosition: SnackPosition.BOTTOM,
-        );
-      }
-    }
+  void _showError(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
-  Package? _findMatchingPackage(String planId) {
-    final offerings = controller.allOfferings.value;
+  void _openTermsOfService() {
+    debugPrint("Open Terms of Service");
+  }
 
-    // Debug: Print available packages
-    debugPrint("Looking for planId: $planId");
-    debugPrint("Available offerings: ${offerings.keys.join(", ")}");
-
-    for (final offering in offerings.values) {
-      debugPrint("Checking offering: ${offering.identifier}");
-      for (final package in offering.availablePackages) {
-        debugPrint("  Package ID: ${package.identifier}");
-        debugPrint("  Product ID: ${package.storeProduct.identifier}");
-
-        // Try multiple matching strategies
-        if (package.storeProduct.identifier.contains(planId.toLowerCase()) ||
-            package.identifier.contains(planId.toLowerCase()) ||
-            package.storeProduct.identifier.toLowerCase() == planId.toLowerCase() ||
-            package.identifier.toLowerCase() == planId.toLowerCase() ||
-            package.storeProduct.identifier.toLowerCase().contains(planId.toLowerCase()) ||
-            package.identifier.toLowerCase().contains(planId.toLowerCase())) {
-          debugPrint("  ✓ Match found!");
-          return package;
-        }
-      }
-    }
-
-    // If no exact match, try to get any available package as fallback
-    debugPrint("No exact match found, trying fallback...");
-    for (final offering in offerings.values) {
-      if (offering.availablePackages.isNotEmpty) {
-        final package = offering.availablePackages.first;
-        debugPrint("Using fallback package: ${package.identifier}");
-        return package;
-      }
-    }
-
-    debugPrint("No packages found at all!");
-    return null;
-  }}
+  void _openPrivacyPolicy() {
+    debugPrint("Open Privacy Policy");
+  }
+}

@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:betwise_app/core/dependency/get_it_injection.dart';
 import 'package:betwise_app/service/api_service.dart';
 import 'package:betwise_app/service/api_url.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 
 class GlobalController extends GetxController{
   final ApiClient apiClient = serviceLocator();
@@ -47,7 +51,24 @@ class GlobalController extends GetxController{
     super.onReady();
   }*/
 }
+Future<void> _configureSDK() async {
+  await Purchases.setLogLevel(LogLevel.debug);
 
+  PurchasesConfiguration? configuration;
+
+  if (Platform.isAndroid) {
+    // configure for Google Play store
+  } else if (Platform.isIOS) {
+    configuration = PurchasesConfiguration("app1_aabXtFgRNkZHRozEDBIpbOpCTy");
+  }
+
+  if (configuration != null) {
+    await Purchases.configure(configuration);
+  }
+
+  final paywallResult = await RevenueCatUI.presentPaywallIfNeeded("Pro");
+  log('Paywall result: $paywallResult');
+}
 
 class CheckActive {
   final int? statusCode;

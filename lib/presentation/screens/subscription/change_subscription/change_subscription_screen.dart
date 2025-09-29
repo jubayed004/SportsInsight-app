@@ -4,128 +4,140 @@ import 'package:betwise_app/core/route/routes.dart';
 import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
 import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
 import 'package:betwise_app/presentation/screens/no_internet/no_data_card.dart';
-import 'package:betwise_app/presentation/screens/no_internet/no_internet_card.dart';
-import 'package:betwise_app/presentation/screens/subscription/change_subscription/widgets/custom_tabbar.dart';
-import 'package:betwise_app/presentation/screens/subscription/change_subscription/widgets/subscription_plan_view.dart';
+import 'package:betwise_app/presentation/screens/subscription/controller/subscription_controller.dart';
+import 'package:betwise_app/presentation/screens/subscription/widgets/subscription_plan_view.dart';
 import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
 import 'package:betwise_app/utils/app_colors/app_colors.dart';
-import 'package:betwise_app/utils/app_const/app_const.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
-import '../../profile/model/profile_model.dart';
 import '../model/subscription_model.dart';
 
 class ChangeSubscriptionScreen extends StatefulWidget {
   const ChangeSubscriptionScreen({super.key});
 
   @override
-  _ChangeSubscriptionScreenState createState() => _ChangeSubscriptionScreenState();
+  State<ChangeSubscriptionScreen> createState() => _ChangeSubscriptionScreenState();
 }
 
-class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> with TickerProviderStateMixin {
-  final controller = GetControllers.instance.getSubscriptionController();
-  late TabController _tabController;
-  late TabController _tabController1;
+class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> {
+  late final SubscriptionController controller;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
-    _tabController1 = TabController(length: 1, vsync: this); // Only Monthly
-
-    // Initialize RevenueCat data
-    _initializeRevenueCat();
+    controller = GetControllers.instance.getSubscriptionController();
+    _initializeData();
   }
 
-  void _initializeRevenueCat() async {
-    await Future.wait([
-      controller.getSubscription(monthly: 'monthly'),
-      controller.fetchSubscription(),
-      controller.fetchCustomerInfo(),
-    ]);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    _tabController1.dispose();
-    super.dispose();
+  Future<void> _initializeData() async {
+    await controller.refreshSubscriptionData();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          backgroundColor: Colors.white,
-          centerTitle: true,
-          title: CustomText(
-            text: "Change Subscription",
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
-          leading: CustomBackButton(
-            onTap: () {
-              AppRouter.route.pop();
-            },
-          )),
       backgroundColor: Colors.white,
-      body: Obx(() {
-        // Show loading if either API or RevenueCat is loading
-        if (controller.subscription.value == Status.loading ||
-            controller.isLoading.value) {
-          return Center(
-            child: SpinKitCircle(
-              color: AppColors.primaryColor,
-              size: 40.0,
-            ),
-          );
-        }
-
-        // Show current subscription info if user has RevenueCat subscription
-        if (controller.hasActiveSubscription) {
-          return _buildCurrentSubscriptionInfo();
-        }
-
-        // Handle API subscription status for non-RevenueCat users
-        switch (controller.subscription.value) {
-          case Status.internetError:
-            return NoInternetCard(onTap: () => controller.getSubscription(monthly: ''));
-          case Status.noDataFound:
-            return Center(
-                child: NoDataCard(onTap: () => controller.getSubscription(monthly: '')));
-          case Status.error:
-            return ErrorCard(onTap: () => controller.getSubscription(monthly: ''));
-          case Status.completed:
-            return _buildSubscriptionPlansView();
-          default:
-            return _buildSubscriptionPlansView();
-        }
-      }),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        title: const CustomText(
+          text: "Change Subscription",
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),
+        leading: CustomBackButton(
+          onTap: () => AppRouter.route.pop(),
+        ),
+      ),
+      body: Obx(() => _buildBody()),
     );
   }
 
-  Widget _buildCurrentSubscriptionInfo() {
+  Widget _buildBody() {
+    if (controller.isLoading.value) {
+      return _buildLoadingView();
+    }
+
+    // Show current subscription info if user has RevenueCat subscription
+    if (controller.hasActiveRevenueCatSubscription) {
+      return _buildCurrentSubscriptionView();
+    }
+
+    // Handle different status states
+    switch (controller.status.value) {
+      case SubscriptionStatus.error:
+        return _buildErrorView();
+      case SubscriptionStatus.noSubscription:
+      case SubscriptionStatus.activeAPI:
+        return _buildSubscriptionPlansView();
+      default:
+        return _buildSubscriptionPlansView();
+    }
+  }
+
+  Widget _buildLoadingView() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SpinKitCircle(
+            color: AppColors.primaryColor,
+            size: 40.0,
+          ),
+          const Gap(16),
+          const Text(
+            "Loading subscription options...",
+            style: TextStyle(color: Colors.black54),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildErrorView() {
+    return Center(
+      child: ErrorCard(
+        onTap: _initializeData,
+        text: controller.errorMessage.value.isNotEmpty
+            ? controller.errorMessage.value
+            : "Unable to load subscription plans",
+      ),
+    );
+  }
+
+  Widget _buildCurrentSubscriptionView() {
     final entitlement = controller.activeEntitlement;
     final daysRemaining = controller.getDaysRemaining();
-    final expirationDate = controller.getFormattedDate(entitlement?.expirationDate);
+    final expirationDate = controller.getFormattedExpirationDate();
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       child: Column(
         children: [
-          // Current Subscription Card
+          // Current subscription card
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [AppColors.primaryColor, AppColors.primaryColor.withOpacity(0.8)],
+                colors: [
+                  AppColors.primaryColor,
+                  AppColors.primaryColor.withOpacity(0.8),
+                ],
               ),
               borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primaryColor.withOpacity(0.3),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Column(
               children: [
@@ -141,26 +153,36 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
                 ),
                 const Gap(8),
                 Text(
-                  daysRemaining,
+                  controller.getSubscriptionType(),
                   style: const TextStyle(
                     fontSize: 16,
                     color: Colors.white,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 const Gap(8),
                 Text(
-                  "Expires: $expirationDate",
+                  daysRemaining,
                   style: const TextStyle(
                     fontSize: 14,
+                    color: Colors.white,
+                  ),
+                ),
+                const Gap(4),
+                Text(
+                  "Renews: $expirationDate",
+                  style: const TextStyle(
+                    fontSize: 12,
                     color: Colors.white70,
                   ),
                 ),
               ],
             ),
           ),
-          const Gap(24),
 
-          // Information Card
+          const Gap(32),
+
+          // Information card
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(16),
@@ -171,19 +193,21 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
             ),
             child: Column(
               children: [
-                Icon(Icons.info_outline, color: Colors.blue[700], size: 32),
+                Icon(Icons.info_outline, color: Colors.blue[700], size: 28),
                 const Gap(12),
                 Text(
                   "Subscription Management",
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: Colors.blue[700],
                   ),
                 ),
                 const Gap(8),
                 Text(
-                  "Your subscription is managed through the app store. To change or cancel your subscription, please use the store settings.",
+                  "Your subscription is managed through the app store. To change your plan, "
+                      "you can cancel your current subscription and purchase a new one, or upgrade "
+                      "directly through the store.",
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.blue[600],
@@ -197,286 +221,377 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> wit
 
           const Gap(24),
 
-          // Action Buttons
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () => controller.launchManageSubscriptions(),
-              icon: const Icon(Icons.settings),
-              label: const Text("Manage in App Store"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryColor,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+          // Action buttons
+          Column(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => controller.launchManageSubscriptions(),
+                  icon: const Icon(Icons.settings),
+                  label: const Text("Manage in App Store"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primaryColor,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
 
-          const Gap(12),
+              const Gap(12),
 
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () {
-                // Show available subscription options
-                AppRouter.route.pushNamed(RoutePath.subscriptionScreen);
-              },
-              icon: const Icon(Icons.swap_horiz),
-              label: const Text("View Other Plans"),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.primaryColor,
-                side: BorderSide(color: AppColors.primaryColor),
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () => AppRouter.route.pushNamed(RoutePath.subscriptionScreen),
+                  icon: const Icon(Icons.swap_horiz),
+                  label: const Text("View Available Plans"),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.primaryColor,
+                    side: BorderSide(color: AppColors.primaryColor),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
                 ),
               ),
-            ),
+
+              const Gap(16),
+
+              // Restore purchases
+              Obx(() => SizedBox(
+                width: double.infinity,
+                child: TextButton.icon(
+                  onPressed: controller.isRestoring.value
+                      ? null
+                      : () => _restorePurchases(),
+                  icon: controller.isRestoring.value
+                      ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                      : const Icon(Icons.refresh),
+                  label: Text(
+                      controller.isRestoring.value
+                          ? "Restoring..."
+                          : "Restore Purchases"
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.grey[600],
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                ),
+              )),
+            ],
           ),
-
-          const Gap(12),
-
-          Obx(() => SizedBox(
-            width: double.infinity,
-            child: TextButton.icon(
-              onPressed: controller.isRestoring.value
-                  ? null
-                  : () => controller.restorePurchases(),
-              icon: controller.isRestoring.value
-                  ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-                  : const Icon(Icons.refresh),
-              label: Text(controller.isRestoring.value ? "Restoring..." : "Restore Purchases"),
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.grey[600],
-                padding: const EdgeInsets.symmetric(vertical: 16),
-              ),
-            ),
-          )),
         ],
       ),
     );
   }
 
   Widget _buildSubscriptionPlansView() {
-    final List<SubscriptionPlanItem> data = controller.typeModel.value.data?.subscriptionPlans ?? [];
+    final plans = controller.typeModel.value.data?.subscriptionPlans ?? [];
+    final packages = controller.availablePackages;
+
+    if (plans.isEmpty && packages.isEmpty) {
+      return Center(
+        child: NoDataCard(
+          onTap: _initializeData,
+          text: "No subscription plans available",
+        ),
+      );
+    }
 
     return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.only(top: 24.0, left: 14, right: 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CustomTabbar(
-                  tabController: _tabController1,
-                  tabLabels: ["Monthly"],
-                ),
-                const Gap(40),
-                Text(
-                  "Choose Your Plan",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 22),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  "Personalized insights for smarter decisions.",
-                  style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14, color: Colors.grey[700]),
-                  textAlign: TextAlign.center,
-                ),
-
-              ],
-            ),
-            SizedBox(
-              height: (MediaQuery.of(context).size.height / 2) + 100,
-              child: TabBarView(
-                physics: const NeverScrollableScrollPhysics(),
-                controller: _tabController1,
-                children: [
-                  SizedBox(
-                    height: (MediaQuery.of(context).size.height / 2) + 100,
-                    child: Column(
-                      children: [
-                        const Gap(24),
-                        CustomTabbar(
-                          tabController: _tabController,
-                          tabLabels: [
-                            (data[0].subscriptionType ?? ""),
-                            (data[1].subscriptionType ?? ""),
-                            (data[2].subscriptionType ?? ""),
-                          ],
-                        ),
-                        const Gap(24),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height / 2,
-                          child: TabBarView(
-                            physics: const NeverScrollableScrollPhysics(),
-                            controller: _tabController,
-                            children: [
-                              _buildRevenueCatPlanView(data[0] ?? SubscriptionPlanItem()),
-                              _buildRevenueCatPlanView(data[1] ?? SubscriptionPlanItem()),
-                              _buildRevenueCatPlanView(data[2] ?? SubscriptionPlanItem()),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            )
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRevenueCatPlanView(SubscriptionPlanItem planData) {
-    final package = _findMatchingPackage(planData.subscriptionType ?? "");
-
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8),
-      padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        color: Color(0xFFAFF9BA),
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-      ),
+      padding: const EdgeInsets.all(20),
       child: Column(
         children: [
-          Text(
-            planData.duration ?? "",
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          const Gap(8),
-          Text(
-            package?.storeProduct.priceString ?? "\$${planData.price ?? 0}",
-            style: const TextStyle(
+          // Header
+          const Text(
+            "Choose Your New Plan",
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: Colors.black87,
             ),
+            textAlign: TextAlign.center,
           ),
-          const Gap(16),
-          Expanded(
-            child: ListView.builder(
-              itemCount: planData.features?.length ?? 0,
-              itemBuilder: (context, index) {
-                final feature = planData.features?[index];
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    children: [
-                      Icon(Icons.check, color: AppColors.primaryColor, size: 16),
-                      const Gap(8),
-                      Expanded(
-                        child: Text(
-                          feature ?? "",
-                          style: const TextStyle(fontSize: 14, color: Colors.black),
-                        ),
-                      ),
-                    ],
+
+          const Gap(8),
+
+          Text(
+            "Upgrade or change your subscription plan",
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.grey[600],
+            ),
+            textAlign: TextAlign.center,
+          ),
+
+          const Gap(32),
+
+          // Current plan indicator (if user has API subscription)
+          if (controller.hasActiveAPISubscription) ...[
+            _buildCurrentPlanIndicator(),
+            const Gap(24),
+          ],
+
+          // Subscription plans
+          if (plans.isNotEmpty)
+            _buildAPIPlans(plans)
+          else
+            _buildRevenueCatPlans(packages),
+
+          const Gap(32),
+
+          // Disclaimer
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.amber[50],
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.amber[200]!),
+            ),
+            child: Column(
+              children: [
+                Icon(Icons.warning_amber, color: Colors.amber[700]),
+                const Gap(8),
+                Text(
+                  "Important Notice",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.amber[700],
                   ),
-                );
-              },
+                ),
+                const Gap(4),
+                Text(
+                  "When you change your subscription, your new plan will take effect immediately. "
+                      "Your previous subscription will be canceled and you'll be charged for the new plan.",
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.amber[700],
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
           ),
-          const Gap(16),
-          Obx(() => SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: controller.isPurchasing.value
-                  ? null
-                  : () => _handleSubscriptionChange(package, planData),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryColor,
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              child: controller.isPurchasing.value
-                  ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                ),
-              )
-                  : Text(
-                package == null ? "Not Available" : "Change to This Plan",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          )),
         ],
       ),
     );
   }
 
-  void _handleSubscriptionChange(Package? package, dynamic planData) async {
-    if (package != null) {
-      // Show confirmation dialog
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text("Change Subscription"),
-          content: const Text("By upgrading your subscription, your current plan will be replaced with the new one. Don’t worry—you’ll get all the benefits of your new plan right away!"),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text("Cancel"),
+  Widget _buildCurrentPlanIndicator() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.green[50],
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.green[200]!),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.check_circle, color: Colors.green[600]),
+          const Gap(12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Current Plan",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.green[700],
+                  ),
+                ),
+                const Gap(2),
+                Text(
+                  "API Subscription - Active",
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.green[600],
+                  ),
+                ),
+              ],
             ),
-            ElevatedButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text("Continue"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAPIPlans(List<SubscriptionPlanItem> plans) {
+    return Column(
+      children: plans.asMap().entries.map((entry) {
+        final index = entry.key;
+        final plan = entry.value;
+        final package = controller.findMatchingPackage(plan.subscriptionType ?? "");
+
+        return Container(
+          margin: EdgeInsets.only(bottom: index < plans.length - 1 ? 16 : 0),
+          child: SubscriptionPlanCard(
+            plan: plan,
+            package: package,
+            controller: controller,
+            isPopular: index == 1,
+            onPurchase: () => _handlePlanChange(package, plan),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildRevenueCatPlans(List<Package> packages) {
+    return Column(
+      children: packages.asMap().entries.map((entry) {
+        final index = entry.key;
+        final package = entry.value;
+
+        return Container(
+          margin: EdgeInsets.only(bottom: index < packages.length - 1 ? 16 : 0),
+          child: SubscriptionPlanCard(
+            package: package,
+            controller: controller,
+            isPopular: index == 1,
+            onPurchase: () => _handlePlanChange(package, null),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Future<void> _handlePlanChange(Package? package, SubscriptionPlanItem? plan) async {
+    if (package == null) {
+      _showError("This plan is currently unavailable");
+      return;
+    }
+
+    final confirmed = await _showChangeConfirmationDialog(package);
+    if (!confirmed) return;
+
+    final success = await controller.purchasePackage(package);
+    if (success && mounted) {
+      _showSuccessDialog();
+    }
+  }
+
+  Future<bool> _showChangeConfirmationDialog(Package package) async {
+    return await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Change Subscription"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text("Are you sure you want to change your subscription?"),
+            const Gap(12),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.grey[100],
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "New Plan: ${package.storeProduct.title}",
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  Text("Price: ${package.storeProduct.priceString}"),
+                ],
+              ),
             ),
           ],
         ),
-      );
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryColor,
+            ),
+            child: const Text(
+              "Continue",
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    ) ?? false;
+  }
 
-      if (confirmed == true) {
-        await controller.purchasePackage(package);
-      }
-    } else {
-      Get.snackbar(
-        "Error",
-        "This subscription plan is not available through RevenueCat.",
-        snackPosition: SnackPosition.BOTTOM,
+  void _showAvailablePlans() {
+    // Navigate to subscription screen to show available plans
+    AppRouter.route.pushNamed(RoutePath.subscriptionScreen);
+  }
+
+  Future<void> _restorePurchases() async {
+    final success = await controller.restorePurchases();
+    if (success && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Purchases restored successfully!"),
+          backgroundColor: Colors.green,
+        ),
       );
     }
   }
 
-  Package? _findMatchingPackage(String planId) {
-    final offerings = controller.allOfferings.value;
+  void _showSuccessDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: Row(
+          children: [
+            Icon(Icons.check_circle, color: Colors.green[600]),
+            const Gap(8),
+            const Text("Success!"),
+          ],
+        ),
+        content: const Text(
+            "Your subscription has been changed successfully. "
+                "You now have access to all features of your new plan."
+        ),
+        actions: [
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              AppRouter.route.goNamed(RoutePath.navigationPage);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryColor,
+            ),
+            child: const Text(
+              "Continue",
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
-    for (final offering in offerings.values) {
-      for (final package in offering.availablePackages) {
-        if (package.storeProduct.identifier.contains(planId) ||
-            package.identifier.contains(planId) ||
-            package.storeProduct.identifier == planId ||
-            package.identifier == planId) {
-          return package;
-        }
-      }
-    }
-    return null;
+  void _showError(String message) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 }

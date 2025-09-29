@@ -8,7 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 class ErrorCard extends StatelessWidget {
-  const ErrorCard({super.key, required this.onTap, this.text});
+  const ErrorCard({super.key, required this.onTap, this.text,});
   final VoidCallback onTap;
   final String? text;
 
@@ -22,7 +22,7 @@ class ErrorCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const Gap(24),
-            text != null?CustomText(text: text??"", fontWeight: FontWeight.w600, fontSize: 16.sp):
+            text != null ? CustomText(text: text ?? "", fontWeight: FontWeight.w600, fontSize: 16.sp):
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
