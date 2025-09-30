@@ -38,7 +38,7 @@ class _NavigationPageState extends State<NavigationPage> {
         ],
       ),
       bottomNavigationBar: SafeArea(
-        bottom: false,
+       top: false,
         child: Container(
           padding: EdgeInsets.only(bottom: 20,top: 6),
           decoration: BoxDecoration(

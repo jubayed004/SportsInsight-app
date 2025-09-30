@@ -377,7 +377,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 animationSrc: "assets/images/warning.png",
                                 context: context,
                                 title: "Warning",
-                                subtitle: "Are you sure you want to change your subscription plan?",
+                                subtitle: "Are you sure you want to Log Out?",
                                 actionButton: [
                                   CustomButton(
                                     width: double.infinity,

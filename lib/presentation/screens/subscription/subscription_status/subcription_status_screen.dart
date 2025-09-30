@@ -32,10 +32,13 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
   }
 
   Future<void> _initializeData() async {
-    await Future.wait([
-      controller.refreshSubscriptionData(),
-      profileController.getProfile(),
-    ]);
+    // Defer to avoid setState during build
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future.wait([
+        controller.refreshSubscriptionData(),
+        //profileController.getProfile(),
+      ]);
+    });
   }
 
   @override
@@ -260,6 +263,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
+            maxLines: 2,
             label,
             style: TextStyle(
               fontSize: 14,

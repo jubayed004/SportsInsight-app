@@ -49,10 +49,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
       curve: Curves.easeInOut,
     ));
 
-    // ✅ Safe: call initialize after first frame
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _initializeScreen();
-    });
+    _initializeScreen();
   }
 
   @override
@@ -62,16 +59,23 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   }
 
   Future<void> _initializeScreen() async {
-    // Check if user already has active subscription
-    if (controller.hasActiveSubscription) {
-      _navigateToMain();
-      return;
-    }
+    // Defer initialization until after the current build phase
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // Refresh subscription data
+      await controller.refreshSubscriptionData();
 
-    await controller.refreshSubscriptionData();
-    if (mounted) {
-      _animationController.forward();
-    }
+      if (!mounted) return;
+
+      // Check if user already has active subscription after refresh
+      if (controller.hasActiveSubscription) {
+        _navigateToMain();
+        return;
+      }
+
+      if (mounted) {
+        _animationController.forward();
+      }
+    });
   }
 
   void _navigateToMain() {
@@ -114,14 +118,17 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   }
 
   Widget _buildBody() {
+    // Handle loading state
     if (controller.isLoading.value && !controller.isInitialized.value) {
       return _buildLoadingView();
     }
 
+    // Handle active subscription
     if (controller.hasActiveSubscription) {
       return ActiveSubscriptionView(controller: controller);
     }
 
+    // Handle different status states
     switch (controller.status.value) {
       case SubscriptionStatus.error:
         return _buildErrorView();
@@ -192,13 +199,19 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Column(
           children: [
+            // Header
             const SubscriptionHeader(),
             const Gap(32),
+
+            // Subscription Plans
             if (plans.isNotEmpty)
               _buildAPIPlans(plans)
             else
               _buildRevenueCatPlans(packages),
+
             const Gap(24),
+
+            // Footer
             _buildFooter(),
           ],
         ),
@@ -211,8 +224,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
       children: plans.asMap().entries.map((entry) {
         final index = entry.key;
         final plan = entry.value;
-        final package =
-        controller.findMatchingPackage(plan.subscriptionType ?? "");
+        final package = controller.findMatchingPackage(plan.subscriptionType ?? "");
 
         return Container(
           margin: EdgeInsets.only(bottom: index < plans.length - 1 ? 16 : 0),
@@ -220,7 +232,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
             plan: plan,
             package: package,
             controller: controller,
-            isPopular: index == 1,
+            isPopular: index == 1, // Make middle plan popular
             onPurchase: () => _handlePurchase(package, plan),
           ),
         );
@@ -239,7 +251,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
           child: SubscriptionPlanCard(
             package: package,
             controller: controller,
-            isPopular: index == 1,
+            isPopular: index == 1, // Make middle plan popular
             onPurchase: () => _handlePurchase(package, null),
           ),
         );
@@ -250,6 +262,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   Widget _buildFooter() {
     return Column(
       children: [
+        // Terms and Privacy
         Wrap(
           alignment: WrapAlignment.center,
           children: [
@@ -287,6 +300,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
           ],
         ),
         const Gap(16),
+
+        // Subscription info
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
@@ -328,8 +343,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
     );
   }
 
-  Future<void> _handlePurchase(
-      Package? package, SubscriptionPlanItem? plan) async {
+  Future<void> _handlePurchase(Package? package, SubscriptionPlanItem? plan) async {
     if (package == null) {
       _showError("This plan is currently unavailable. Please try again later.");
       return;
@@ -348,7 +362,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
         title: const Text("Restore Purchases"),
         content: const Text(
             "This will restore any previous purchases you made with this Apple ID or Google account. "
-                "Make sure you're signed in with the same account you used for the original purchase."),
+                "Make sure you're signed in with the same account you used for the original purchase."
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -373,12 +388,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
               height: 16,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                valueColor:
-                AlwaysStoppedAnimation<Color>(Colors.white),
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
               ),
             )
-                : const Text("Restore",
-                style: TextStyle(color: Colors.white)),
+                : const Text("Restore", style: TextStyle(color: Colors.white)),
           )),
         ],
       ),
@@ -387,6 +400,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
 
   void _showError(String message) {
     if (!mounted) return;
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
@@ -397,10 +411,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   }
 
   void _openTermsOfService() {
+    // Implement terms of service link
     debugPrint("Open Terms of Service");
   }
 
   void _openPrivacyPolicy() {
+    // Implement privacy policy link
     debugPrint("Open Privacy Policy");
   }
 }

@@ -246,7 +246,7 @@ class _ChangeSubscriptionScreenState extends State<ChangeSubscriptionScreen> {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
-                  onPressed: () => AppRouter.route.pushNamed(RoutePath.subscriptionScreen),
+                  onPressed: () => _showAvailablePlans(),
                   icon: const Icon(Icons.swap_horiz),
                   label: const Text("View Available Plans"),
                   style: OutlinedButton.styleFrom(
