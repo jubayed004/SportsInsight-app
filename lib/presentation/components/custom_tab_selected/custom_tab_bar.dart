@@ -1,4 +1,4 @@
-import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
+import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 

@@ -1,8 +1,8 @@
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
+import 'package:vetbets_app/presentation/widget/back_button/back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easy_faq/flutter_easy_faq.dart';
 import 'package:gap/gap.dart';

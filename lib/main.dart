@@ -1,35 +1,37 @@
 import 'dart:io';
 
-import 'package:betwise_app/helper/local_db/local_db.dart';
-import 'package:device_preview/device_preview.dart';
-import 'package:flutter/foundation.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:purchases_flutter/purchases_flutter.dart'; // 👈 RevenueCat SDK
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 import 'core/dependency/get_it_injection.dart';
-import 'core/dependency/getx_injection.dart';
 import 'core/route/routes.dart';
 import 'helper/device_utils/device_utils.dart';
+import 'helper/local_db/local_db.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   DeviceUtils.lockDevicePortrait();
 
   initDependencies();
+ 
+  // RevenueCat live API key
+  final liveApiKey = Platform.isAndroid
+      ? "goog_DbOWCMALsgmNYGlEHmLZgzXaSHs"
+      : "appl_nYLLCBSTjmTqLdIRyRyBklOCcVB";
 
-  // 👇 RevenueCat setup
-  final testApiKey = Platform.isAndroid? "goog_DbOWCMALsgmNYGlEHmLZgzXaSHs" : "appl_nYLLCBSTjmTqLdIRyRyBklOCcVB"; // replace with your test key
-  const liveApiKey = "appl_live_xxxxxxxxxxxxx";
-
-  final apiKey = kReleaseMode ? liveApiKey : testApiKey;
+  // Configure RevenueCat
   DBHelper dbHelper = DBHelper();
-  await Purchases.configure(
-    PurchasesConfiguration(apiKey)..appUserID = await dbHelper.getUserId()
-  );
+  String userId = await dbHelper.getUserId();
+  await Purchases.configure(PurchasesConfiguration(liveApiKey)..appUserID = userId);
 
-  // 👇 Optional: listen to subscription updates
+  // Fetch initial customer info
+  final customerInfo = await Purchases.getCustomerInfo();
+  debugPrint("🔹 Initial Customer Info: $customerInfo");
+
+  // Listen for subscription updates
   Purchases.addCustomerInfoUpdateListener((customerInfo) {
     debugPrint("🔔 RevenueCat Customer Info Updated: $customerInfo");
   });

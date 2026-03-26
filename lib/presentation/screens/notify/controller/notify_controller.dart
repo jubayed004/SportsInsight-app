@@ -1,11 +1,11 @@
 
 
-import 'package:betwise_app/core/dependency/get_it_injection.dart';
-import 'package:betwise_app/helper/toast_message/toast_message.dart';
+import 'package:vetbets_app/core/dependency/get_it_injection.dart';
+import 'package:vetbets_app/helper/toast_message/toast_message.dart';
 
-import 'package:betwise_app/presentation/screens/notify/model/notify_model.dart';
-import 'package:betwise_app/service/api_service.dart';
-import 'package:betwise_app/service/api_url.dart';
+import 'package:vetbets_app/presentation/screens/notify/model/notify_model.dart';
+import 'package:vetbets_app/service/api_service.dart';
+import 'package:vetbets_app/service/api_url.dart';
 import 'package:flutter/widgets.dart';
 
 import 'package:get/get.dart';

@@ -1,16 +1,16 @@
 
 
 
-import 'package:betwise_app/presentation/screens/auth/controller/auth_controller.dart';
-import 'package:betwise_app/presentation/screens/faq/controller/faq_controller.dart';
-import 'package:betwise_app/presentation/screens/home/controller/home_controller.dart';
-import 'package:betwise_app/presentation/screens/nav/controller/navigation_controller.dart';
-import 'package:betwise_app/presentation/screens/notify/controller/notify_controller.dart';
-import 'package:betwise_app/presentation/screens/onboarding/controller/onboarding_controller.dart';
-import 'package:betwise_app/presentation/screens/other/controller/other_controller.dart';
-import 'package:betwise_app/presentation/screens/profile/controller/profile_controller.dart';
-import 'package:betwise_app/presentation/screens/search/controller/search_screen_controller.dart';
-import 'package:betwise_app/presentation/screens/subscription/controller/subscription_controller.dart';
+import 'package:vetbets_app/presentation/screens/auth/controller/auth_controller.dart';
+import 'package:vetbets_app/presentation/screens/faq/controller/faq_controller.dart';
+import 'package:vetbets_app/presentation/screens/home/controller/home_controller.dart';
+import 'package:vetbets_app/presentation/screens/nav/controller/navigation_controller.dart';
+import 'package:vetbets_app/presentation/screens/notify/controller/notify_controller.dart';
+import 'package:vetbets_app/presentation/screens/onboarding/controller/onboarding_controller.dart';
+import 'package:vetbets_app/presentation/screens/other/controller/other_controller.dart';
+import 'package:vetbets_app/presentation/screens/profile/controller/profile_controller.dart';
+import 'package:vetbets_app/presentation/screens/search/controller/search_screen_controller.dart';
+import 'package:vetbets_app/presentation/screens/subscription/controller/subscription_controller.dart';
 import 'package:get/get.dart';
 
 import 'global_controller.dart';
@@ -37,13 +37,13 @@ class GetControllers {
     }
     return Get.find<AuthController>();
   }
-
+/*
   GlobalController getGlobalController() {
     if (!Get.isRegistered<GlobalController>()) {
       Get.put(GlobalController());
     }
     return Get.find<GlobalController>();
-  }
+  }*/
 
   OnboardingController getOnboardingController() {
     if (!Get.isRegistered<OnboardingController>()) {

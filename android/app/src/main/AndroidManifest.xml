@@ -6,9 +6,9 @@
     <uses-permission android:name="com.android.vending.BILLING"/>
 
     <application
-        android:label="BetWisePicks"
+        android:label="VetBets"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/launcher_icon">
 
         <activity
             android:name=".MainActivity"

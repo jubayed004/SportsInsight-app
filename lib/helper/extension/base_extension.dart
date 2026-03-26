@@ -1,4 +1,4 @@
-import 'package:betwise_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
 
 extension BasePathExtensions on String {
   String get addBasePath {

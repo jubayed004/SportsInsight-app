@@ -1,4 +1,4 @@
-import 'package:betwise_app/presentation/widget/custom_loader/custom_loader.dart';
+import 'package:vetbets_app/presentation/widget/custom_loader/custom_loader.dart';
 import 'package:flutter/material.dart';
 
 showPopUpLoader({required BuildContext context, Color color = Colors.transparent}) {

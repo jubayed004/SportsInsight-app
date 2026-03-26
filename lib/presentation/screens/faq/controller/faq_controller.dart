@@ -1,9 +1,9 @@
-import 'package:betwise_app/core/dependency/get_it_injection.dart';
-import 'package:betwise_app/helper/local_db/local_db.dart';
-import 'package:betwise_app/presentation/screens/faq/model/faq_model.dart';
-import 'package:betwise_app/service/api_service.dart';
-import 'package:betwise_app/service/api_url.dart';
-import 'package:betwise_app/utils/app_const/app_const.dart';
+import 'package:vetbets_app/core/dependency/get_it_injection.dart';
+import 'package:vetbets_app/helper/local_db/local_db.dart';
+import 'package:vetbets_app/presentation/screens/faq/model/faq_model.dart';
+import 'package:vetbets_app/service/api_service.dart';
+import 'package:vetbets_app/service/api_url.dart';
+import 'package:vetbets_app/utils/app_const/app_const.dart';
 import 'package:get/get.dart';
 
 class FaqController extends GetxController {

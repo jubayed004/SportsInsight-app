@@ -1,4 +1,4 @@
-import 'package:betwise_app/presentation/screens/onboarding/model/onboarding_model.dart';
+import 'package:vetbets_app/presentation/screens/onboarding/model/onboarding_model.dart';
 import 'package:get/get.dart';
 
 class OnboardingController extends GetxController {

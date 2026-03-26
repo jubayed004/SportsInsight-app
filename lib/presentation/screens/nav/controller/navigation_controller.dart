@@ -1,8 +1,8 @@
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/presentation/screens/home/home_screen.dart';
-import 'package:betwise_app/presentation/screens/notify/notify_screen.dart';
-import 'package:betwise_app/presentation/screens/profile/profile_screen.dart';
-import 'package:betwise_app/presentation/screens/search/search_screen.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/presentation/screens/home/home_screen.dart';
+import 'package:vetbets_app/presentation/screens/notify/notify_screen.dart';
+import 'package:vetbets_app/presentation/screens/profile/profile_screen.dart';
+import 'package:vetbets_app/presentation/screens/search/search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

@@ -24,8 +24,6 @@ class RoutePath{
   static const String termsOfCondition = 'termsOfCondition';
   static const String helpFaqScreen = 'helpFaqScreen';
   static const String subscriptionScreen = 'subscriptionScreen';
-  static const String subscriptionStatusScreen = 'subscriptionStatusScreen';
-  static const String changeSubscriptionScreen = 'changeSubscriptionScreen';
   static const String paymentWebViewScreen = 'paymentWebViewScreen';
 
 

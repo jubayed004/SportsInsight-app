@@ -1,10 +1,10 @@
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/helper/image/network_image.dart';
-import 'package:betwise_app/utils/app_colors/app_colors.dart';
-import 'package:betwise_app/utils/app_const/app_const.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/helper/image/network_image.dart';
+import 'package:vetbets_app/utils/app_colors/app_colors.dart';
+import 'package:vetbets_app/utils/app_const/app_const.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -78,7 +78,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
               ],
             ),
           )),
-          Text("Welcome to BetWisePicks", style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400))
+          Text("Welcome to VetBets", style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400))
         ],
       ),
 

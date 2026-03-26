@@ -1,13 +1,13 @@
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
-import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/components/custom_text_field/custom_text_field.dart';
-import 'package:betwise_app/presentation/widget/align/custom_align_text.dart';
-import 'package:betwise_app/presentation/widget/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/widget/text_field/custom_text_field.dart';
-import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/presentation/components/custom_button/custom_button.dart';
+import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
+import 'package:vetbets_app/presentation/components/custom_text_field/custom_text_field.dart';
+import 'package:vetbets_app/presentation/widget/align/custom_align_text.dart';
+import 'package:vetbets_app/presentation/widget/custom_text/custom_text.dart';
+import 'package:vetbets_app/presentation/widget/text_field/custom_text_field.dart';
+import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/gestures.dart';
 
 import 'package:flutter/material.dart';
@@ -47,7 +47,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   fontSize: 24.sp,
                 ),
                 CustomText(
-                  text: "Join BetWise Picks today. Get expert insights, win smarter, and stay ahead of the game!",
+                  text: "Join VetBets today. Get expert insights, win smarter, and stay ahead of the game!",
                   color: AppColors.secondTextColor,
                   maxLines: 3,
                 ),

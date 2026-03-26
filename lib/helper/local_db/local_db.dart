@@ -1,7 +1,7 @@
 
-import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/helper/toast_message/toast_message.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/helper/toast_message/toast_message.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../service/api_service.dart';

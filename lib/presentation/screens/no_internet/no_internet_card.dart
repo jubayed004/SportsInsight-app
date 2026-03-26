@@ -1,7 +1,7 @@
-import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
-import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/widget/custom_text/custom_text.dart';
-import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:vetbets_app/presentation/components/custom_button/custom_button.dart';
+import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
+import 'package:vetbets_app/presentation/widget/custom_text/custom_text.dart';
+import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';

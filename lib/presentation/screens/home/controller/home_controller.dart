@@ -1,9 +1,9 @@
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/core/dependency/get_it_injection.dart';
-import 'package:betwise_app/presentation/screens/home/model/home_model.dart';
-import 'package:betwise_app/presentation/widget/custom_post_betwise/custom_post_betwise.dart';
-import 'package:betwise_app/service/api_service.dart';
-import 'package:betwise_app/service/api_url.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/core/dependency/get_it_injection.dart';
+import 'package:vetbets_app/presentation/screens/home/model/home_model.dart';
+import 'package:vetbets_app/presentation/widget/custom_post_betwise/custom_post_betwise.dart';
+import 'package:vetbets_app/service/api_service.dart';
+import 'package:vetbets_app/service/api_url.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';

@@ -1,11 +1,11 @@
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
-import 'package:betwise_app/presentation/screens/no_internet/no_data_card.dart';
-import 'package:betwise_app/presentation/screens/no_internet/no_internet_card.dart';
-import 'package:betwise_app/presentation/widget/back_button/back_button.dart';
-import 'package:betwise_app/utils/app_const/app_const.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
+import 'package:vetbets_app/presentation/screens/no_internet/error_card.dart';
+import 'package:vetbets_app/presentation/screens/no_internet/no_data_card.dart';
+import 'package:vetbets_app/presentation/screens/no_internet/no_internet_card.dart';
+import 'package:vetbets_app/presentation/widget/back_button/back_button.dart';
+import 'package:vetbets_app/utils/app_const/app_const.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';

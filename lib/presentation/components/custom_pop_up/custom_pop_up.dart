@@ -1,6 +1,6 @@
 /*
 
-import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

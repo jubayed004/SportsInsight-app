@@ -1,7 +1,7 @@
 class ApiUrl {
   ApiUrl._();
-  static String base = "http://3.76.70.78:8001";
-  static String networkImage = "http://3.76.70.78:8001/";
+  static String base = "http://3.76.70.78:8005";
+  static String networkImage = "http://3.76.70.78:8005/";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 

@@ -1,5 +1,5 @@
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/presentation/components/custom_image/custom_image.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/presentation/components/custom_image/custom_image.dart';
 import 'package:flutter/material.dart';
 
 void showCustomAnimatedDialog({

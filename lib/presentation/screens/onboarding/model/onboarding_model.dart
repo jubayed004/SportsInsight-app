@@ -1,4 +1,4 @@
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
 
 class OnboardingModel {
   String image;

@@ -1,4 +1,4 @@
-import 'package:betwise_app/model/basic/language_model.dart';
+import 'package:vetbets_app/model/basic/language_model.dart';
 
 class AppConstants {
 

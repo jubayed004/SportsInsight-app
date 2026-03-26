@@ -1,5 +1,5 @@
 /*
-import 'package:betwise_app/helper/image/network_image.dart';
+import 'package:vetbets_app/helper/image/network_image.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

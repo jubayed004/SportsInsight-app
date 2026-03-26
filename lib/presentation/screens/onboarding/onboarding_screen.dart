@@ -1,10 +1,10 @@
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/presentation/components/custom_button/custom_button.dart';
-import 'package:betwise_app/presentation/components/custom_image/custom_image.dart';
-import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
-import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/presentation/components/custom_button/custom_button.dart';
+import 'package:vetbets_app/presentation/components/custom_image/custom_image.dart';
+import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
+import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';

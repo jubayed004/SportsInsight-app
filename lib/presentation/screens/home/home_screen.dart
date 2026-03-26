@@ -1,12 +1,12 @@
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/presentation/components/custom_text/custom_text.dart';
-import 'package:betwise_app/presentation/screens/no_internet/error_card.dart';
-import 'package:betwise_app/presentation/widget/custom_post_betwise/custom_post_betwise.dart';
-import 'package:betwise_app/service/api_url.dart';
-import 'package:betwise_app/utils/app_colors/app_colors.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
+import 'package:vetbets_app/presentation/screens/no_internet/error_card.dart';
+import 'package:vetbets_app/presentation/widget/custom_post_betwise/custom_post_betwise.dart';
+import 'package:vetbets_app/service/api_url.dart';
+import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'package:flutter/material.dart';
@@ -20,13 +20,13 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'model/home_model.dart';
 import 'widget/home_app_bar.dart';
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/custom_assets/assets.gen.dart';
-import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/helper/image/network_image.dart';
-import 'package:betwise_app/utils/app_colors/app_colors.dart';
-import 'package:betwise_app/utils/app_const/app_const.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/helper/image/network_image.dart';
+import 'package:vetbets_app/utils/app_colors/app_colors.dart';
+import 'package:vetbets_app/utils/app_const/app_const.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
@@ -121,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 );
                               } ),
                                Text(
-                                "Welcome to BetWisePicks",
+                                "Welcome to VetBets",
                                 style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400),
                               ),
                             ],

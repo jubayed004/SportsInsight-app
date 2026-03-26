@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:betwise_app/core/dependency/get_it_injection.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/helper/local_db/local_db.dart';
-import 'package:betwise_app/helper/toast_message/toast_message.dart';
-import 'package:betwise_app/presentation/screens/profile/model/givefeedback_model.dart';
-import 'package:betwise_app/presentation/screens/profile/model/profile_model.dart';
-import 'package:betwise_app/service/api_service.dart';
-import 'package:betwise_app/service/api_url.dart';
-import 'package:betwise_app/utils/app_const/app_const.dart';
+import 'package:vetbets_app/core/dependency/get_it_injection.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/helper/local_db/local_db.dart';
+import 'package:vetbets_app/helper/toast_message/toast_message.dart';
+import 'package:vetbets_app/presentation/screens/profile/model/givefeedback_model.dart';
+import 'package:vetbets_app/presentation/screens/profile/model/profile_model.dart';
+import 'package:vetbets_app/service/api_service.dart';
+import 'package:vetbets_app/service/api_url.dart';
+import 'package:vetbets_app/utils/app_const/app_const.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -25,7 +25,7 @@ class ProfileController extends GetxController {
   final Rx<ProfileModel> profile = ProfileModel().obs;
   final RxBool isAdmin = false.obs;
 
-  Future<void> getProfile() async{
+  Future<bool> getProfile() async{
     loadingMethod(Status.completed);
     try{
       loadingMethod(Status.loading);
@@ -38,6 +38,12 @@ class ProfileController extends GetxController {
         number = TextEditingController(text: newData.data?.phoneNumber?? "");
 
         loadingMethod(Status.completed);
+        final isSubscribed = profile.value.data?.isSubscribed ?? false;
+
+        // ✅ Cache subscription status locally whenever we get it from backend
+        await dbHelper.saveMembership(isAlreadySubscribe: isSubscribed);
+
+        return isSubscribed;
       } else {
         if (response.statusCode == 503) {
           loadingMethod(Status.internetError);
@@ -46,11 +52,20 @@ class ProfileController extends GetxController {
         } else {
           loadingMethod(Status.error);
         }
+
+        // ✅ Fallback: use cached local subscription status when backend fails
+        final cached = await dbHelper.getMembership();
+        debugPrint("⚠️ Backend getProfile failed (${response.statusCode}), using cached subscription: $cached");
+        return cached;
       }
     }catch(e){
       loadingMethod(Status.error);
-    }
 
+      // ✅ Fallback on exception too
+      final cached = await dbHelper.getMembership();
+      debugPrint("⚠️ getProfile exception, using cached subscription: $cached");
+      return cached;
+    }
   }
 
   /// ============================= PUT Profile Update =====================================

@@ -1,13 +1,13 @@
 
-import 'package:betwise_app/controller/get_controllers.dart';
-import 'package:betwise_app/core/dependency/get_it_injection.dart';
-import 'package:betwise_app/core/route/route_path.dart';
-import 'package:betwise_app/core/route/routes.dart';
-import 'package:betwise_app/helper/local_db/local_db.dart';
-import 'package:betwise_app/helper/toast_message/toast_message.dart';
-import 'package:betwise_app/presentation/screens/auth/model/login_model.dart';
-import 'package:betwise_app/service/api_service.dart';
-import 'package:betwise_app/service/api_url.dart';
+import 'package:vetbets_app/controller/get_controllers.dart';
+import 'package:vetbets_app/core/dependency/get_it_injection.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
+import 'package:vetbets_app/helper/local_db/local_db.dart';
+import 'package:vetbets_app/helper/toast_message/toast_message.dart';
+import 'package:vetbets_app/presentation/screens/auth/model/login_model.dart';
+import 'package:vetbets_app/service/api_service.dart';
+import 'package:vetbets_app/service/api_url.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,8 +18,9 @@ class AuthController extends GetxController {
   final ApiClient apiClient = serviceLocator();
   final DBHelper dbHelper = serviceLocator();
 
-  final globalController = GetControllers.instance.getGlobalController();
-  final subcripotion = GetControllers.instance.getSubscriptionController();
+  // final globalController = GetControllers.instance.getGlobalController();
+  final subscription = GetControllers.instance.getSubscriptionController();
+  final profile = GetControllers.instance.getProfileController();
 
   /// ============================= Login Account =====================================
   RxBool loginLoading = false.obs;
@@ -54,8 +55,13 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value) async {
           loginMethod(false);
+          await profile.getProfile().then((value){
+            if(value){
               AppRouter.route.goNamed(RoutePath.navigationPage);
-
+            }else {
+              AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+            }
+          });
           email.clear();
           password.clear();
         }).onError((error,stack){

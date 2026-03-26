@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:betwise_app/core/network/connection_checker.dart';
-import 'package:betwise_app/helper/local_db/local_db.dart';
-import 'package:betwise_app/model/basic/error_response_model.dart';
-import 'package:betwise_app/utils/logger/logger.dart';
+import 'package:vetbets_app/core/network/connection_checker.dart';
+import 'package:vetbets_app/helper/local_db/local_db.dart';
+import 'package:vetbets_app/model/basic/error_response_model.dart';
+import 'package:vetbets_app/utils/logger/logger.dart';
 
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
