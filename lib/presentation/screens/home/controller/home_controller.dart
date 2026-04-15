@@ -24,7 +24,7 @@ class HomeController extends GetxController {
 
     try {
       final response = await apiClient.get(
-        url: ApiUrl.getAllPost(pageKey: pageKey, yes: yes),
+        url: ApiUrl.getAllPost(pageKey: pageKey),
       );
 
       if (response.statusCode == 200) {

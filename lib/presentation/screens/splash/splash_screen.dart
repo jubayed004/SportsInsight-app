@@ -4,7 +4,7 @@ import 'package:vetbets_app/core/dependency/get_it_injection.dart';
 import 'package:vetbets_app/core/route/route_path.dart';
 import 'package:vetbets_app/core/route/routes.dart';
 import 'package:vetbets_app/helper/local_db/local_db.dart';
-import 'package:vetbets_app/presentation/screens/subscription/controller/subscription_controller.dart';
+
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +24,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   final DBHelper dbHelper = serviceLocator<DBHelper>();
-  late final SubscriptionController subscriptionController;
+
   late final ProfileController profileController;
 
   late AnimationController _animationController;
@@ -35,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-    subscriptionController = GetControllers.instance.getSubscriptionController();
+
     profileController = GetControllers.instance.getProfileController();
     _setupAnimations();
     _startSplashSequence();
@@ -74,13 +74,8 @@ class _SplashScreenState extends State<SplashScreen>
         return;
       }
 
-      await profileController.getProfile().then((value){
-        if(value){
-          AppRouter.route.goNamed(RoutePath.navigationPage);
-        }else {
-          AppRouter.route.goNamed(RoutePath.subscriptionScreen);
-        }
-      });
+      await profileController.getProfile();
+      AppRouter.route.goNamed(RoutePath.navigationPage);
 
     } catch (e) {
       AppRouter.route.goNamed(RoutePath.onboardingScreen);

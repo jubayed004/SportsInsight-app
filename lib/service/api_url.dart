@@ -1,7 +1,7 @@
 class ApiUrl {
   ApiUrl._();
-  static String base = "http://3.76.70.78:8005";
-  static String networkImage = "http://3.76.70.78:8005/";
+  static String base = "https://5p5skt2z-8004.inc1.devtunnels.ms";
+  static String networkImage = "https://5p5skt2z-8004.inc1.devtunnels.ms/";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 
@@ -48,7 +48,8 @@ class ApiUrl {
 
 
   ///User All==================
-  static getAllPost({required int pageKey,required String yes}) => '$base/post/get-all-posts?appUser=$yes&limit=10&page=$pageKey';
+  static getAllPost({required int pageKey}) => '$base/post/get-all-posts?limit=10&page=$pageKey';
+  static getAnalystPost({required String id}) => '$base/post/get-user-single-post?postId=$id';
   static getAllType() => '$base/post/get-all-unique-types';
   static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction, required String yes}){
     return '$base/post/get-all-posts?appUser=$yes&targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=10';

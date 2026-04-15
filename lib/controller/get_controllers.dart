@@ -1,7 +1,5 @@
-
-
-
 import 'package:vetbets_app/presentation/screens/auth/controller/auth_controller.dart';
+import 'package:vetbets_app/presentation/screens/analyst_details/controller/analyst_controller.dart';
 import 'package:vetbets_app/presentation/screens/faq/controller/faq_controller.dart';
 import 'package:vetbets_app/presentation/screens/home/controller/home_controller.dart';
 import 'package:vetbets_app/presentation/screens/nav/controller/navigation_controller.dart';
@@ -13,7 +11,6 @@ import 'package:vetbets_app/presentation/screens/search/controller/search_screen
 import 'package:vetbets_app/presentation/screens/subscription/controller/subscription_controller.dart';
 import 'package:get/get.dart';
 
-import 'global_controller.dart';
 
 
 class GetControllers {
@@ -102,11 +99,17 @@ class GetControllers {
     return Get.find<NotifyController>();
   }
 
-
   SubscriptionController getSubscriptionController() {
     if (!Get.isRegistered<SubscriptionController>()) {
       Get.put(SubscriptionController());
     }
     return Get.find<SubscriptionController>();
+  }
+
+  AnalystController getAnalystController() {
+    if (!Get.isRegistered<AnalystController>()) {
+      Get.put(AnalystController());
+    }
+    return Get.find<AnalystController>();
   }
 }

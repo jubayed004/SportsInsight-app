@@ -1,5 +1,4 @@
 import 'package:vetbets_app/controller/get_controllers.dart';
-import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
 import 'package:vetbets_app/core/route/route_path.dart';
 import 'package:vetbets_app/core/route/routes.dart';
 import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
@@ -8,26 +7,18 @@ import 'package:vetbets_app/presentation/widget/custom_post_betwise/custom_post_
 import 'package:vetbets_app/service/api_url.dart';
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/cupertino.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get_time_ago/get_time_ago.dart';
 import 'package:iconsax/iconsax.dart';
 
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:intl/intl.dart';
 import 'model/home_model.dart';
-import 'widget/home_app_bar.dart';
-import 'package:vetbets_app/controller/get_controllers.dart';
-import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
-import 'package:vetbets_app/core/route/route_path.dart';
-import 'package:vetbets_app/core/route/routes.dart';
 import 'package:vetbets_app/helper/image/network_image.dart';
-import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:vetbets_app/utils/app_const/app_const.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -184,34 +175,23 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 builderDelegate: PagedChildBuilderDelegate<HomePost>(
                   itemBuilder: (context, item, index) {
-                    final time = GetTimeAgo.parse(item.updatedAt ?? DateTime.now());
-                    return Container(
-                      margin: const EdgeInsets.symmetric(vertical: 8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: AppColors.greenColor.withValues(alpha: 0.4),
-                          width: 1.w,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
-                            blurRadius: 8.r,
-                            offset: const Offset(1, 2),
-                          ),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: CustomPostWidget(
-                          timeAgo: time,
-                          matchTitle: item.postTitle ?? "",
-                          predictions: item.predictionDescription ?? "",
-                          analystLabel: "${item.targetUser ?? ""} Analyst",
-                          image: "${ApiUrl.networkImage}${item.postImage ?? ""}",
-                        ),
-                      ),
+                    final time = DateFormat('dd MMMM yyyy').format(item.createdAt ?? DateTime.now());
+                    return CustomPostWidget(
+                      date: time,
+                      matchTitle: item.postTitle ?? "",
+                      sportType: item.sportType ?? "Unknown",
+                      predictionType: item.predictionType ?? "Unknown",
+                      isFree: item.isFree ?? true,
+                      isBlur: item.isBlur ?? false,
+                      image: "${ApiUrl.networkImage}${item.postImage ?? ""}",
+                      onViewDetails: () {
+                        // Implement navigation if needed
+                        AppRouter.route.pushNamed(RoutePath.analystDetailsScreen, extra: item.id);
+                      },
+                      onGetGoldAccess: () {
+                        // For example, navigate to subscription screen
+                        // AppRouter.route.pushNamed(RoutePath.subscriptionScreen);
+                      },
                     );
                   },
 

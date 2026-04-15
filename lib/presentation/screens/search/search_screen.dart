@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:get_time_ago/get_time_ago.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:intl/intl.dart';
 
 import 'widget/search_drawer.dart';
 
@@ -105,33 +106,21 @@ class _SearchScreenState extends State<SearchScreen> {
                   pagingController: controller.pagingController,
                   builderDelegate: PagedChildBuilderDelegate<HomePost>(
                     itemBuilder: (context, item, index) {
-                      final time = GetTimeAgo.parse(item.updatedAt ?? DateTime.now());
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 16, top: 16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                              color: AppColors.greenColor.withValues(alpha: 0.4),
-                              width: 1),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.1),
-                              blurRadius: 8,
-                              offset: const Offset(1, 2),
-                            ),
-                          ],
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: CustomPostWidget(
-                            timeAgo: time,
-                            matchTitle: item.postTitle??"🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
-                            predictions: item.predictionDescription ?? "",
-                            analystLabel:" ${item.targetUser ?? "Gold Analyst"} Analyst",
-                            image:"${ApiUrl.networkImage}${item.postImage ??""}",
-                          ),
-                        ),
+                      final time = DateFormat('dd MMMM yyyy').format(item.createdAt ?? DateTime.now());
+                      return CustomPostWidget(
+                        date: time,
+                        matchTitle: item.postTitle ?? "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
+                        sportType: item.sportType ?? "Unknown",
+                        predictionType: item.predictionType ?? "Unknown",
+                        isFree: item.isFree ?? true,
+                        isBlur: item.isBlur ?? false,
+                        image: "${ApiUrl.networkImage}${item.postImage ?? ""}",
+                        onViewDetails: () {
+                          // Implement navigation if needed
+                        },
+                        onGetGoldAccess: () {
+                          // Implement subscription navigation if needed
+                        },
                       );
                     },
                     firstPageErrorIndicatorBuilder: (context) {

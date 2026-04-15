@@ -1,4 +1,3 @@
-import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
 import 'package:vetbets_app/presentation/components/custom_image/custom_image.dart';
 import 'package:flutter/material.dart';
 
@@ -15,7 +14,7 @@ void showCustomAnimatedDialog({
     context: context,
     barrierDismissible: isDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: Colors.black.withOpacity(0.5),
+    barrierColor: Colors.black.withValues(alpha: 0.5),
     transitionDuration: const Duration(milliseconds: 600),
     pageBuilder: (
         BuildContext context,

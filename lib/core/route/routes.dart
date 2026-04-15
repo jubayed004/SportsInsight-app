@@ -12,6 +12,7 @@ import 'package:vetbets_app/presentation/screens/faq/help_faq_screen.dart';
 import 'package:vetbets_app/presentation/screens/other/privacy_policy.dart';
 import 'package:vetbets_app/presentation/screens/other/settings_screen.dart';
 import 'package:vetbets_app/presentation/screens/other/terms_of_condition.dart';
+import 'package:vetbets_app/presentation/screens/analyst_details/view/analyst_details_screen.dart';
 import 'package:vetbets_app/presentation/screens/profile/edit/edit_profile_screen.dart';
 import 'package:vetbets_app/presentation/screens/splash/splash_screen.dart';
 import 'package:vetbets_app/presentation/screens/subscription/subscription_screen.dart';
@@ -169,6 +170,16 @@ class AppRouter {
         pageBuilder:
             (context, state) => _buildPageWithAnimation(
               child: TermsOfCondition(),
+              state: state,
+            ),
+      ),
+      GoRoute(
+        name: RoutePath.analystDetailsScreen,
+        path: RoutePath.analystDetailsScreen.addBasePath,
+        pageBuilder:
+            (context, state) => _buildPageWithAnimation(
+              
+              child: AnalystDetailsScreen(id: state.extra as String),
               state: state,
             ),
       ),

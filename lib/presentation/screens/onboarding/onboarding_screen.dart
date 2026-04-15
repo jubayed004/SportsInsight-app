@@ -57,7 +57,7 @@ class OnboardingPageCard extends StatelessWidget {
                 children: [
                   IconButton(
                     onPressed: () {
-                      if(_controller.currentIndex.value > 0){
+                      if (_controller.currentIndex.value > 0) {
                         _controller.currentIndex.value--;
                       }
                     },
@@ -77,7 +77,7 @@ class OnboardingPageCard extends StatelessWidget {
                           fontSize: 16.sp,
                           // Bigger text for tablets
                           fontWeight: FontWeight.w700,
-                          color: AppColors.greenColor,
+                          color: AppColors.primaryColor,
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -87,19 +87,18 @@ class OnboardingPageCard extends StatelessWidget {
               ),
             ],
           ),
-
           Obx(() {
             return CustomImage(
               width: 350.w,
               boxFit: BoxFit.fill,
-              imageSrc: _controller.onboardingList[_controller.currentIndex
-                  .value].image,
+              imageSrc: _controller
+                  .onboardingList[_controller.currentIndex.value].image,
             );
           }),
           Obx(() {
             return CustomText(
-              text: _controller.onboardingList[_controller.currentIndex.value]
-                  .title,
+              text: _controller
+                  .onboardingList[_controller.currentIndex.value].title,
               fontSize: 32.sp,
               // Bigger text for tablets
               fontWeight: FontWeight.w400,
@@ -110,8 +109,8 @@ class OnboardingPageCard extends StatelessWidget {
           }),
           Obx(() {
             return CustomText(
-              text: _controller.onboardingList[_controller.currentIndex.value]
-                  .details,
+              text: _controller
+                  .onboardingList[_controller.currentIndex.value].details,
               fontSize: 14.sp,
               fontWeight: FontWeight.w400,
               color: AppColors.secondTextColor,
@@ -123,9 +122,7 @@ class OnboardingPageCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: List.generate(3, (index) => buildDot(index, context)),
           ),
-
           SizedBox(height: 12.h),
-
           Obx(() {
             return CustomButton(
               onTap: () {
@@ -141,7 +138,6 @@ class OnboardingPageCard extends StatelessWidget {
               fontSize: 16.sp,
               width: double.infinity,
               height: 60,
-              fillColor: AppColors.greenColor,
             );
           }),
         ],
@@ -159,8 +155,9 @@ class OnboardingPageCard extends StatelessWidget {
           margin: EdgeInsets.only(right: 5),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color: _controller.currentIndex.value == index ?
-            AppColors.greenColor : AppColors.lightGray,
+            color: _controller.currentIndex.value == index
+                ? AppColors.primaryColor
+                : AppColors.lightGray,
           ),
         );
       }),
