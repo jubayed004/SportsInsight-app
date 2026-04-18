@@ -48,11 +48,11 @@ class ApiUrl {
 
 
   ///User All==================
-  static getAllPost({required int pageKey}) => '$base/post/get-all-posts?limit=10&page=$pageKey';
+  static getAllPost({required int pageKey}) => '$base/post/get-all-posts?limit=100&page=$pageKey';
   static getAnalystPost({required String id}) => '$base/post/get-user-single-post?postId=$id';
   static getAllType() => '$base/post/get-all-unique-types';
-  static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction, required String yes}){
-    return '$base/post/get-all-posts?appUser=$yes&targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=10';
+  static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction}){
+    return '$base/post/get-all-posts?targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=100';
   }
   static getNotification({required int pageKey}) => '$base/notification/get-all-notifications?page=$pageKey&limit=20';
   static deleteNotification({required String id}) => '$base/notification/delete-notification?notificationId=$id';

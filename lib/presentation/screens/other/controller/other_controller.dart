@@ -130,9 +130,7 @@ class OtherController extends GetxController{
       if (response.statusCode == 200) {
         deleteMethod(false);
         toastMessage(message: response.body?['message']?.toString() ?? "Account deleted successfully");
-
-
-        await dbHelper.logOut();
+        await dbHelper.logOut(showToast: false);
         AppRouter.route.go(RoutePath.signInScreen);
       } else {
         deleteMethod(false);

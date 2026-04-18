@@ -129,12 +129,14 @@ class DBHelper {
   }
 
 
-  /// ====================== Save User Information ==================
-  Future logOut() async {
+  /// ====================== Out / Clear DB ==================
+  Future logOut({bool showToast = true}) async {
     try{
       SharedPreferences prefs = await SharedPreferences.getInstance();
       await prefs.clear().then((value) async {
-        toastMessage(message: "logout_successful");
+        if(showToast) {
+          toastMessage(message: "logout_successful");
+        }
         AppRouter.route.goNamed(RoutePath.signInScreen);
       }).onError((error,stack){
         AppRouter.route.goNamed(RoutePath.signInScreen);

@@ -1,4 +1,11 @@
+/// GENERATED CODE - DO NOT MODIFY BY HAND
+/// *****************************************************
+///  FlutterGen
+/// *****************************************************
 
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: directives_ordering,unnecessary_import,implicit_dynamic_list_literal,deprecated_member_use
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -48,6 +55,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrowrighticon.svg
   SvgGenImage get arrowrighticon =>
       const SvgGenImage('assets/icons/arrowrighticon.svg');
+
+  /// File path: assets/icons/businessowner.svg
+  SvgGenImage get businessowner =>
+      const SvgGenImage('assets/icons/businessowner.svg');
 
   /// File path: assets/icons/bwpicon.svg
   SvgGenImage get bwpicon => const SvgGenImage('assets/icons/bwpicon.svg');
@@ -110,6 +121,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/onb3.svg
   SvgGenImage get onb3 => const SvgGenImage('assets/icons/onb3.svg');
 
+  /// File path: assets/icons/petowner.svg
+  SvgGenImage get petowner => const SvgGenImage('assets/icons/petowner.svg');
+
   /// File path: assets/icons/prediction.svg
   SvgGenImage get prediction =>
       const SvgGenImage('assets/icons/prediction.svg');
@@ -135,6 +149,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/setting.svg
   SvgGenImage get setting => const SvgGenImage('assets/icons/setting.svg');
 
+  /// File path: assets/icons/splashlogo.svg
+  SvgGenImage get splashlogo =>
+      const SvgGenImage('assets/icons/splashlogo.svg');
+
   /// File path: assets/icons/stats&badges.svg
   SvgGenImage get statsBadges =>
       const SvgGenImage('assets/icons/stats&badges.svg');
@@ -158,6 +176,7 @@ class $AssetsIconsGen {
     alternateEmail,
     arrow,
     arrowrighticon,
+    businessowner,
     bwpicon,
     call,
     callus,
@@ -176,6 +195,7 @@ class $AssetsIconsGen {
     onb1,
     onb2,
     onb3,
+    petowner,
     prediction,
     privacypolice,
     remove,
@@ -183,6 +203,7 @@ class $AssetsIconsGen {
     searchiconnav,
     searchoneicon,
     setting,
+    splashlogo,
     statsBadges,
     subicon,
     subtwoicon,
@@ -209,13 +230,28 @@ class $AssetsImagesGen {
   /// File path: assets/images/hometwo.png
   AssetGenImage get hometwo => const AssetGenImage('assets/images/hometwo.png');
 
+  /// File path: assets/images/logo.png
+  AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
+
+  /// File path: assets/images/onboardingone.png
+  AssetGenImage get onboardingone =>
+      const AssetGenImage('assets/images/onboardingone.png');
+
   /// File path: assets/images/onboardingoneimage.png
   AssetGenImage get onboardingoneimage =>
       const AssetGenImage('assets/images/onboardingoneimage.png');
 
+  /// File path: assets/images/onboardingthree.png
+  AssetGenImage get onboardingthree =>
+      const AssetGenImage('assets/images/onboardingthree.png');
+
   /// File path: assets/images/onboardingthreeimage.png
   AssetGenImage get onboardingthreeimage =>
       const AssetGenImage('assets/images/onboardingthreeimage.png');
+
+  /// File path: assets/images/onboardingtwo.png
+  AssetGenImage get onboardingtwo =>
+      const AssetGenImage('assets/images/onboardingtwo.png');
 
   /// File path: assets/images/onboardingtwoimage.png
   AssetGenImage get onboardingtwoimage =>
@@ -242,8 +278,12 @@ class $AssetsImagesGen {
     homeimage,
     homethreeimge,
     hometwo,
+    logo,
+    onboardingone,
     onboardingoneimage,
+    onboardingthree,
     onboardingthreeimage,
+    onboardingtwo,
     onboardingtwoimage,
     searchimageone,
     splashimage,

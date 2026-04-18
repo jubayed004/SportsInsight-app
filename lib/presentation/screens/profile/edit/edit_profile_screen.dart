@@ -138,69 +138,71 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
               const Gap(12),
 
-              CustomButton(
-                title: "Update",
-                isLoading: controller.isUpdateLoading.value,
-                onTap: () {
-                  showCustomAnimatedDialog(
-                    animationSrc: "assets/images/warning.png",
-                    context: context,
-                    title: "Warning",
-                    subtitle: "Are you sure you want to update your profile information?",
-                    actionButton: [
-                      CustomButton(
-                        width: double.infinity,
-                        height: 36,
-                        fillColor: Colors.white,
-                        // White background
-                        borderWidth: 1,
-                        // Border width
-                        borderColor: AppColors.greenColor,
-                        // Border color (black)
-                        onTap: () {
-                          AppRouter.route.pop();
-                        },
-                        textColor: AppColors.greenColor,
-                        title: "Cancel",
-                        isBorder: true,
-                        fontSize: 14, // Ensure the border is visible
-                      ),
-                      CustomButton(
-                        width: double.infinity,
-                        height: 36,
-                        onTap: () async {
-                          AppRouter.route.pop();
-                          await Future.delayed(Duration(milliseconds: 100));
-                          showCustomAnimatedDialog(
-                            context: context,
-                            title: "Success",
-                            subtitle: "Your profile has been updated successfully.",
-                            animationSrc: "assets/animation/success.json",
-                            // Path to your Lottie animation
-                            isDismissible: true,
-                            actionButton: [
-                              CustomButton(
-                                height: 36,
-                                width: 100,
-                                onTap: () {
-                                  if (_formKey.currentState!.validate()) {
-                                    controller.updateProfile();
-                                  }
-                                  AppRouter.route.pop();
-                                  AppRouter.route.pop();
-                                },
-                                title: "Confirm",
-                                fontSize: 14,
-                              ),
-                            ],
-                          );
-                        },
-                        title: " Confirm",
-                        fontSize: 14,
-                      ),
-                    ],
-                  );
-                },
+              Obx(
+                () => CustomButton(
+                  title: "Update",
+                  isLoading: controller.isUpdateLoading.value,
+                  onTap: () {
+                    showCustomAnimatedDialog(
+                      animationSrc: "assets/images/warning.png",
+                      context: context,
+                      title: "Warning",
+                      subtitle: "Are you sure you want to update your profile information?",
+                      actionButton: [
+                        CustomButton(
+                          width: double.infinity,
+                          height: 36,
+                          fillColor: Colors.white,
+                          // White background
+                          borderWidth: 1,
+                          // Border width
+                          borderColor: AppColors.greenColor,
+                          // Border color (black)
+                          onTap: () {
+                            AppRouter.route.pop();
+                          },
+                          textColor: AppColors.greenColor,
+                          title: "Cancel",
+                          isBorder: true,
+                          fontSize: 14, // Ensure the border is visible
+                        ),
+                        CustomButton(
+                          width: double.infinity,
+                          height: 36,
+                          onTap: () async {
+                            AppRouter.route.pop();
+                            await Future.delayed(Duration(milliseconds: 100));
+                            showCustomAnimatedDialog(
+                              context: context,
+                              title: "Success",
+                              subtitle: "Your profile has been updated successfully.",
+                              animationSrc: "assets/animation/success.json",
+                              // Path to your Lottie animation
+                              isDismissible: true,
+                              actionButton: [
+                                CustomButton(
+                                  height: 36,
+                                  width: 100,
+                                  onTap: () {
+                                    if (_formKey.currentState!.validate()) {
+                                      controller.updateProfile();
+                                    }
+                                   
+                                    AppRouter.route.pop();
+                                  },
+                                  title: "Confirm",
+                                  fontSize: 14,
+                                ),
+                              ],
+                            );
+                          },
+                          title: " Confirm",
+                          fontSize: 14,
+                        ),
+                      ],
+                    );
+                  },
+                ),
               )
             ],
           ),

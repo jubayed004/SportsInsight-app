@@ -58,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   Future<void> _startSplashSequence() async {
     _animationController.forward();
-    await Future.delayed(const Duration(milliseconds: 1500));
+    await Future.delayed(const Duration(milliseconds: 2000));
     if (!mounted) return;
     await _handleNavigationFlow();
   }
@@ -109,22 +109,7 @@ class _SplashScreenState extends State<SplashScreen>
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 20, offset: const Offset(0, 10))],
                       ),
-                      child: Assets.images.splashimage.image(width: 230.w),
-                    ),
-                    const Gap(24),
-                    SizedBox(
-                      width: 40,
-                      height: 40,
-                      child: CircularProgressIndicator(
-                        valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
-                        strokeWidth: 3,
-                        backgroundColor: Colors.white.withOpacity(0.3),
-                      ),
-                    ),
-                    const Gap(16),
-                    Text(
-                      "Loading...",
-                      style: TextStyle(color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.w500, letterSpacing: 0.5),
+                      child: Image.asset('assets/images/splashlogo.png', width: 230.w),
                     ),
                   ],
                 ),

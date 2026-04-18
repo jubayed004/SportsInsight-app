@@ -41,7 +41,7 @@ class SearchScreenController extends GetxController{
         sort: short.value,
         sport: sports.value,
         prediction: prediction.value,
-        target: target.value, yes: yes,
+        target: target.value,
       ));
 
       if (response.statusCode == 200) {

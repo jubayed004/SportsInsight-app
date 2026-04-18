@@ -1,5 +1,4 @@
 import 'dart:ui';
-import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
 import 'package:vetbets_app/presentation/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
@@ -7,6 +6,63 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:iconsax/iconsax.dart';
+
+/// Tier config helper — maps targetUser string to colors, label, button text
+class _TierConfig {
+  final Color badgeColor;
+  final Color lockIconColor;
+  final Color buttonColor;
+  final String badgeLabel;
+  final String memberLabel;
+  final String buttonText;
+  final String descText;
+
+  const _TierConfig({
+    required this.badgeColor,
+    required this.lockIconColor,
+    required this.buttonColor,
+    required this.badgeLabel,
+    required this.memberLabel,
+    required this.buttonText,
+    required this.descText,
+  });
+}
+
+_TierConfig _getConfig(String targetUser) {
+  switch (targetUser.toLowerCase()) {
+    case 'silver':
+      return const _TierConfig(
+        badgeColor: Color(0xFFB0BEC5),
+        lockIconColor: Color(0xFFCFD8DC),
+        buttonColor: Color(0xFF78909C),
+        badgeLabel: 'Silver Content',
+        memberLabel: 'Silver Members Only',
+        buttonText: 'Get SILVER Access',
+        descText: 'Unlock predictions for Silver subscribers.',
+      );
+    case 'bronze':
+      return const _TierConfig(
+        badgeColor: Color(0xFFCD7F32),
+        lockIconColor: Color(0xFFE8A87C),
+        buttonColor: Color(0xFF8D6333),
+        badgeLabel: 'Bronze Content',
+        memberLabel: 'Bronze Members Only',
+        buttonText: 'Get BRONZE Access',
+        descText: 'Unlock predictions for Bronze subscribers.',
+      );
+    case 'gold':
+    default:
+      return _TierConfig(
+        badgeColor: AppColors.amberColor,
+        lockIconColor: AppColors.amberColor,
+        buttonColor: AppColors.amberColor,
+        badgeLabel: 'Gold Content',
+        memberLabel: 'Gold Members Only',
+        buttonText: 'Get GOLD Access',
+        descText: 'Unlock expert predictions and analysis.',
+      );
+  }
+}
 
 class CustomPostWidget extends StatelessWidget {
   final String date;
@@ -16,8 +72,9 @@ class CustomPostWidget extends StatelessWidget {
   final String? image;
   final bool isBlur;
   final bool isFree;
+  final String targetUser; // 'gold' | 'silver' | 'bronze'
   final VoidCallback? onViewDetails;
-  final VoidCallback? onGetGoldAccess;
+  final VoidCallback? onGetAccess;
 
   const CustomPostWidget({
     super.key,
@@ -28,15 +85,19 @@ class CustomPostWidget extends StatelessWidget {
     this.image,
     this.isBlur = false,
     this.isFree = true,
+    this.targetUser = 'gold',
     this.onViewDetails,
-    this.onGetGoldAccess,
+    this.onGetAccess,
   });
 
   @override
   Widget build(BuildContext context) {
+    final config = _getConfig(targetUser);
+
     Widget cardContent = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // ─── Image + badge ───────────────────────────────────────
         Stack(
           children: [
             CustomNetworkImage(
@@ -57,11 +118,11 @@ class CustomPostWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.black.withOpacity(0.6),
                     borderRadius: BorderRadius.circular(20.r),
-                    border: Border.all(color: AppColors.amberColor, width: 1.w),
+                    border: Border.all(color: config.badgeColor, width: 1.w),
                   ),
                   child: CustomText(
-                    text: "Gold Content",
-                    color: AppColors.amberColor,
+                    text: config.badgeLabel,
+                    color: config.badgeColor,
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w600,
                   ),
@@ -69,6 +130,8 @@ class CustomPostWidget extends StatelessWidget {
               ),
           ],
         ),
+
+        // ─── Card body ────────────────────────────────────────────
         Padding(
           padding: EdgeInsets.all(16.w),
           child: Column(
@@ -166,10 +229,7 @@ class CustomPostWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.w,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.w),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -181,45 +241,67 @@ class CustomPostWidget extends StatelessWidget {
       child: Stack(
         children: [
           cardContent,
+
+          // ─── Blur overlay (for locked content) ────────────────
           if (isBlur)
             Positioned.fill(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10.r),
                 child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 8.0, sigmaY: 8.0),
+                  filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
                   child: Container(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withOpacity(0.15),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Iconsax.scan_barcode, color: Colors.white, size: 40.r),
-                        Gap(12.h),
+                        // Lock icon with tier color
+                        Container(
+                          padding: EdgeInsets.all(14.r),
+                          decoration: BoxDecoration(
+                            color: config.lockIconColor.withOpacity(0.2),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: config.lockIconColor, width: 1.5.w),
+                          ),
+                          child: Icon(
+                            Iconsax.lock,
+                            color: config.lockIconColor,
+                            size: 32.r,
+                          ),
+                        ),
+                        Gap(14.h),
+
+                        // Tier label e.g. "Gold Members Only"
                         CustomText(
-                          text: "Gold Members Only",
-                          color: AppColors.amberColor,
+                          text: config.memberLabel,
+                          color: config.badgeColor,
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w700,
                         ),
-                        Gap(8.h),
+                        Gap(6.h),
+
+                        // Description
                         CustomText(
-                          text: "Unlock expert predictions and analysis.",
+                          text: config.descText,
                           color: Colors.white,
                           fontSize: 12.sp,
                         ),
-                        Gap(20.h),
+                        Gap(22.h),
+
+                        // CTA button — "Get GOLD / SILVER / BRONZE Access"
                         ElevatedButton(
-                          onPressed: onGetGoldAccess,
+                          onPressed: onGetAccess,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.amberColor,
-                            minimumSize: Size(200.w, 45.h),
+                            backgroundColor: config.buttonColor,
+                            minimumSize: Size(210.w, 46.h),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(25.r),
                             ),
+                            elevation: 2,
                           ),
                           child: CustomText(
-                            text: "Get GOLD Access",
+                            text: config.buttonText,
                             color: Colors.white,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w700,
                             fontSize: 14.sp,
                           ),
                         ),

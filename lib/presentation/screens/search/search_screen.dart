@@ -1,5 +1,7 @@
 import 'package:vetbets_app/controller/get_controllers.dart';
 import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
+import 'package:vetbets_app/core/route/route_path.dart';
+import 'package:vetbets_app/core/route/routes.dart';
 import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
 import 'package:vetbets_app/presentation/screens/home/model/home_model.dart';
 import 'package:vetbets_app/presentation/screens/no_internet/error_card.dart';
@@ -114,12 +116,13 @@ class _SearchScreenState extends State<SearchScreen> {
                         predictionType: item.predictionType ?? "Unknown",
                         isFree: item.isFree ?? true,
                         isBlur: item.isBlur ?? false,
+                        targetUser: item.targetUser ?? 'gold',
                         image: "${ApiUrl.networkImage}${item.postImage ?? ""}",
                         onViewDetails: () {
-                          // Implement navigation if needed
+                          // TODO: navigate to details
                         },
-                        onGetGoldAccess: () {
-                          // Implement subscription navigation if needed
+                        onGetAccess: () {
+                          AppRouter.route.pushNamed(RoutePath.subscriptionScreen);
                         },
                       );
                     },

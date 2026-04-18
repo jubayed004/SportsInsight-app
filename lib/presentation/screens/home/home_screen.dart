@@ -6,15 +6,11 @@ import 'package:vetbets_app/presentation/screens/no_internet/error_card.dart';
 import 'package:vetbets_app/presentation/widget/custom_post_betwise/custom_post_betwise.dart';
 import 'package:vetbets_app/service/api_url.dart';
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:get_time_ago/get_time_ago.dart';
 import 'package:iconsax/iconsax.dart';
-
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'model/home_model.dart';
 import 'package:vetbets_app/helper/image/network_image.dart';
@@ -183,14 +179,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       predictionType: item.predictionType ?? "Unknown",
                       isFree: item.isFree ?? true,
                       isBlur: item.isBlur ?? false,
+                      targetUser: item.targetUser ?? 'gold',
                       image: "${ApiUrl.networkImage}${item.postImage ?? ""}",
                       onViewDetails: () {
-                        // Implement navigation if needed
                         AppRouter.route.pushNamed(RoutePath.analystDetailsScreen, extra: item.id);
                       },
-                      onGetGoldAccess: () {
-                        // For example, navigate to subscription screen
-                        // AppRouter.route.pushNamed(RoutePath.subscriptionScreen);
+                      onGetAccess: () {
+                        AppRouter.route.pushNamed(RoutePath.subscriptionScreen);
                       },
                     );
                   },

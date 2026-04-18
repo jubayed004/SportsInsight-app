@@ -193,11 +193,13 @@ class SubscriptionController extends GetxController {
     isPurchasing.value = true;
 
     try {
-      final PurchaseResult result = await Purchases.purchasePackage(
-        newPackage,
-        googleProductChangeInfo: GoogleProductChangeInfo(
-          oldProductIdentifier,
-          prorationMode: GoogleProrationMode.immediateWithTimeProration,
+      final PurchaseResult result = await Purchases.purchase(
+        PurchaseParams.package(
+          newPackage,
+          googleProductChangeInfo: GoogleProductChangeInfo(
+            oldProductIdentifier,
+            prorationMode: GoogleProrationMode.immediateWithTimeProration,
+          ),
         ),
       );
 

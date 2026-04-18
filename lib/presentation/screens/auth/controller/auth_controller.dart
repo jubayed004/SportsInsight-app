@@ -56,11 +56,7 @@ class AuthController extends GetxController {
         ).then((value) async {
           loginMethod(false);
           await profile.getProfile().then((value){
-            if(value){
-              AppRouter.route.goNamed(RoutePath.navigationPage);
-            }else {
-              AppRouter.route.goNamed(RoutePath.subscriptionScreen);
-            }
+            AppRouter.route.goNamed(RoutePath.navigationPage);
           });
           email.clear();
           password.clear();
@@ -80,7 +76,7 @@ class AuthController extends GetxController {
   /// ============================= Forget Password =====================================
   RxBool forgetLoading = false.obs;
   forgetMethod(bool status) => forgetLoading.value = status;
-  final TextEditingController forgetEmail = TextEditingController(text: "namoy46609@forcrack.com");
+  final TextEditingController forgetEmail = TextEditingController();
 
   void forget() async {
     try {
@@ -193,7 +189,7 @@ class AuthController extends GetxController {
 
   ///Sign Up
   final TextEditingController nameSignUp = TextEditingController();
-  final TextEditingController emailSignUp = TextEditingController(text: "namoy46609@forcrack.com");
+  final TextEditingController emailSignUp = TextEditingController();
   final TextEditingController passwordSignUp = TextEditingController();
   final TextEditingController confirmPasswordSignUp = TextEditingController();
   final TextEditingController phoneNumberSignUp = TextEditingController();
@@ -268,7 +264,7 @@ class AuthController extends GetxController {
           role:  decodedToken['role']??"",
         ).then((value) async {
           activeMethod(false);
-          AppRouter.route.goNamed(RoutePath.subscriptionScreen);
+          AppRouter.route.goNamed(RoutePath.navigationPage);
         }).onError((error,stack){
           activeMethod(false);
           toastMessage(message: error.toString());

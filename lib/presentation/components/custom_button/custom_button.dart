@@ -46,39 +46,57 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: isLoading == true ? null : onTap,
       child: Container(
         padding: EdgeInsets.symmetric(),
-        margin: EdgeInsets.symmetric(vertical: marginVertical, horizontal: marginHorizontal),
+        margin: EdgeInsets.symmetric(
+            vertical: marginVertical, horizontal: marginHorizontal),
         alignment: Alignment.center,
         height: height,
         width: width,
         decoration: BoxDecoration(
           border: isBorder
-              ? Border.all(color: borderColor ?? Colors.black, width: borderWidth ?? 2)  // Ensure fallback if borderColor is null
+              ? Border.all(
+                  color: borderColor ?? Colors.black,
+                  width: borderWidth ??
+                      2) // Ensure fallback if borderColor is null
               : null,
           borderRadius: BorderRadius.circular(borderRadius ?? 6.r),
           color: fillColor,
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CustomText(
-              fontSize: fontSize ?? 18.sp,
-              fontWeight: FontWeight.w600,
-              color: textColor,
-              textAlign: TextAlign.center,
-              text: title,
-            ),
-            Gap(4),
-            // Show icon only if showIcon is true
-            showIcon ? Assets.icons.arrowrighticon.svg(width: iconSize) : SizedBox.shrink(),
-          ],
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 4.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (isLoading == true)
+                SizedBox(
+                  height: 24.h,
+                  width: 24.w,
+                  child: CircularProgressIndicator(
+                    color: textColor,
+                    strokeWidth: 2.5,
+                  ),
+                )
+              else ...[
+                Flexible(
+                  child: CustomText(
+                    fontSize: fontSize ?? 18.sp,
+                    fontWeight: FontWeight.w500,
+                    color: textColor,
+                    textAlign: TextAlign.center,
+                    text: title,
+                  ),
+                ),
+                if (showIcon) Gap(4),
+                // Show icon only if showIcon is true
+                if (showIcon) Assets.icons.arrowrighticon.svg(width: iconSize),
+              ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
-
-
-

@@ -6,18 +6,11 @@ import 'package:vetbets_app/helper/dialog/show_custom_animated_dialog.dart';
 import 'package:vetbets_app/helper/toast_message/toast_message.dart';
 import 'package:vetbets_app/presentation/components/custom_button/custom_button.dart';
 import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
-import 'package:vetbets_app/presentation/components/custom_text_field/custom_text_field.dart';
-import 'package:vetbets_app/presentation/screens/other/widget/setting_notification_card.dart';
-import 'package:vetbets_app/presentation/screens/profile/profile_screen.dart';
 import 'package:vetbets_app/presentation/screens/profile/widgets/profile_box_card.dart';
-import 'package:vetbets_app/presentation/widget/align/custom_align_text.dart';
 import 'package:vetbets_app/presentation/widget/back_button/back_button.dart';
-import 'package:vetbets_app/presentation/widget/text_field/custom_text_field.dart';
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:get/get.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
