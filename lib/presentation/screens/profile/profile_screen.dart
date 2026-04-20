@@ -11,13 +11,10 @@ import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart
 import 'package:vetbets_app/presentation/screens/profile/widgets/profile_box_card.dart';
 import 'package:vetbets_app/presentation/widget/align/custom_align_text.dart';
 import 'package:vetbets_app/presentation/widget/show_custom_animated_dialog/show_custon_animated_dialog.dart';
-import 'package:vetbets_app/service/api_url.dart';
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:vetbets_app/utils/app_const/app_const.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
@@ -204,7 +201,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       borderRadius: BorderRadius.circular(10.r),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
+                          color: Colors.black.withValues(alpha:0.1),
                           blurRadius: 24.r,
                           offset: Offset(1, 1),
                         ),

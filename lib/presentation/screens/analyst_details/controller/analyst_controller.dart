@@ -5,7 +5,6 @@ import 'package:vetbets_app/presentation/screens/analyst_details/model/analyst_m
 import 'package:vetbets_app/service/api_service.dart';
 import 'package:vetbets_app/service/api_url.dart';
 import 'package:vetbets_app/utils/app_const/app_const.dart';
-import 'package:flutter/material.dart';
 
 class AnalystController extends GetxController {
   final ApiClient apiClient = serviceLocator();

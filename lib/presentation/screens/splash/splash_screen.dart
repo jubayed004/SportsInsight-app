@@ -1,17 +1,12 @@
 import 'package:vetbets_app/controller/get_controllers.dart';
-import 'package:vetbets_app/core/custom_assets/assets.gen.dart';
 import 'package:vetbets_app/core/dependency/get_it_injection.dart';
 import 'package:vetbets_app/core/route/route_path.dart';
 import 'package:vetbets_app/core/route/routes.dart';
 import 'package:vetbets_app/helper/local_db/local_db.dart';
-
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
-
 import '../profile/controller/profile_controller.dart';
 
 class SplashScreen extends StatefulWidget {

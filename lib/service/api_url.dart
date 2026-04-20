@@ -1,7 +1,7 @@
 class ApiUrl {
   ApiUrl._();
-  static String base = "https://5p5skt2z-8004.inc1.devtunnels.ms";
-  static String networkImage = "https://5p5skt2z-8004.inc1.devtunnels.ms/";
+  static String base = "https://apiv2.vet-bets.com";
+  static String networkImage = "https://apiv2.vet-bets.com/";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 

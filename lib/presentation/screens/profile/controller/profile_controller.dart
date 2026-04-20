@@ -1,10 +1,8 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:vetbets_app/core/dependency/get_it_injection.dart';
 import 'package:vetbets_app/core/route/routes.dart';
 import 'package:vetbets_app/helper/local_db/local_db.dart';
 import 'package:vetbets_app/helper/toast_message/toast_message.dart';
-import 'package:vetbets_app/presentation/screens/profile/model/givefeedback_model.dart';
 import 'package:vetbets_app/presentation/screens/profile/model/profile_model.dart';
 import 'package:vetbets_app/service/api_service.dart';
 import 'package:vetbets_app/service/api_url.dart';

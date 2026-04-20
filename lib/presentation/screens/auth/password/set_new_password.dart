@@ -3,8 +3,6 @@ import 'package:vetbets_app/presentation/components/custom_button/custom_button.
 import 'package:vetbets_app/presentation/components/custom_text/custom_text.dart';
 import 'package:vetbets_app/presentation/components/custom_text_field/custom_text_field.dart';
 import 'package:vetbets_app/presentation/widget/align/custom_align_text.dart';
-import 'package:vetbets_app/presentation/widget/custom_text/custom_text.dart';
-import 'package:vetbets_app/presentation/widget/text_field/custom_text_field.dart';
 import 'package:vetbets_app/utils/app_colors/app_colors.dart';
 
 import 'package:flutter/material.dart';
