@@ -49,8 +49,8 @@ class _SearchScreenState extends State<SearchScreen> {
                 pinned: false,
                 delegate: _SearchHeaderDelegate(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     child: Row(
                       children: [
                         Expanded(
@@ -70,7 +70,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               placeholder: "Chicago Bulls vs Brooklyn Nets",
                               decoration: BoxDecoration(
                                 border:
-                                Border.all(color: Colors.black, width: 1),
+                                    Border.all(color: Colors.black, width: 1),
                                 color: Colors.green.shade50,
                                 borderRadius: BorderRadius.circular(5),
                               ),
@@ -80,7 +80,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         const Gap(8),
                         GestureDetector(
                           onTap: () {
-                             controller.search.value = "";
+                            controller.search.value = "";
                             controller.searchController.clear();
                             _scaffoldState.currentState?.openEndDrawer();
                           },
@@ -90,8 +90,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: Colors.green.shade50,
-                              border:
-                              Border.all(color: Colors.black, width: 1),
+                              border: Border.all(color: Colors.black, width: 1),
                               borderRadius: BorderRadius.circular(5),
                             ),
                             child: Assets.icons.filltericon.svg(),
@@ -108,10 +107,12 @@ class _SearchScreenState extends State<SearchScreen> {
                   pagingController: controller.pagingController,
                   builderDelegate: PagedChildBuilderDelegate<HomePost>(
                     itemBuilder: (context, item, index) {
-                      final time = DateFormat('dd MMMM yyyy').format(item.createdAt ?? DateTime.now());
+                      final time = DateFormat('dd MMMM yyyy')
+                          .format(item.createdAt ?? DateTime.now());
                       return CustomPostWidget(
                         date: time,
-                        matchTitle: item.postTitle ?? "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
+                        matchTitle: item.postTitle ??
+                            "🏀 Los Angeles Lakers ─vs─ Golden State Warriors.",
                         sportType: item.sportType ?? "Unknown",
                         predictionType: item.predictionType ?? "Unknown",
                         isFree: item.isFree ?? true,
@@ -119,10 +120,13 @@ class _SearchScreenState extends State<SearchScreen> {
                         targetUser: item.targetUser ?? 'gold',
                         image: "${ApiUrl.networkImage}${item.postImage ?? ""}",
                         onViewDetails: () {
-                          // TODO: navigate to details
+                          AppRouter.route.pushNamed(
+                              RoutePath.analystDetailsScreen,
+                              extra: item.id);
                         },
                         onGetAccess: () {
-                          AppRouter.route.pushNamed(RoutePath.subscriptionScreen);
+                          AppRouter.route
+                              .pushNamed(RoutePath.subscriptionScreen);
                         },
                       );
                     },

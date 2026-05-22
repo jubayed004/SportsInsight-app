@@ -44,8 +44,8 @@ class CustomNetworkImage extends StatelessWidget {
         child: child,
       ),
       placeholder: (context, url) => Shimmer.fromColors(
-          baseColor: Colors.grey.withOpacity(0.6),
-          highlightColor: Colors.grey.withOpacity(0.3),
+          baseColor: Colors.grey.withValues(alpha: 0.6),
+          highlightColor: Colors.grey.withValues(alpha: 0.3),
           child: Container(
             height: height,
             width: width,

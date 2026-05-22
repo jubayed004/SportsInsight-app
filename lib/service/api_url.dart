@@ -1,7 +1,7 @@
 class ApiUrl {
   ApiUrl._();
   static String base = "https://apiv2.vet-bets.com";
-  static String networkImage = "https://apiv2.vet-bets.com/";
+  static String networkImage = "https://api.vet-bets.com/";
 
   static socketUrl({required String userID}) => '$base?id=$userID';
 
@@ -32,37 +32,40 @@ class ApiUrl {
   ///Subscription============
   //static subscription() => '$base/subcription/purchase-subscription';
 
- // static connectStripe() => '$base/stripe/connect-stripe';
-
-
+  // static connectStripe() => '$base/stripe/connect-stripe';
 
   ///Categories==================
   static getCategories() => '$base/category/all-categories';
-
-
 
   ///Update Profile=============
   static updateProfile() => '$base/user/edit-profile';
   static giveFeedbacks() => '$base/feedback/post-feedback';
 
-
-
   ///User All==================
-  static getAllPost({required int pageKey}) => '$base/post/get-all-posts?limit=100&page=$pageKey';
-  static getAnalystPost({required String id}) => '$base/post/get-user-single-post?postId=$id';
+  static getAllPost({required int pageKey}) =>
+      '$base/post/get-all-posts?limit=100&page=$pageKey';
+  static getAnalystPost({required String id}) =>
+      '$base/post/get-user-single-post?postId=$id';
   static getAllType() => '$base/post/get-all-unique-types';
-  static String getAllSearch({required int pageKey,required String search, required String sort, required String target, required String sport, required String prediction}){
+  static String getAllSearch(
+      {required int pageKey,
+      required String search,
+      required String sort,
+      required String target,
+      required String sport,
+      required String prediction}) {
     return '$base/post/get-all-posts?targetUser=$target&sort=$sort&searchTerm=$search&sportType=$sport&predictionType=$prediction&page=$pageKey&limit=100';
   }
-  static getNotification({required int pageKey}) => '$base/notification/get-all-notifications?page=$pageKey&limit=20';
-  static deleteNotification({required String id}) => '$base/notification/delete-notification?notificationId=$id';
 
+  static getNotification({required int pageKey}) =>
+      '$base/notification/get-all-notifications?page=$pageKey&limit=20';
+  static deleteNotification({required String id}) =>
+      '$base/notification/delete-notification?notificationId=$id';
 
-
- ///=============================Subscription ==================
-  static getSubscription({required String monthly}) => '$base/subscription-plan/get-all-subscriptionPlans?duration=$monthly';
+  ///=============================Subscription ==================
+  static getSubscription({required String monthly}) =>
+      '$base/subscription-plan/get-all-subscriptionPlans?duration=$monthly';
   static paymentUrlGet() => '$base/payment/post-checkout';
-  static subcriptionStatus() => '$base/payment/update-subscription-status-for-app-user';
-
-
+  static subcriptionStatus() =>
+      '$base/payment/update-subscription-status-for-app-user';
 }

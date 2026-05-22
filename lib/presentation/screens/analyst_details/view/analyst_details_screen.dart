@@ -36,6 +36,7 @@ class _AnalystDetailsScreenState extends State<AnalystDetailsScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
@@ -43,7 +44,7 @@ class _AnalystDetailsScreenState extends State<AnalystDetailsScreen> {
           padding: EdgeInsets.only(left: 16.w),
           child: IconButton(
             icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-            onPressed: () =>context.pop(),
+            onPressed: () => context.pop(),
           ),
         ),
         title: CustomText(
@@ -96,11 +97,13 @@ class _AnalystDetailsScreenState extends State<AnalystDetailsScreen> {
                       top: 12.h,
                       right: 12.w,
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 10.w, vertical: 4.h),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.6),
+                          color: Colors.black.withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(20.r),
-                          border: Border.all(color: AppColors.amberColor, width: 1.w),
+                          border: Border.all(
+                              color: AppColors.amberColor, width: 1.w),
                         ),
                         child: CustomText(
                           text: "Gold Content",
@@ -113,10 +116,11 @@ class _AnalystDetailsScreenState extends State<AnalystDetailsScreen> {
                 ],
               ),
               Gap(16.h),
-              
+
               // Title
               CustomText(
-                text: data.postTitle ?? "Los Angeles Lakers —vs— Golden State Warriors.",
+                text: data.postTitle ??
+                    "Los Angeles Lakers —vs— Golden State Warriors.",
                 fontSize: 18.sp,
                 fontWeight: FontWeight.bold,
                 maxLines: 3,
@@ -128,7 +132,8 @@ class _AnalystDetailsScreenState extends State<AnalystDetailsScreen> {
               // Detail Info Boxes
               _buildInfoBox("Sport Type", data.sportType ?? "Unknown"),
               Gap(12.h),
-              _buildInfoBox("Prediction Type", data.predictionType ?? "Unknown"),
+              _buildInfoBox(
+                  "Prediction Type", data.predictionType ?? "Unknown"),
               Gap(12.h),
               _buildInfoBox("Win Rate", "${data.winRate ?? 0} %"),
               Gap(12.h),

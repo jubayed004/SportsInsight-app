@@ -28,6 +28,11 @@ class HomeController extends GetxController {
       );
 
       if (response.statusCode == 200) {
+        final rawBody = response.body;
+        // Debug: print first post raw data to check post_image field
+        if (rawBody['data'] != null && rawBody['data']['posts'] != null && (rawBody['data']['posts'] as List).isNotEmpty) {
+          print("=====RAW FIRST POST DATA===== ${rawBody['data']['posts'][0]}");
+        }
         final userServiceAll = HomeModel.fromJson(response.body);
         final newItems = userServiceAll.data?.posts ?? [];
 
